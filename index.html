@@ -72,7 +72,6 @@
     .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .sec-head h2 { margin: 0; font-size: 1.12rem; display: flex; align-items: center; gap: 8px; }
     .sec-head h2::before { content: ""; width: 4px; height: 17px; background: var(--accent); border-radius: 4px; }
-    select.arrow-select { background: var(--surface); color: #fff; border: 1px solid var(--border); padding: 7px 11px; border-radius: 9px; font-weight: 700; font-size: .84rem; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(146px,1fr)); gap: 13px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
@@ -163,17 +162,6 @@
     <section id="view-section" style="display:none;">
       <div class="sec-head">
         <h2 id="sec-title">القسم</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select class="arrow-select" id="genre-select">
-            <option value="">▾ كل الأنواع</option>
-            <option value="28">أكشن</option>
-            <option value="12">مغامرة</option>
-            <option value="35">كوميدي</option>
-            <option value="18">دراما</option>
-            <option value="27">رعب</option>
-            <option value="10751">عائلي</option>
-          </select>
-        </div>
       </div>
       <div class="grid" id="sec-grid"></div>
       <div style="text-align:center;margin-top:18px;"><button class="btn-sm" id="more-btn">عرض المزيد</button></div>
@@ -208,6 +196,15 @@
     <button class="dock-btn" data-dock="tv">📺</button>
     <button class="dock-btn active" data-dock="home">🏠</button>
   </nav>
+
+  <!-- Speed Insights -->
+  <script src="https://unpkg.com/@vercel/speed-insights/dist/speed-insights.min.js"></script>
+  <script>
+    window.si || (window.si = function() {
+      (window.siq = window.siq || []).push(arguments);
+    });
+    si('event', 'page_view');
+  </script>
 
   <script src="analytics.js"></script>
   <script>
@@ -264,7 +261,6 @@
 
     async function loadSection(append = false) {
       const tLang = lang === 'ar' ? 'ar-SA' : 'en-US';
-      const genre = document.getElementById('genre-select').value;
       const isTv = currentCat === 'series' || currentCat === 'anime';
       const media = isTv ? 'tv' : 'movie';
       const params = new URLSearchParams({
@@ -275,18 +271,15 @@
       });
 
       if (currentCat === 'anime') {
-        params.set('with_genres', genre ? `16,${genre}` : '16');
+        params.set('with_genres', '16');
         params.set('with_original_language', 'ja');
       } else if (currentCat === 'cartoons') {
-        params.set('with_genres', genre ? `16,${genre}` : '16');
-      } else if (genre) {
-        params.set('with_genres', genre);
+        params.set('with_genres', '16');
       }
 
       const data = await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r => r.json());
       let items = (data.results || []).filter(x => x.poster_path);
 
-      // لو اللغة عربي وفيه عناصر من غير وصف/ترجمة، نجيب الإنجليزي كبديل تلقائي
       if (lang === 'ar' && items.length > 0 && items.some(x => !x.overview)) {
         params.set('language', 'en-US');
         const fallbackData = await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r => r.json());
@@ -348,7 +341,6 @@
 
     document.querySelectorAll('.cat-pill[data-cat]').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
     document.querySelectorAll('.dock-btn').forEach(b => b.onclick = () => setCategory(b.dataset.dock));
-    document.getElementById('genre-select').onchange = () => { pageNum = 1; loadSection(false); };
     document.getElementById('more-btn').onclick = () => { pageNum += 1; loadSection(true); };
     document.getElementById('tv-close').onclick = () => { if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; } document.getElementById('tv-video-wrap').innerHTML = ''; document.getElementById('tv-stage').classList.remove('open'); };
     document.getElementById('add-stream-btn').onclick = () => {
