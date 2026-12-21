@@ -3,180 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سجل البلاغات — سينما</title>
+  <title>سينما</title>
   <style>
-    :root {
-      --bg: #06080e;
-      --card: #121928;
-      --card2: #182236;
-      --accent: #e50914;
-      --accent2: #ff3c46;
-      --text: #f5f7fb;
-      --muted: #9aa7bc;
-      --border: rgba(255,255,255,0.11);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #1b2438 0%, var(--bg) 62%);
-      color: var(--text);
-      padding: 20px;
-    }
-    .wrap { max-width: 1020px; margin: 0 auto; }
-    .top {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
-    }
-    h1 { margin: 0; font-size: 1.45rem; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      background: var(--card2); color: #fff; border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 10px; cursor: pointer;
-      text-decoration: none; font-weight: 700; font-size: .88rem;
-    }
-    .btn.red { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px; margin-bottom: 18px;
-    }
-    .stat {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 13px; padding: 14px;
-    }
-    .stat .num { font-size: 1.5rem; font-weight: 900; color: #fca5a5; }
-    .stat .lbl { color: var(--muted); font-size: .84rem; margin-top: 4px; }
-    .list { display: grid; gap: 12px; }
-    .item {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 15px;
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; flex-wrap: wrap;
-    }
-    .item-title { font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
-    .item-meta { color: var(--muted); font-size: .84rem; line-height: 1.6; }
-    .pill {
-      display: inline-block; background: rgba(229,9,20,0.18);
-      border: 1px solid rgba(229,9,20,0.45); color: #fecaca;
-      padding: 3px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700;
-      margin-left: 6px;
-    }
-    .empty {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 36px 20px; text-align: center; color: var(--muted);
-    }
+    :root { --bg:#06080e; --card:#121928; --card2:#182236; --accent:#e50914; --accent2:#ff3c46; --text:#f5f7fb; --muted:#9aa7bc; --border:rgba(255,255,255,.11); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:radial-gradient(circle at top,#1b2438 0%,var(--bg) 62%); color:var(--text); padding:20px; }
+    .wrap { max-width:1020px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { background:var(--card2); color:#fff; border:1px solid var(--border); padding:8px 14px; border-radius:10px; cursor:pointer; text-decoration:none; font-weight:700; font-size:.88rem; }
+    .btn.red { background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:18px; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:14px; }
+    .stat .num { font-size:1.5rem; font-weight:900; color:#fca5a5; }
+    .list { display:grid; gap:12px; }
+    .item { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:15px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .pill { display:inline-block; background:rgba(229,9,20,.18); border:1px solid rgba(229,9,20,.45); color:#fecaca; padding:3px 9px; border-radius:999px; font-size:.78rem; font-weight:700; margin-left:6px; }
+    .empty { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:36px 20px; text-align:center; color:var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1>⚑ سجل البلاغات — سينما</h1>
-        <div style="color:var(--muted);font-size:.88rem;margin-top:4px;">كل المشاكل اللي الزوار بلغوا عنها من المشغل أو القنوات</div>
-      </div>
+      <div><h1 style="margin:0;">⚑ سجل البلاغات</h1><div style="color:var(--muted);font-size:.88rem;margin-top:4px;">البلاغات المسجلة من المشغل والقنوات</div></div>
       <div class="actions">
         <button class="btn" id="copy-all">نسخ الكل</button>
         <button class="btn red" id="clear-all">مسح السجل</button>
         <a class="btn" href="index.html">← الرئيسية</a>
       </div>
     </div>
-
     <div class="stats" id="stats"></div>
     <div class="list" id="list"></div>
   </div>
-
   <script>
     const KEY = 'jc_reports_v1';
-
-    function loadReports() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
-        return Array.isArray(raw) ? raw : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function formatTime(iso) {
-      if (!iso) return 'غير محدد';
-      const d = new Date(iso);
-      return isNaN(d.getTime()) ? iso : d.toLocaleString('ar-EG');
-    }
-
+    const loadReports = () => { try { const r = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(r) ? r : []; } catch { return []; } };
     function render() {
-      const reports = loadReports();
-      const total = reports.length;
-      const tvCount = reports.filter(r => r.target).length;
-      const watchCount = total - tvCount;
-
-      document.getElementById('stats').innerHTML = `
-        <div class="stat"><div class="num">${total}</div><div class="lbl">إجمالي البلاغات</div></div>
-        <div class="stat"><div class="num">${watchCount}</div><div class="lbl">بلاغات المشغل</div></div>
-        <div class="stat"><div class="num">${tvCount}</div><div class="lbl">بلاغات القنوات</div></div>
-      `;
-
+      const reports = loadReports(), tvCount = reports.filter(r => r.target).length;
+      document.getElementById('stats').innerHTML = `<div class="stat"><div class="num">${reports.length}</div><div style="color:var(--muted);font-size:.84rem;">إجمالي البلاغات</div></div><div class="stat"><div class="num">${reports.length - tvCount}</div><div style="color:var(--muted);font-size:.84rem;">بلاغات المشغل</div></div><div class="stat"><div class="num">${tvCount}</div><div style="color:var(--muted);font-size:.84rem;">بلاغات القنوات</div></div>`;
       const list = document.getElementById('list');
-      if (!reports.length) {
-        list.innerHTML = '<div class="empty">مفيش بلاغات مسجلة لحد دلوقتي.</div>';
-        return;
-      }
-
+      if (!reports.length) { list.innerHTML = '<div class="empty">مفيش بلاغات مسجلة لحد دلوقتي.</div>'; return; }
       list.innerHTML = reports.map((r, idx) => {
         const isTv = Boolean(r.target);
-        const title = isTv
-          ? `قناة: ${r.target}`
-          : `${r.title || (r.type === 'tv' ? 'مسلسل' : 'فيلم')} (ID: ${r.id || '—'})`;
-        const details = isTv
-          ? `السبب: ${r.reason || 'مشكلة في البث'}`
-          : `السيرفر: #${r.server || 1}${r.type === 'tv' ? ` • الموسم ${r.season || 1} • الحلقة ${r.episode || 1}` : ''} • المشكلة: ${r.issue || 'غير محددة'}`;
-
-        return `
-          <div class="item">
-            <div>
-              <div class="item-title">
-                <span class="pill">${isTv ? 'قناة' : 'مشاهدة'}</span>
-                ${title}
-              </div>
-              <div class="item-meta">${details}<br />الوقت: ${formatTime(r.time)}</div>
-            </div>
-            <div class="actions">
-              <button class="btn" data-copy="${idx}">نسخ</button>
-              <button class="btn" data-del="${idx}">حذف</button>
-            </div>
-          </div>
-        `;
+        const title = isTv ? `قناة: ${r.target}` : `${r.title || (r.type === 'tv' ? 'مسلسل' : 'فيلم')} (ID: ${r.id || '—'})`;
+        const details = isTv ? `السبب: ${r.reason || 'مشكلة في البث'}` : `السيرفر: #${r.server || 1}${r.type === 'tv' ? ` • الموسم ${r.season || 1} • الحلقة ${r.episode || 1}` : ''} • المشكلة: ${r.issue || 'غير محددة'}`;
+        return `<div class="item"><div><div style="font-weight:800;margin-bottom:6px;"><span class="pill">${isTv ? 'قناة' : 'مشاهدة'}</span>${title}</div><div style="color:var(--muted);font-size:.84rem;line-height:1.6;">${details}<br/>الوقت: ${r.time ? new Date(r.time).toLocaleString('ar-EG') : '—'}</div></div><div class="actions"><button class="btn" data-copy="${idx}">نسخ</button><button class="btn" data-del="${idx}">حذف</button></div></div>`;
       }).join('');
-
-      list.querySelectorAll('[data-copy]').forEach(btn => {
-        btn.onclick = () => {
-          const item = reports[Number(btn.dataset.copy)];
-          navigator.clipboard?.writeText(JSON.stringify(item, null, 2)).catch(() => {});
-          btn.textContent = '✓ تم النسخ';
-          setTimeout(() => { btn.textContent = 'نسخ'; }, 1200);
-        };
-      });
-
-      list.querySelectorAll('[data-del]').forEach(btn => {
-        btn.onclick = () => {
-          const next = reports.filter((_, i) => i !== Number(btn.dataset.del));
-          localStorage.setItem(KEY, JSON.stringify(next));
-          render();
-        };
-      });
+      list.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => navigator.clipboard?.writeText(JSON.stringify(reports[Number(b.dataset.copy)], null, 2)).catch(() => {}));
+      list.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { localStorage.setItem(KEY, JSON.stringify(reports.filter((_, i) => i !== Number(b.dataset.del)))); render(); });
     }
-
-    document.getElementById('copy-all').onclick = () => {
-      const reports = loadReports();
-      navigator.clipboard?.writeText(JSON.stringify(reports, null, 2)).catch(() => {});
-      alert('تم نسخ كل البلاغات.');
-    };
-
-    document.getElementById('clear-all').onclick = () => {
-      if (!confirm('متأكد إنك عايز تمسح كل البلاغات؟')) return;
-      localStorage.removeItem(KEY);
-      render();
-    };
-
+    document.getElementById('copy-all').onclick = () => { navigator.clipboard?.writeText(JSON.stringify(loadReports(), null, 2)).catch(() => {}); alert('تم النسخ.'); };
+    document.getElementById('clear-all').onclick = () => { if (confirm('مسح كل البلاغات؟')) { localStorage.removeItem(KEY); render(); } };
     render();
   </script>
 </body>
