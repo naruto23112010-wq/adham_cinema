@@ -6,20 +6,20 @@
   <title>سينما</title>
   <style>
     :root {
-      --bg: #06080e;
-      --card: #111726;
-      --card2: #172034;
-      --accent: #e50914;
-      --accent2: #ff3c46;
-      --muted: #9aa7bc;
-      --border: rgba(255,255,255,.11);
+      --bg: #050811;
+      --card: #0b1324;
+      --card2: #0f1c35;
+      --accent: #38bdf8;
+      --accent2: #0284c7;
+      --muted: #94a3b8;
+      --border: rgba(56, 189, 248, .2);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: #f5f7fb;
+      background: radial-gradient(circle at top, #0d1f3d 0%, var(--bg) 56%);
+      color: #f8fafc;
       padding: 18px;
     }
     .wrap { max-width: 1180px; margin: 0 auto; }
@@ -33,7 +33,7 @@
     }
     .btn {
       background: var(--card2);
-      color: #fff;
+      color: #e2e8f0;
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 9px;
@@ -42,10 +42,16 @@
       font-weight: 700;
       font-size: .88rem;
     }
-    .btn.red { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
-    .btn.ok { background: #15803d; border-color: #22c55e; }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn.cyan {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #050811;
+      border-color: transparent;
+      font-weight: 900;
+    }
+    .btn.ok { background: #0f766e; border-color: #2dd4bf; color: #fff; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
-    select {
+    select, input {
       background: var(--card2);
       color: #fff;
       border: 1px solid var(--border);
@@ -53,6 +59,7 @@
       border-radius: 8px;
     }
     .player-box {
+      position: relative;
       width: 100%;
       aspect-ratio: 16/9;
       background: #000;
@@ -60,7 +67,8 @@
       overflow: hidden;
       border: 1px solid var(--border);
     }
-    .player-box iframe { width: 100%; height: 100%; border: 0; }
+    .player-box iframe,
+    .player-box video { width: 100%; height: 100%; border: 0; display: block; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -78,7 +86,7 @@
       cursor: pointer;
       color: #fff;
     }
-    .ep-card.active { border-color: var(--accent); background: rgba(229,9,20,.2); }
+    .ep-card.active { border-color: var(--accent); background: rgba(56, 189, 248, .18); }
     .seq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 12px; }
     .seq-card {
       background: var(--card2);
@@ -88,6 +96,7 @@
       color: #fff;
       text-decoration: none;
     }
+    .seq-card:hover { border-color: var(--accent); }
     .seq-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
     .seq-body {
       padding: 8px;
@@ -97,7 +106,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .sub-note { color: #fbbf24; font-size: .88rem; margin: 8px 0 0; line-height: 1.6; }
+    .sub-note { color: var(--accent); font-size: .88rem; margin: 8px 0 0; line-height: 1.6; }
+    .vtt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .vtt-row input { flex: 1; min-width: 220px; }
   </style>
 </head>
 <body>
@@ -113,7 +124,15 @@
     </div>
 
     <div class="controls" id="servers-bar"></div>
-    <div class="player-box"><iframe id="player" allowfullscreen allow="autoplay; encrypted-media"></iframe></div>
+    <div class="player-box" id="player-box">
+      <iframe id="player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+
+    <div class="vtt-row">
+      <input id="direct-media-url" type="url" placeholder="رابط مباشر (.mp4 / .m3u8) لتشغيل ترجمة خارجية..." />
+      <input id="vtt-url" type="url" placeholder="رابط ملف ترجمة عربي (.vtt) اختياري..." />
+      <button class="btn cyan" id="play-direct-btn">تشغيل بترجمة VTT</button>
+    </div>
 
     <div class="controls">
       <button class="btn" id="next-btn">↻ السيرفر التالي</button>
@@ -124,7 +143,7 @@
     </div>
 
     <p class="sub-note">
-      💡 المشغلات الخارجية لا تضمن توفر دبلجة عربية لكل كرتون؛ لو الصوت أو الترجمة مش عربي بدّل السيرفر أو استخدم أزرار البحث السريع.
+      💡 المشغلات الخارجية لا تضمن دبلجة عربية لكل كرتون؛ الموقع يرتب السيرفرات تلقائياً حسب الأنجح عندك، ولو ظهر إعلان مزعج أو ترجمة غلط بدّل السيرفر أو بلّغ.
     </p>
 
     <div class="panel" id="episodes-panel" style="display:none;">
@@ -147,7 +166,7 @@
 
     <div class="panel">
       <div id="meta" style="color:var(--muted); font-size:0.9rem; margin-bottom:8px;"></div>
-      <p id="overview" style="margin:0; line-height:1.7; color:#dce3ed;"></p>
+      <p id="overview" style="margin:0; line-height:1.7; color:#dbeafe;"></p>
     </div>
   </div>
 
@@ -155,6 +174,7 @@
   <script>
     const API_KEY = '6610f3cb9a6526be075db072322f7f9d';
     const IMG = 'https://image.tmdb.org/t/p/w500';
+    const SCORE_KEY = 'jc_server_scores_v1';
     const params = new URLSearchParams(location.search);
     const type = params.get('type') === 'tv' ? 'tv' : 'movie';
     const id = params.get('id');
@@ -167,52 +187,72 @@
     let current = 0;
     let trailerKey = '';
     let movieData = null;
+    let orderedServers = [];
+    let successTimer = null;
 
     document.documentElement.lang = siteLang === 'ar' ? 'ar' : 'en';
     document.documentElement.dir = siteLang === 'ar' ? 'rtl' : 'ltr';
     document.title = siteLang === 'ar' ? 'سينما' : 'Just Cima';
 
+    function loadScores() {
+      try { return JSON.parse(localStorage.getItem(SCORE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function bumpScore(key, delta) {
+      const scores = loadScores();
+      scores[key] = (scores[key] || 0) + delta;
+      localStorage.setItem(SCORE_KEY, JSON.stringify(scores));
+    }
+
     function getServers() {
-      const list = [
+      const scores = loadScores();
+      const raw = [
         {
-          name: 'VidSrc ME (عربي)',
-          url: type === 'tv'
-            ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}&ds_lang=ar`
-            : `https://vidsrc.me/embed/movie?tmdb=${id}&ds_lang=ar`
-        },
-        {
-          name: 'VidSrc XYZ',
+          key: 'vidsrc_xyz',
+          name: 'VidSrc XYZ • CC',
           url: type === 'tv'
             ? `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}?ds_lang=ar`
             : `https://vidsrc.xyz/embed/movie/${id}?ds_lang=ar`
         },
         {
-          name: 'VidLink (CC)',
+          key: 'vidlink',
+          name: 'VidLink • CC',
           url: type === 'tv'
             ? `https://vidlink.pro/tv/${id}/${season}/${episode}?sub_lang=ar`
             : `https://vidlink.pro/movie/${id}?sub_lang=ar`
         },
         {
+          key: 'autoembed',
           name: 'AutoEmbed',
           url: type === 'tv'
             ? `https://player.autoembed.cc/embed/tv/${id}/${season}/${episode}`
             : `https://player.autoembed.cc/embed/movie/${id}`
         },
         {
+          key: 'multiembed',
           name: 'SuperEmbed',
           url: type === 'tv'
             ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}`
             : `https://multiembed.mov/?video_id=${id}&tmdb=1`
         },
         {
+          key: 'vidsrc_me',
+          name: 'VidSrc ME • AR',
+          url: type === 'tv'
+            ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}&ds_lang=ar`
+            : `https://vidsrc.me/embed/movie?tmdb=${id}&ds_lang=ar`
+        },
+        {
+          key: 'twoembed',
           name: '2Embed',
           url: type === 'tv'
             ? `https://www.2embed.cc/embedtv/${id}&s=${season}&e=${episode}`
             : `https://www.2embed.cc/embed/${id}`
         }
       ];
-      if (trailerKey) list.push({ name: 'التريلر الرسمي', url: `https://www.youtube.com/embed/${trailerKey}` });
-      return list;
+      raw.sort((a, b) => (scores[b.key] || 0) - (scores[a.key] || 0));
+      if (trailerKey) raw.push({ key: 'trailer', name: 'التريلر الرسمي', url: `https://www.youtube.com/embed/${trailerKey}` });
+      return raw;
     }
 
     function updateUrl() {
@@ -224,21 +264,44 @@
       history.replaceState(null, '', u.toString());
     }
 
-    function renderServers() {
-      const servers = getServers();
-      if (current >= servers.length) current = 0;
+    function renderServers(rebuildOrder = false) {
+      if (rebuildOrder || !orderedServers.length) orderedServers = getServers();
+      if (current >= orderedServers.length) current = 0;
+
       const bar = document.getElementById('servers-bar');
-      bar.innerHTML = servers
-        .map((s, i) => `<button class="btn ${i === current ? 'red' : ''}" data-i="${i}">${s.name}</button>`)
+      bar.innerHTML = orderedServers
+        .map((s, i) => `<button class="btn ${i === current ? 'cyan' : ''}" data-i="${i}">${s.name}</button>`)
         .join('');
       bar.querySelectorAll('button').forEach((b) => {
         b.onclick = () => {
           current = Number(b.dataset.i);
-          renderServers();
+          renderServers(false);
         };
       });
-      document.getElementById('player').src = servers[current].url;
+
+      const box = document.getElementById('player-box');
+      const activeServer = orderedServers[current];
+      box.innerHTML = `<iframe id="player" src="${activeServer.url}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+
+      clearTimeout(successTimer);
+      if (activeServer.key !== 'trailer') {
+        successTimer = setTimeout(() => bumpScore(activeServer.key, 1), 35000);
+      }
     }
+
+    document.getElementById('play-direct-btn').onclick = () => {
+      const mediaUrl = document.getElementById('direct-media-url').value.trim();
+      const vttUrl = document.getElementById('vtt-url').value.trim();
+      if (!mediaUrl) return alert('اكتب رابط فيديو مباشر (.mp4 أو .m3u8).');
+      clearTimeout(successTimer);
+      const box = document.getElementById('player-box');
+      box.innerHTML = `
+        <video id="direct-video" controls autoplay playsinline crossorigin="anonymous">
+          <source src="${mediaUrl}" />
+          ${vttUrl ? `<track kind="subtitles" srclang="ar" label="العربية" src="${vttUrl}" default />` : ''}
+        </video>
+      `;
+    };
 
     function openExternalSearch(suffix) {
       const baseTitle = movieData?.title || movieData?.name || document.getElementById('title').textContent || '';
@@ -255,7 +318,7 @@
       document.getElementById('episodes-grid').innerHTML = eps
         .map(
           (ep) =>
-            `<button class="ep-card ${ep.episode_number === episode ? 'active' : ''}" data-ep="${ep.episode_number}"><div style="font-size:.8rem;color:#fca5a5;font-weight:800;">الحلقة ${ep.episode_number}</div><div style="font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ep.name || `الحلقة ${ep.episode_number}`}</div></button>`
+            `<button class="ep-card ${ep.episode_number === episode ? 'active' : ''}" data-ep="${ep.episode_number}"><div style="font-size:.8rem;color:var(--accent);font-weight:800;">الحلقة ${ep.episode_number}</div><div style="font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ep.name || `الحلقة ${ep.episode_number}`}</div></button>`
         )
         .join('');
       document.querySelectorAll('.ep-card').forEach((card) => {
@@ -263,7 +326,7 @@
           episode = Number(card.dataset.ep);
           updateUrl();
           loadSeasonEpisodes(season);
-          renderServers();
+          renderServers(true);
         };
       });
     }
@@ -334,7 +397,10 @@
     }
 
     document.getElementById('report-btn').onclick = () => {
-      const issue = prompt('اكتب نوع المشكلة (سيرفر واقع / ترجمة متأخرة / صوت / حلقة ناقصة):') || 'سيرفر لا يعمل';
+      clearTimeout(successTimer);
+      const activeServer = orderedServers[current];
+      if (activeServer?.key && activeServer.key !== 'trailer') bumpScore(activeServer.key, -3);
+      const issue = prompt('اكتب نوع المشكلة (سيرفر واقع / ترجمة متأخرة / صوت / إعلان مزعج):') || 'سيرفر لا يعمل';
       const reports = JSON.parse(localStorage.getItem('jc_reports_v1') || '[]');
       const record = {
         type,
@@ -342,14 +408,16 @@
         title: movieData?.title || movieData?.name || '',
         season,
         episode,
-        server: current + 1,
+        server: activeServer?.name || `Server ${current + 1}`,
         issue,
         time: new Date().toISOString()
       };
       reports.unshift(record);
       localStorage.setItem('jc_reports_v1', JSON.stringify(reports.slice(0, 100)));
       navigator.clipboard?.writeText(JSON.stringify(record)).catch(() => {});
-      if (confirm('تم تسجيل البلاغ. تفتح صفحة سجل البلاغات؟')) location.href = 'reports.html';
+      current += 1;
+      renderServers(false);
+      if (confirm('تم تسجيل البلاغ وتقليل تقييم السيرفر الحالي. تفتح صفحة سجل البلاغات؟')) location.href = 'reports.html';
     };
 
     async function init() {
@@ -384,7 +452,7 @@
           episode = 1;
           updateUrl();
           await loadSeasonEpisodes(season);
-          renderServers();
+          renderServers(true);
         };
       } else if (d.belongs_to_collection?.id) {
         loadMovieCollection(d.belongs_to_collection.id);
@@ -392,14 +460,14 @@
 
       loadSimilar();
       setupSave();
-      renderServers();
+      renderServers(true);
     }
 
-    document.getElementById('next-btn').onclick = () => { current += 1; renderServers(); };
-    document.getElementById('next-ep-btn').onclick = async () => { episode += 1; updateUrl(); await loadSeasonEpisodes(season); renderServers(); };
+    document.getElementById('next-btn').onclick = () => { current += 1; renderServers(false); };
+    document.getElementById('next-ep-btn').onclick = async () => { episode += 1; updateUrl(); await loadSeasonEpisodes(season); renderServers(true); };
     document.getElementById('dub-yt-btn').onclick = () => openExternalSearch('مدبلج عربي');
     document.getElementById('sub-yt-btn').onclick = () => openExternalSearch('مترجم عربي');
-    document.getElementById('fs-btn').onclick = () => document.querySelector('.player-box')?.requestFullscreen?.();
+    document.getElementById('fs-btn').onclick = () => document.getElementById('player-box')?.requestFullscreen?.();
     init();
   </script>
 </body>
