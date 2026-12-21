@@ -173,12 +173,6 @@
             <option value="27">رعب</option>
             <option value="10751">عائلي</option>
           </select>
-          <select class="arrow-select" id="audio-select">
-            <option value="">▾ الصوت</option>
-            <option value="ar">عربي</option>
-            <option value="ja">ياباني</option>
-            <option value="en">إنجليزي</option>
-          </select>
         </div>
       </div>
       <div class="grid" id="sec-grid"></div>
@@ -271,15 +265,38 @@
     async function loadSection(append = false) {
       const tLang = lang === 'ar' ? 'ar-SA' : 'en-US';
       const genre = document.getElementById('genre-select').value;
-      const audio = document.getElementById('audio-select').value;
       const isTv = currentCat === 'series' || currentCat === 'anime';
       const media = isTv ? 'tv' : 'movie';
-      const params = new URLSearchParams({ api_key: API_KEY, language: tLang, sort_by: 'popularity.desc', page: String(pageNum) });
-      if (currentCat === 'anime') { params.set('with_genres', genre ? `16,${genre}` : '16'); params.set('with_original_language', audio || 'ja'); }
-      else if (currentCat === 'cartoons') { params.set('with_genres', genre ? `16,${genre}` : '16'); if (audio) params.set('with_original_language', audio); }
-      else { if (genre) params.set('with_genres', genre); if (audio) params.set('with_original_language', audio); }
+      const params = new URLSearchParams({
+        api_key: API_KEY,
+        language: tLang,
+        sort_by: 'popularity.desc',
+        page: String(pageNum)
+      });
+
+      if (currentCat === 'anime') {
+        params.set('with_genres', genre ? `16,${genre}` : '16');
+        params.set('with_original_language', 'ja');
+      } else if (currentCat === 'cartoons') {
+        params.set('with_genres', genre ? `16,${genre}` : '16');
+      } else if (genre) {
+        params.set('with_genres', genre);
+      }
+
       const data = await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r => r.json());
-      const items = (data.results || []).filter(x => x.poster_path);
+      let items = (data.results || []).filter(x => x.poster_path);
+
+      // لو اللغة عربي وفيه عناصر من غير وصف/ترجمة، نجيب الإنجليزي كبديل تلقائي
+      if (lang === 'ar' && items.length > 0 && items.some(x => !x.overview)) {
+        params.set('language', 'en-US');
+        const fallbackData = await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r => r.json());
+        const enMap = new Map((fallbackData.results || []).map(x => [x.id, x]));
+        items = items.map(it => {
+          const en = enMap.get(it.id);
+          return { ...it, overview: it.overview || en?.overview || '' };
+        });
+      }
+
       if (!append) renderHero(items, `TOP 1 • ${CAT_LABELS[currentCat] || ''}`);
       const grid = document.getElementById('sec-grid');
       const html = items.map(it => cardHTML(it, media)).join('');
@@ -332,7 +349,6 @@
     document.querySelectorAll('.cat-pill[data-cat]').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
     document.querySelectorAll('.dock-btn').forEach(b => b.onclick = () => setCategory(b.dataset.dock));
     document.getElementById('genre-select').onchange = () => { pageNum = 1; loadSection(false); };
-    document.getElementById('audio-select').onchange = () => { pageNum = 1; loadSection(false); };
     document.getElementById('more-btn').onclick = () => { pageNum += 1; loadSection(true); };
     document.getElementById('tv-close').onclick = () => { if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; } document.getElementById('tv-video-wrap').innerHTML = ''; document.getElementById('tv-stage').classList.remove('open'); };
     document.getElementById('add-stream-btn').onclick = () => {
