@@ -2,77 +2,48 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b14">
-<title>ADHAM CINEMA</title>
+<title>JUST CINEMA</title>
 <style>
-:root{--bg:#070b14;--panel:#0d1422;--panel2:#111c2e;--blue:#1677ff;--gold:#d8ae4b;--text:#f4f6fb;--muted:#9aa8bd;--line:#1c2b43}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-a{color:inherit;text-decoration:none}button,input{font:inherit}
-.top{height:66px;display:flex;align-items:center;gap:22px;padding:0 4.5%;background:#080e19;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.logo{font-weight:900;font-size:22px;letter-spacing:.5px;white-space:nowrap}.logo b{color:var(--gold)}
-.nav{display:flex;gap:20px;color:#c2ccda;font-size:14px}.nav a:hover,.nav a.active{color:var(--gold)}
-.search{margin-right:auto;display:flex;align-items:center;background:#111b2b;border:1px solid #263a58;border-radius:22px;padding:8px 13px;width:min(290px,36vw)}
-.search input{background:transparent;border:0;outline:0;color:white;width:100%;font-size:13px}
-main{max-width:1180px;margin:auto;padding:22px 4.5% 60px}
-.hero{height:300px;border-radius:17px;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(5,9,17,.15),#070b14 95%),linear-gradient(0deg,rgba(5,9,17,.9),transparent 65%),url('https://images.unsplash.com/photo-1489599849927-2ee91国?auto=format&fit=crop&w=1600&q=80') center/cover;border:1px solid #263b5b}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 5%,rgba(5,9,17,.8) 80%)}
-.hero-content{position:absolute;right:32px;bottom:27px;max-width:510px;z-index:1}
-.kicker{color:var(--gold);font-size:12px;font-weight:bold;margin-bottom:12px}.hero h1{font-size:30px;margin:0 0 10px}.hero p{color:#d0d8e4;font-size:13px;line-height:1.9;margin:0 0 17px}
-.actions{display:flex;gap:9px}.btn{border:0;border-radius:8px;padding:10px 17px;font-weight:bold;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#17243a;color:#e8eef8;border:1px solid #314765}
-.section{margin-top:27px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section h2{font-size:18px;margin:0;border-right:3px solid var(--gold);padding-right:10px}.more{font-size:12px;color:var(--muted)}
-.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap;background:#101a2b;border:1px solid #253956;color:#b8c5d7;border-radius:18px;padding:7px 14px;font-size:12px;cursor:pointer}.chip.active,.chip:hover{background:#122e56;border-color:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
-.movie{min-width:0;cursor:pointer}.poster{height:164px;border-radius:9px;overflow:hidden;position:relative;background:#14233a;border:1px solid #223753}
-.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.movie:hover img{transform:scale(1.05)}
-.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-.tag{position:absolute;top:7px;right:7px;z-index:1;background:rgba(5,10,19,.85);border:1px solid #314969;border-radius:5px;padding:4px 6px;font-size:9px;color:#e7c66e}
-.movie h3{font-size:12px;margin:8px 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:10px;color:var(--muted);margin:0 2px}
-.empty{display:none;color:var(--muted);padding:22px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-.footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;color:#75849a;text-align:center;font-size:11px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(520px,100%);background:#0e1727;border:1px solid #2a4264;border-radius:15px;padding:20px}.dialog h2{margin:0 0 9px;color:var(--gold)}.dialog p{color:#c0cada;line-height:1.8;font-size:13px}.close{float:left;background:#1a2940;color:white;border:0;border-radius:7px;padding:6px 10px}
-@media(max-width:760px){.top{gap:12px;padding:0 14px;height:60px}.logo{font-size:17px}.nav{gap:11px;font-size:11px}.search{width:125px;padding:7px 9px}.hero{height:235px}.hero-content{right:18px;bottom:17px;left:15px}.hero h1{font-size:22px}.hero p{font-size:11px;line-height:1.7;margin-bottom:10px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.poster{height:150px}main{padding:15px 13px 40px}}
-@media(min-width:1000px){.poster{height:205px}}
-</style>
-</head>
+:root{--bg:#050914;--panel:#0b1425;--blue:#1677ff;--gold:#d9b45b;--muted:#9aa9bf;--white:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#10264c 0,transparent 45%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#050914ed;backdrop-filter:blur(12px);border-bottom:1px solid #1c2c48;padding:14px 4%;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:white}.logo span{color:var(--gold)}
+nav{display:flex;gap:15px;flex:1;flex-wrap:wrap}nav button,.settings{background:none;border:0;color:#cbd5e5;font-weight:700;cursor:pointer;font-size:14px}
+.search{display:flex;gap:8px;min-width:min(100%,260px)}input{background:#111e33;border:1px solid #2b4264;border-radius:10px;padding:11px 13px;color:white;outline:none;min-width:0;flex:1}
+button.primary{background:linear-gradient(110deg,#1266db,#258cff);border:0;color:white;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer}
+.hero{margin:22px 4% 28px;min-height:280px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(90deg,#07101f 10%,#07101f99 55%,transparent),url('https://image.tmdb.org/t/p/original/8b8R8l4ji3z8aV4f8f8f8f8f8f8.jpg') center/cover,#10264c;display:flex;align-items:end;padding:32px;border:1px solid #223959}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050914 0,transparent 65%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:620px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,52px);margin:8px 0}.hero p{color:#c3cfe0;line-height:1.8;margin:0 0 18px}
+main{padding:0 4% 50px}.section{margin:28px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section h2{font-size:21px;margin:0}.section h2:before{content:"";display:inline-block;width:4px;height:21px;background:var(--gold);border-radius:4px;margin-left:10px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:17px}.card{min-width:0;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-5px)}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#15243b;border:1px solid #243653}.card-title{font-weight:750;font-size:14px;margin:8px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted);margin:0 2px}.empty,.status{color:var(--muted);padding:18px;background:#0a1425;border:1px solid #1e304d;border-radius:12px}
+footer{text-align:center;padding:25px;color:#788aa5;border-top:1px solid #1c2c48;font-size:12px}
+dialog{background:#0b1629;color:white;border:1px solid #2c4569;border-radius:16px;width:min(92vw,650px);padding:22px}dialog::backdrop{background:#000b}.detail{display:grid;grid-template-columns:160px 1fr;gap:20px}.detail img{width:100%;border-radius:12px}.detail p{color:#c1ccdc;line-height:1.8}.close{float:left;background:#1a2a43;color:white;border:0;border-radius:8px;padding:7px 12px}
+@media(max-width:650px){header{gap:12px}.search{order:3;width:100%}.hero{min-height:250px;padding:22px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:12px}.detail{grid-template-columns:105px 1fr}}
+</style></head>
 <body>
-<header class="top">
- <a class="logo" href="#"><b>ADHAM</b> CINEMA</a>
- <nav class="nav"><a class="active" href="#">الرئيسية</a><a href="#movies">أفلام</a><a href="#series">مسلسلات</a><a href="#anime">أنمي</a><a href="#cartoon">كرتون</a></nav>
- <label class="search">⌕ <input id="search" placeholder="ابحث عن فيلم أو مسلسل..."></label>
-</header>
-<main>
- <section class="hero">
-  <div class="hero-content"><div class="kicker">اختيار الأسبوع · ADHAM CINEMA</div><h1>ليلتك تبدأ بفيلم يستحق المشاهدة</h1><p>اكتشف أحدث الإضافات، وتصفّح مكتبة الأفلام والمسلسلات والأنمي في مكان واحد.</p><div class="actions"><button class="btn primary" onclick="document.querySelector('#movies').scrollIntoView({behavior:'smooth'})">استكشف المكتبة ▶</button><button class="btn secondary" onclick="showInfo()">عن المنصة</button></div></div>
- </section>
- <section class="section"><div class="section-head"><h2>تصفّح حسب التصنيف</h2></div><div class="filters" id="filters"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="movie">أفلام</button><button class="chip" data-filter="series">مسلسلات</button><button class="chip" data-filter="anime">أنمي</button><button class="chip" data-filter="cartoon">كرتون</button><button class="chip" data-filter="action">أكشن</button><button class="chip" data-filter="drama">دراما</button></div></section>
- <section class="section" id="movies"><div class="section-head"><h2>أضيفت مؤخراً</h2><span class="more">عرض الكل ←</span></div><div class="grid" id="grid"></div><div class="empty" id="empty">مفيش نتائج مطابقة للبحث.</div></section>
- <section class="section" id="series"><div class="section-head"><h2>مسلسلات تستحق المتابعة</h2></div><div class="grid" id="seriesGrid"></div></section>
- <section class="section" id="anime"><div class="section-head"><h2>عالم الأنمي</h2></div><div class="grid" id="animeGrid"></div></section>
- <div class="footer">ADHAM CINEMA · واجهة تجريبية لاكتشاف الأعمال السينمائية · المحتوى المعروض أمثلة توضيحية</div>
-</main>
-<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('show')"><div class="dialog"><button class="close" onclick="document.querySelector('#modal').classList.remove('show')">إغلاق</button><h2 id="dialogTitle">ADHAM CINEMA</h2><p id="dialogText">منصة تجريبية لعرض وتنظيم الأعمال السينمائية.</p><p>تشغيل الأعمال يتطلب مصدر فيديو مصرحاً به أو رابطاً تملكه.</p></div></div>
+<header><div class="logo">JUST <span>CINEMA</span></div>
+<nav><button onclick="loadHome()">الرئيسية</button><button onclick="loadCategory('movie')">أفلام</button><button onclick="loadCategory('tv')">مسلسلات</button><button onclick="loadAnime()">أنمي</button></nav>
+<div class="search"><input id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." onkeydown="if(event.key==='Enter')searchNow()"><button class="primary" onclick="searchNow()">بحث</button></div>
+<button class="settings" onclick="setKey()">إعدادات API</button></header>
+<section class="hero"><div class="hero-content"><div class="eyebrow">YOUR NEXT FAVORITE</div><h1>عالم السينما بين إيديك</h1><p>اكتشف أحدث الأفلام والمسلسلات والأنمي، وابحث عن أعمالك المفضلة وشاهد تفاصيلها.</p><button class="primary" onclick="loadHome()">اكتشف الآن</button></div></section>
+<main><div id="status" class="status">للبدء، اضغط «إعدادات API» وأدخل API Key (v3) من TMDB. لا تدخل Read Access Token هنا.</div><div id="sections"></div></main>
+<footer>JUST CINEMA · بيانات الأفلام والمسلسلات مقدمة بواسطة TMDB. هذا الموقع غير تابع لـ TMDB.</footer>
+<dialog id="details"><button class="close" onclick="document.getElementById('details').close()">إغلاق</button><div id="detailBody"></div></dialog>
 <script>
-const data=[
- {t:"The Dark Knight",y:"2008",c:"movie action",g:"فيلم",i:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"},
- {t:"Avengers: Endgame",y:"2019",c:"movie action",g:"فيلم",i:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"},
- {t:"Interstellar",y:"2014",c:"movie drama",g:"فيلم",i:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6M.jpg"},
- {t:"Spider-Man: No Way Home",y:"2021",c:"movie action",g:"فيلم",i:"https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg"},
- {t:"Dune: Part Two",y:"2024",c:"movie action",g:"فيلم",i:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"},
- {t:"Joker",y:"2019",c:"movie drama",g:"فيلم",i:"https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"},
- {t:"Loki",y:"2021",c:"series",g:"مسلسل",i:"https://image.tmdb.org/t/p/w500/voHU＿久久?"},
- {t:"Wednesday",y:"2022",c:"series",g:"مسلسل",i:"https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg"},
- {t:"Breaking Bad",y:"2008",c:"series drama",g:"مسلسل",i:"https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg"},
- {t:"The Last of Us",y:"2023",c:"series drama",g:"مسلسل",i:"https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg"},
- {t:"Attack on Titan",y:"2013",c:"anime action",g:"أنمي",i:"https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg"},
- {t:"Demon Slayer",y:"2019",c:"anime",g:"أنمي",i:"https://image.tmdb.org/t/p/w500/xUfR現在.jpg"},
- {t:"Toy Story",y:"1995",c:"cartoon",g:"كرتون",i:"https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"}
-];
-function card(x){return `<article class="movie" data-cat="${x.c}" data-title="${x.t.toLowerCase()}" onclick="openCard('${x.t.replace(/'/g,"")}','${x.y}')"><div class="poster"><span class="tag">${x.g}</span><img src="${x.i}" alt="${x.t}" loading="lazy" onerror="this.style.display='none'"></div><h3>${x.t}</h3><p class="meta">${x.y} · ${x.g}</p></article>`}
-function render(){let grid=document.querySelector('#grid');grid.innerHTML=data.filter(x=>x.c.includes('movie')).map(card).join('');document.querySelector('#seriesGrid').innerHTML=data.filter(x=>x.c.includes('series')).map(card).join('');document.querySelector('#animeGrid').innerHTML=data.filter(x=>x.c.includes('anime')).map(card).join('')}
-render();
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');let f=b.dataset.filter;document.querySelectorAll('.movie').forEach(x=>x.style.display=(f==='all'||x.dataset.cat.includes(f))?'':'none')}));
-document.querySelector('#search').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase(),n=0;document.querySelectorAll('.movie').forEach(x=>{let ok=x.dataset.title.includes(q);x.style.display=ok?'':'none';if(ok)n++});document.querySelector('#empty').style.display=n?'none':'block'});
-function openCard(t,y){document.querySelector('#dialogTitle').textContent=t;document.querySelector('#dialogText').textContent='سنة العرض: '+y+' — هذه بطاقة تعريف تجريبية. أضف لاحقاً وصف العمل ومصدر العرض المصرّح به.';document.querySelector('#modal').classList.add('show')}
-function showInfo(){document.querySelector('#dialogTitle').textContent='ADHAM CINEMA';document.querySelector('#dialogText').textContent='واجهة سينمائية عربية بتصميم داكن وألوان أزرق وذهبي، مع مكتبة منظمة وبحث وتصنيفات.';document.querySelector('#modal').classList.add('show')}
-</script>
-</body></html>
+const BASE='https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/w500';
+let apiKey=localStorage.getItem('jc_tmdb_key')||'';
+function setKey(){let k=prompt('أدخل TMDB API Key (v3) فقط. لا تدخل Read Access Token:',apiKey);if(k===null)return;k=k.trim();if(!k){alert('لم يتم إدخال مفتاح.');return;}apiKey=k;localStorage.setItem('jc_tmdb_key',k);loadHome();}
+async function api(path){if(!apiKey){throw Error('أدخل API Key من زر إعدادات API أولاً.');}let u=new URL(BASE+path);u.searchParams.set('api_key',apiKey);u.searchParams.set('language','ar-EG');let r=await fetch(u);if(!r.ok)throw Error('تعذر جلب البيانات. راجع API Key أو اتصال الإنترنت.');return r.json();}
+function say(t){document.getElementById('status').textContent=t;document.getElementById('status').style.display='block'}
+function hideStatus(){document.getElementById('status').style.display='none'}
+function titleOf(x,type){return x.title||x.name||'بدون عنوان'}
+function poster(x){return x.poster_path?IMG+x.poster_path:'https://placehold.co/500x750/101c30/d9b45b?text=JUST+CINEMA'}
+function card(x,type){let d=document.createElement('div');d.className='card';d.innerHTML=`<img class="poster" loading="lazy" src="${poster(x)}" alt=""><div class="card-title"></div><div class="meta"></div>`;d.querySelector('.card-title').textContent=titleOf(x,type);d.querySelector('.meta').textContent=(x.release_date||x.first_air_date||'').slice(0,4)+(x.vote_average?' · ★ '+x.vote_average.toFixed(1):'');d.onclick=()=>details(x.id,type);return d}
+function section(name,items,type){let s=document.createElement('section');s.className='section';s.innerHTML='<div class="section-head"><h2></h2></div><div class="grid"></div>';s.querySelector('h2').textContent=name;let g=s.querySelector('.grid');items.forEach(x=>g.appendChild(card(x,type)));if(!items.length)g.innerHTML='<div class="empty">لا توجد نتائج.</div>';document.getElementById('sections').appendChild(s)}
+async function loadHome(){document.getElementById('sections').innerHTML='';try{say('جاري تحميل الأفلام والمسلسلات...');let [m,t]=await Promise.all([api('/trending/movie/week'),api('/trending/tv/week')]);hideStatus();section('أفلام رائجة',m.results,'movie');section('مسلسلات رائجة',t.results,'tv');}catch(e){say(e.message)}}
+async function loadCategory(type){document.getElementById('sections').innerHTML='';try{say('جاري التحميل...');let d=await api(type==='movie'?'/movie/popular':'/tv/popular');hideStatus();section(type==='movie'?'أفلام شائعة':'مسلسلات شائعة',d.results,type)}catch(e){say(e.message)}}
+async function loadAnime(){document.getElementById('sections').innerHTML='';try{say('جاري تحميل الأنمي...');let d=await api('/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc');hideStatus();section('أنمي',d.results,'tv')}catch(e){say(e.message)}}
+async function searchNow(){let q=document.getElementById('searchInput').value.trim();if(!q)return;document.getElementById('sections').innerHTML='';try{say('جاري البحث...');let d=await api('/search/multi?query='+encodeURIComponent(q));hideStatus();let items=(d.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv');section('نتائج البحث',items,'multi')}catch(e){say(e.message)}}
+async function details(id,type){try{let d=await api('/'+type+'/'+id);document.getElementById('detailBody').innerHTML='';let wrap=document.createElement('div');wrap.className='detail';let img=document.createElement('img');img.src=poster(d);let info=document.createElement('div');let h=document.createElement('h2');h.textContent=titleOf(d,type);let meta=document.createElement('div');meta.className='meta';meta.textContent=(d.release_date||d.first_air_date||'')+' · '+(d.vote_average?'★ '+d.vote_average.toFixed(1):'');let p=document.createElement('p');p.textContent=d.overview||'لا يوجد وصف متاح باللغة العربية.';info.append(h,meta,p);wrap.append(img,info);document.getElementById('detailBody').append(wrap);document.getElementById('details').showModal()}catch(e){alert(e.message)}}
+if(apiKey)loadHome();else say('اضغط «إعدادات API» وأدخل API Key (v3) للبدء. المفتاح يُحفظ في هذا المتصفح فقط.');
+</script></body></html>
