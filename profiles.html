@@ -5,66 +5,254 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مين بيتفرج؟ — Just Cima</title>
   <style>
-    :root { --bg:#07090f; --card:#121826; --accent:#e50914; --muted:#98a4b8; --border:rgba(255,255,255,.12); }
-    * { box-sizing:border-box; }
+    :root {
+      --bg: #050811;
+      --bg-elevated: #0b1324;
+      --card: rgba(11, 19, 36, 0.86);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.22);
+      --muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.22);
+    }
+    * { box-sizing: border-box; }
     body {
-      margin:0; min-height:100vh; font-family:system-ui,-apple-system,sans-serif;
-      background:radial-gradient(circle at top,#1d273b 0%,var(--bg) 68%); color:#fff;
-      display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(5, 8, 17, 0.72) 0%, rgba(5, 8, 17, 0.94) 100%),
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(14, 165, 233, 0.16), transparent 50%),
+        var(--bg);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .brand { font-weight:900; font-size:1.5rem; margin-bottom:8px; }
-    .brand span { color:var(--accent); }
-    h1 { margin:0 0 26px; font-size:1.9rem; }
-    .grid { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; max-width:900px; }
-    .tile { width:148px; text-align:center; }
+    .backdrop-strip {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(120deg, #09152b 0%, #050811 45%, #0c2340 100%);
+      background-size: 200% 200%;
+      animation: bgShift 14s ease-in-out infinite alternate;
+    }
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1.55rem; letter-spacing: 0.3px; }
+    .brand span { color: var(--accent); }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; text-align: center; }
+    .subtitle {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 960px;
+    }
+    .tile { width: 152px; text-align: center; }
     .avatar-box {
-      width:148px; height:148px; border-radius:18px; overflow:hidden; position:relative;
-      border:2px solid var(--border); cursor:pointer; background:var(--card); transition:transform .16s, border-color .16s;
+      width: 152px;
+      height: 152px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      background: var(--card);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .avatar-box:hover { transform:translateY(-4px); border-color:var(--accent); }
-    .avatar-box img { width:100%; height:100%; object-fit:cover; display:block; }
-    .lock { position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,.78); padding:3px 7px; border-radius:6px; font-size:.82rem; }
-    .name { margin-top:10px; font-weight:800; color:#e6edf7; }
-    .tile-actions { display:flex; gap:6px; justify-content:center; margin-top:6px; }
-    .mini { background:#182133; color:#cbd5e1; border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-size:.75rem; cursor:pointer; }
+    .avatar-box:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px var(--accent-soft);
+    }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lock {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(5, 8, 17, 0.85);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+    }
+    .owner-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(56, 189, 248, 0.92);
+      color: #050811;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+    .name { margin-top: 10px; font-weight: 800; color: #f1f5f9; }
+    .tile-actions { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+    .mini {
+      background: var(--bg-elevated);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .mini:hover { border-color: var(--accent); color: #fff; }
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
     .create-btn {
-      margin-top:28px; background:linear-gradient(135deg,var(--accent),#ff3b46); color:#fff; border:0;
-      padding:12px 26px; border-radius:12px; font-weight:800; cursor:pointer; font-size:1rem;
-      box-shadow:0 8px 24px rgba(229,9,20,.35);
+      background: linear-gradient(135deg, #0284c7, var(--accent));
+      color: #050811;
+      border: 0;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 10px 26px var(--accent-soft);
+    }
+    .ghost-btn {
+      background: var(--card);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
     }
     .modal-bg {
-      position:fixed; inset:0; background:rgba(0,0,0,.78); display:none;
-      align-items:center; justify-content:center; padding:18px; z-index:50;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
     }
-    .modal-bg.open { display:flex; }
-    .modal { width:100%; max-width:420px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
-    .modal h2 { margin:0 0 14px; font-size:1.2rem; }
-    .modal input[type="text"], .modal input[type="password"] {
-      width:100%; background:#0b0f17; color:#fff; border:1px solid var(--border);
-      padding:10px 12px; border-radius:9px; margin-bottom:12px; font-size:.95rem;
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
     }
-    .presets { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
-    .preset { border:2px solid transparent; border-radius:12px; overflow:hidden; cursor:pointer; aspect-ratio:1/1; background:#0b0f17; }
-    .preset.active { border-color:var(--accent); }
-    .preset img { width:100%; height:100%; object-fit:cover; display:block; }
-    .upload-lbl { display:block; font-size:.84rem; color:var(--muted); margin-bottom:12px; }
-    .actions { display:flex; gap:10px; justify-content:flex-end; margin-top:8px; }
-    .btn { background:#1f293d; color:#fff; border:0; padding:9px 16px; border-radius:9px; cursor:pointer; font-weight:700; }
-    .btn.red { background:var(--accent); }
+    .modal h2 { margin: 0 0 14px; font-size: 1.2rem; }
+    .modal input[type="text"],
+    .modal input[type="password"] {
+      width: 100%;
+      background: var(--bg);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .owner-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .preset {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1/1;
+      background: var(--bg);
+    }
+    .preset.active { border-color: var(--accent); }
+    .preset img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .upload-lbl { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+    .btn {
+      background: #13223b;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn.cyan { background: var(--accent); color: #050811; border: 0; font-weight: 900; }
   </style>
 </head>
 <body>
-  <div class="brand">Just <span>Cima</span></div>
+  <div class="backdrop-strip"></div>
+
+  <div class="topbar">
+    <div class="brand">Just <span>Cima</span></div>
+    <div class="pill" id="mode-pill">وضع الزوار • ثيم XT الداكن</div>
+  </div>
+
   <h1>مين بيتفرج؟</h1>
+  <p class="subtitle">اختار حسابك أو أنشئ بروفايل جديد عشان تبدأ المشاهدة</p>
 
   <div class="grid" id="grid"></div>
-  <button class="create-btn" id="open-create">+ إنشاء بروفايل جديد</button>
+
+  <div class="actions-row">
+    <button class="create-btn" id="open-create">+ إنشاء بروفايل جديد</button>
+    <button class="ghost-btn" id="owner-unlock">دخول الأونر 🔑</button>
+  </div>
 
   <div class="modal-bg" id="create-modal">
     <div class="modal">
       <h2 id="modal-title">إنشاء بروفايل جديد</h2>
       <input id="p-name" type="text" placeholder="اسم البروفايل" maxlength="20" />
-      <input id="p-pin" type="password" placeholder="باسورد اختياري" />
+      <input id="p-pin" type="password" placeholder="باسورد اختياري (PIN)" />
+      <label class="owner-check" id="owner-flag-wrap" style="display:none;">
+        <input id="p-owner" type="checkbox" />
+        تعيين كحساب أونر (يظهر في واجهة الإدارة فقط)
+      </label>
       <div style="font-size:.84rem;color:var(--muted);margin-bottom:6px;">اختر صورة جاهزة:</div>
       <div class="presets" id="presets"></div>
       <label class="upload-lbl">أو ارفع صورة من جهازك:
@@ -72,7 +260,7 @@
       </label>
       <div class="actions">
         <button class="btn" id="cancel-create">إلغاء</button>
-        <button class="btn red" id="save-profile">حفظ</button>
+        <button class="btn cyan" id="save-profile">حفظ</button>
       </div>
     </div>
   </div>
@@ -83,7 +271,7 @@
       <input id="enter-pin" type="password" placeholder="اكتب الباسورد" />
       <div class="actions">
         <button class="btn" id="cancel-pin">إلغاء</button>
-        <button class="btn red" id="confirm-pin">دخول</button>
+        <button class="btn cyan" id="confirm-pin">دخول</button>
       </div>
     </div>
   </div>
@@ -91,6 +279,8 @@
   <script>
     const STORAGE_KEY = 'ac_profiles_v1';
     const ACTIVE_KEY = 'ac_active_profile_v1';
+    const OWNER_SESSION_KEY = 'jc_owner_unlocked_v1';
+    const OWNER_PASSCODE = 'CHANGE_ME_OWNER_PIN'; // غيّره لكودك السري
 
     function makeAvatar(bg1, bg2, label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="240" height="240" rx="36" fill="url(#g)"/><circle cx="120" cy="92" r="42" fill="rgba(255,255,255,0.22)"/><path d="M46 218c10-44 42-68 74-68s64 24 74 68" fill="rgba(255,255,255,0.22)"/><text x="120" y="132" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="900">${label}</text></svg>`;
@@ -98,20 +288,25 @@
     }
 
     const PRESETS = [
-      makeAvatar('#e50914', '#581c87', 'JC'),
-      makeAvatar('#0284c7', '#0f172a', 'VIP'),
-      makeAvatar('#16a34a', '#064e3b', 'KIDS'),
-      makeAvatar('#d97706', '#7c2d12', 'PRO')
+      makeAvatar('#0284c7', '#050811', 'JC'),
+      makeAvatar('#38bdf8', '#0f172a', 'VIP'),
+      makeAvatar('#0ea5e9', '#06283d', 'KIDS'),
+      makeAvatar('#1d4ed8', '#090d16', 'PRO')
     ];
 
     const defaults = [
-      { id: 'guest', name: 'زائر', pin: '', avatar: PRESETS[1] },
-      { id: 'kids', name: 'Kids', pin: '', avatar: PRESETS[2] }
+      { id: 'guest', name: 'زائر', pin: '', role: 'user', avatar: PRESETS[1] },
+      { id: 'kids', name: 'Kids', pin: '', role: 'user', avatar: PRESETS[2] }
     ];
 
     let selectedAvatar = PRESETS[0];
     let editingId = null;
     let pendingProfile = null;
+    let pendingOwnerUnlock = false;
+
+    function isOwnerUnlocked() {
+      return sessionStorage.getItem(OWNER_SESSION_KEY) === '1';
+    }
 
     function loadProfiles() {
       try {
@@ -120,11 +315,18 @@
       } catch { return defaults; }
     }
 
-    function saveProfiles(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    function saveProfiles(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
 
     function enterProfile(p) {
-      localStorage.setItem(ACTIVE_KEY, JSON.stringify({ id: p.id, name: p.name, avatar: p.avatar || PRESETS[0] }));
-      location.href = 'index.html';
+      localStorage.setItem(ACTIVE_KEY, JSON.stringify({
+        id: p.id,
+        name: p.name,
+        role: p.role || 'user',
+        avatar: p.avatar || PRESETS[0]
+      }));
+      location.href = p.role === 'owner' ? 'admin.html' : 'index.html';
     }
 
     function renderPresets() {
@@ -133,16 +335,28 @@
         <div class="preset ${selectedAvatar === src ? 'active' : ''}" data-i="${i}"><img src="${src}" alt="avatar" /></div>
       `).join('');
       wrap.querySelectorAll('.preset').forEach(el => {
-        el.onclick = () => { selectedAvatar = PRESETS[Number(el.dataset.i)]; document.getElementById('p-file').value = ''; renderPresets(); };
+        el.onclick = () => {
+          selectedAvatar = PRESETS[Number(el.dataset.i)];
+          document.getElementById('p-file').value = '';
+          renderPresets();
+        };
       });
     }
 
     function render() {
-      const list = loadProfiles();
+      const ownerMode = isOwnerUnlocked();
+      document.getElementById('mode-pill').textContent = ownerMode
+        ? 'وضع الأونر مفعل • إدارة كاملة'
+        : 'وضع الزوار • ثيم أزرق/أسود/لبني';
+      document.getElementById('owner-flag-wrap').style.display = ownerMode ? 'flex' : 'none';
+
+      const list = loadProfiles().filter(p => ownerMode || p.role !== 'owner');
+
       document.getElementById('grid').innerHTML = list.map(p => `
         <div class="tile">
           <div class="avatar-box" data-enter="${p.id}">
             <img src="${p.avatar || PRESETS[0]}" alt="${p.name}" />
+            ${p.role === 'owner' ? '<span class="owner-badge">OWNER</span>' : ''}
             ${p.pin ? '<span class="lock">🔒</span>' : ''}
           </div>
           <div class="name">${p.name}</div>
@@ -157,9 +371,10 @@
 
       document.querySelectorAll('[data-enter]').forEach(el => {
         el.onclick = () => {
-          const prof = list.find(x => x.id === el.dataset.enter);
+          const prof = loadProfiles().find(x => x.id === el.dataset.enter);
           if (!prof) return;
           if (prof.pin) {
+            pendingOwnerUnlock = false;
             pendingProfile = prof;
             document.getElementById('pin-title').textContent = `باسورد: ${prof.name}`;
             document.getElementById('enter-pin').value = '';
@@ -170,12 +385,14 @@
 
       document.querySelectorAll('[data-edit]').forEach(btn => {
         btn.onclick = () => {
-          const prof = list.find(x => x.id === btn.dataset.edit);
+          const prof = loadProfiles().find(x => x.id === btn.dataset.edit);
           if (!prof) return;
-          editingId = prof.id; selectedAvatar = prof.avatar || PRESETS[0];
+          editingId = prof.id;
+          selectedAvatar = prof.avatar || PRESETS[0];
           document.getElementById('modal-title').textContent = 'تعديل البروفايل';
           document.getElementById('p-name').value = prof.name;
           document.getElementById('p-pin').value = prof.pin || '';
+          document.getElementById('p-owner').checked = prof.role === 'owner';
           document.getElementById('p-file').value = '';
           renderPresets();
           document.getElementById('create-modal').classList.add('open');
@@ -192,18 +409,33 @@
       });
     }
 
+    document.getElementById('owner-unlock').onclick = () => {
+      pendingProfile = null;
+      pendingOwnerUnlock = true;
+      document.getElementById('pin-title').textContent = 'دخول الأونر — اكتب الكود السري';
+      document.getElementById('enter-pin').value = '';
+      document.getElementById('pin-modal').classList.add('open');
+    };
+
     document.getElementById('p-file').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { selectedAvatar = String(reader.result); document.querySelectorAll('.preset').forEach(p => p.classList.remove('active')); };
+      reader.onload = () => {
+        selectedAvatar = String(reader.result);
+        document.querySelectorAll('.preset').forEach(p => p.classList.remove('active'));
+      };
       reader.readAsDataURL(file);
     });
 
     document.getElementById('open-create').onclick = () => {
-      editingId = null; selectedAvatar = PRESETS[0];
+      editingId = null;
+      selectedAvatar = PRESETS[0];
       document.getElementById('modal-title').textContent = 'إنشاء بروفايل جديد';
-      document.getElementById('p-name').value = ''; document.getElementById('p-pin').value = ''; document.getElementById('p-file').value = '';
+      document.getElementById('p-name').value = '';
+      document.getElementById('p-pin').value = '';
+      document.getElementById('p-owner').checked = false;
+      document.getElementById('p-file').value = '';
       renderPresets();
       document.getElementById('create-modal').classList.add('open');
     };
@@ -212,23 +444,39 @@
     document.getElementById('save-profile').onclick = () => {
       const name = document.getElementById('p-name').value.trim();
       const pin = document.getElementById('p-pin').value.trim();
+      const role = isOwnerUnlocked() && document.getElementById('p-owner').checked ? 'owner' : 'user';
       if (!name) return alert('اكتب اسم البروفايل الأول.');
       const list = loadProfiles();
       if (editingId) {
         const i = list.findIndex(x => x.id === editingId);
-        if (i > -1) list[i] = { ...list[i], name, pin, avatar: selectedAvatar };
+        if (i > -1) list[i] = { ...list[i], name, pin, role, avatar: selectedAvatar };
       } else {
-        list.push({ id: 'p_' + Date.now(), name, pin, avatar: selectedAvatar });
+        list.push({ id: 'p_' + Date.now(), name, pin, role, avatar: selectedAvatar });
       }
       saveProfiles(list);
       document.getElementById('create-modal').classList.remove('open');
       render();
     };
 
-    document.getElementById('cancel-pin').onclick = () => { pendingProfile = null; document.getElementById('pin-modal').classList.remove('open'); };
+    document.getElementById('cancel-pin').onclick = () => {
+      pendingProfile = null;
+      pendingOwnerUnlock = false;
+      document.getElementById('pin-modal').classList.remove('open');
+    };
+
     document.getElementById('confirm-pin').onclick = () => {
+      const val = document.getElementById('enter-pin').value.trim();
+      if (pendingOwnerUnlock) {
+        if (val === OWNER_PASSCODE) {
+          sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+          pendingOwnerUnlock = false;
+          document.getElementById('pin-modal').classList.remove('open');
+          render();
+        } else alert('كود الأونر غلط.');
+        return;
+      }
       if (!pendingProfile) return;
-      if (document.getElementById('enter-pin').value.trim() === pendingProfile.pin) {
+      if (val === pendingProfile.pin) {
         document.getElementById('pin-modal').classList.remove('open');
         enterProfile(pendingProfile);
       } else alert('الباسورد غلط.');
