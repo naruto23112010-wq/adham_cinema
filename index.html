@@ -5,161 +5,280 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JUST CINEMA</title>
+
 <style>
-:root{--bg:#050914;--panel:#0b1425;--blue:#1677ff;--gold:#d9b45b;--text:#fff;--muted:#aab5c7}
+:root{
+ --bg:#050914;--panel:#0b1425;--blue:#1677ff;
+ --gold:#d9b45b;--text:#fff;--muted:#aab5c7;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{height:68px;display:flex;align-items:center;gap:25px;padding:0 5%;background:#050914ed;position:sticky;top:0;z-index:10}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{
+ height:68px;display:flex;align-items:center;gap:25px;
+ padding:0 5%;background:#050914ed;position:sticky;top:0;z-index:10
+}
 .logo{font-size:23px;font-weight:900;color:var(--gold);white-space:nowrap}
 nav{display:flex;gap:18px;flex:1}
 nav a{color:#ddd;text-decoration:none;font-size:14px;cursor:pointer}
 nav a:hover{color:var(--gold)}
-.search{width:210px;background:#111e32;border:1px solid #263b5d;border-radius:22px;padding:10px 15px;color:white;outline:none}
-.hero{height:440px;position:relative;display:flex;align-items:end;padding:45px 6%;background-size:cover;background-position:center;transition:background-image .5s}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050914 0%,transparent 75%),linear-gradient(90deg,#050914cc,transparent)}
+.search{
+ width:210px;background:#111e32;border:1px solid #263b5d;
+ border-radius:22px;padding:10px 15px;color:white;outline:none
+}
+.hero{
+ height:440px;position:relative;display:flex;align-items:end;
+ padding:45px 6%;background-size:cover;background-position:center
+}
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#050914 0%,transparent 75%),
+ linear-gradient(90deg,#050914cc,transparent)
+}
 .hero-content{position:relative;max-width:520px}
 .tag{color:var(--gold);font-size:13px;font-weight:bold}
 .hero h1{font-size:38px;margin:12px 0}
 .hero p{color:#ddd;line-height:1.8;font-size:14px}
-.btn{border:0;border-radius:7px;padding:12px 22px;font-weight:bold;cursor:pointer;margin:7px 4px 0 0}
+.btn{
+ border:0;border-radius:7px;padding:12px 22px;
+ font-weight:bold;cursor:pointer;margin:7px 4px 0 0
+}
 .primary{background:var(--gold);color:#111}
 .secondary{background:#ffffff20;color:white;border:1px solid #ffffff50}
 main{padding:15px 5% 50px}
 .section{margin:30px 0}
 .section h2{font-size:19px;margin-bottom:15px}
 .section h2 span{color:var(--gold)}
-.rail{display:flex;gap:13px;overflow-x:auto;padding:5px 2px 16px;scrollbar-width:thin;scrollbar-color:#344765 transparent}
+.rail{
+ display:flex;gap:13px;overflow-x:auto;padding:5px 2px 16px;
+ scrollbar-width:thin;scrollbar-color:#344765 transparent
+}
 .card{flex:0 0 145px;cursor:pointer;transition:.2s}
-.card:hover{transform:scale(1.06)}
-.card img{width:145px;height:215px;object-fit:cover;border-radius:9px;background:#17243a}
-.card h3{font-size:13px;margin:8px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card:hover{transform:scale(1.05)}
+.card img{
+ width:145px;height:215px;object-fit:cover;
+ border-radius:9px;background:#17243a
+}
+.card h3{
+ font-size:13px;margin:8px 2px 3px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
 .card small{color:var(--muted)}
 .empty{color:var(--muted);font-size:14px}
 #searchResults{display:none}
-#modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#101b2e;border:1px solid #293c5a;border-radius:13px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:20px}
-.modal-box img{width:125px;border-radius:9px;float:right;margin:0 0 15px 18px}
+.overlay{
+ display:none;position:fixed;inset:0;background:#000d;
+ z-index:30;align-items:center;justify-content:center;padding:15px
+}
+.modal-box{
+ background:#101b2e;border:1px solid #293c5a;border-radius:13px;
+ max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:20px
+}
+.modal-box img{
+ width:125px;border-radius:9px;float:right;margin:0 0 15px 18px
+}
 .modal-box p{color:#c2cede;line-height:1.9;font-size:14px}
-.close{float:left;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.close{
+ float:left;background:none;border:0;color:white;font-size:25px;cursor:pointer
+}
+#playerPage{
+ display:none;position:fixed;inset:0;z-index:50;
+ background:#050914;overflow:auto;padding:20px 5%
+}
+.player-top{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:20px
+}
+.player-top h2{color:var(--gold)}
+.back{
+ background:#192941;color:white;border:1px solid #344765;
+ padding:10px 18px;border-radius:8px;cursor:pointer
+}
+.player-screen{width:100%;max-width:1000px;margin:auto}
+.player-screen video{
+ width:100%;background:#000;border-radius:12px;max-height:65vh
+}
+.player-info{max-width:1000px;margin:20px auto;color:white}
+.player-info p{color:var(--muted);line-height:1.8}
+.player-input{
+ width:100%;padding:13px;background:#101b2e;color:white;
+ border:1px solid #344765;border-radius:8px;margin:8px 0
+}
+.player-message{color:var(--gold)!important}
 footer{text-align:center;padding:30px;color:#718096;font-size:12px}
 @media(max-width:650px){
-header{gap:12px;padding:0 4%;height:60px;flex-wrap:wrap}
-.logo{font-size:19px}
-nav{gap:12px;overflow:auto}
-nav a{font-size:12px;white-space:nowrap}
-.search{width:105px;padding:8px;font-size:11px}
-.hero{height:390px;padding:25px 5%}
-.hero h1{font-size:29px}
-.hero p{font-size:13px}
-.card{flex-basis:115px}
-.card img{width:115px;height:172px}
+ header{gap:12px;padding:0 4%;height:60px;flex-wrap:wrap}
+ .logo{font-size:19px}
+ nav{gap:12px;overflow:auto}
+ nav a{font-size:12px;white-space:nowrap}
+ .search{width:105px;padding:8px;font-size:11px}
+ .hero{height:390px;padding:25px 5%}
+ .hero h1{font-size:29px}
+ .hero p{font-size:13px}
+ .card{flex-basis:115px}
+ .card img{width:115px;height:172px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">JUST CINEMA</div>
-<nav>
-<a onclick="home()">الرئيسية</a>
-<a onclick="loadMovies()">أفلام</a>
-<a onclick="loadTV()">مسلسلات</a>
-<a onclick="loadAnime()">أنمي</a>
-</nav>
-<input class="search" id="search" placeholder="ابحث عن فيلم..." oninput="searchMovies()">
+ <div class="logo">JUST CINEMA</div>
+ <nav>
+  <a onclick="home()">الرئيسية</a>
+  <a onclick="loadMovies()">أفلام</a>
+  <a onclick="loadTV()">مسلسلات</a>
+  <a onclick="loadAnime()">أنمي</a>
+ </nav>
+ <input class="search" id="search" placeholder="ابحث عن فيلم...">
 </header>
 
 <section class="hero" id="hero">
-<div class="hero-content">
-<div class="tag">✦ عالم السينما بين إيديك</div>
-<h1 id="heroTitle">JUST CINEMA</h1>
-<p id="heroDesc">اكتشف أحدث الأفلام والمسلسلات في مكان واحد.</p>
-<button class="btn primary" onclick="openHero()">التفاصيل</button>
-<button class="btn secondary" onclick="nextHero()">عمل آخر ←</button>
-</div>
+ <div class="hero-content">
+  <div class="tag">✦ عالم السينما بين إيديك</div>
+  <h1 id="heroTitle">JUST CINEMA</h1>
+  <p id="heroDesc">اكتشف أحدث الأفلام والمسلسلات في مكان واحد.</p>
+  <button class="btn primary" onclick="openHero()">التفاصيل</button>
+  <button class="btn secondary" onclick="nextHero()">عمل آخر ←</button>
+ </div>
 </section>
 
 <main>
-<div id="searchResults" class="section">
-<h2>نتائج البحث</h2>
-<div class="rail" id="searchRail"></div>
-</div>
+ <div id="searchResults" class="section">
+  <h2>نتائج البحث</h2>
+  <div class="rail" id="searchRail"></div>
+ </div>
 
-<section class="section">
-<h2>أكمل المشاهدة <span>▶</span></h2>
-<div class="rail" id="continueRail">
-<p class="empty">الأعمال التي تختار إضافتها ستظهر هنا.</p>
-</div>
-</section>
+ <section class="section">
+  <h2>أكمل المشاهدة <span>▶</span></h2>
+  <div class="rail" id="continueRail">
+   <p class="empty">الأعمال التي تضيفها ستظهر هنا.</p>
+  </div>
+ </section>
 
-<section class="section">
-<h2>أحدث الأفلام <span>✦</span></h2>
-<div class="rail" id="latestMovies"></div>
-</section>
+ <section class="section">
+  <h2>أحدث الأفلام <span>✦</span></h2>
+  <div class="rail" id="latestMovies"></div>
+ </section>
 
-<section class="section">
-<h2>الأكثر مشاهدة <span>★</span></h2>
-<div class="rail" id="popularMovies"></div>
-</section>
+ <section class="section">
+  <h2>الأكثر مشاهدة <span>★</span></h2>
+  <div class="rail" id="popularMovies"></div>
+ </section>
 
-<section class="section">
-<h2>أحدث المسلسلات <span>✦</span></h2>
-<div class="rail" id="latestTV"></div>
-</section>
+ <section class="section">
+  <h2>أحدث المسلسلات <span>✦</span></h2>
+  <div class="rail" id="latestTV"></div>
+ </section>
 
-<section class="section">
-<h2>عالم الأنمي <span>卍</span></h2>
-<div class="rail" id="anime"></div>
-</section>
+ <section class="section">
+  <h2>عالم الأنمي <span>✧</span></h2>
+  <div class="rail" id="anime"></div>
+ </section>
 
-<section class="section">
-<h2>الكرتون والأنيميشن <span>✧</span></h2>
-<div class="rail" id="cartoon"></div>
-</section>
+ <section class="section">
+  <h2>الكرتون والأنيميشن <span>✧</span></h2>
+  <div class="rail" id="cartoon"></div>
+ </section>
 </main>
 
-<div id="modal" onclick="if(event.target.id==='modal')closeModal()">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">×</button>
-<div id="modalContent"></div>
+<div id="modal" class="overlay">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
 </div>
+
+<div id="playerPage">
+ <div class="player-top">
+  <h2>JUST CINEMA</h2>
+  <button class="back" onclick="closePlayer()">رجوع ←</button>
+ </div>
+
+ <div class="player-screen">
+  <video id="jcVideo" controls playsinline preload="metadata"></video>
+
+  <div class="player-info">
+   <h2 id="videoTitle">مشغل JUST CINEMA</h2>
+   <p>أدخل رابط فيديو مباشر تملك حق تشغيله.</p>
+
+   <input id="videoURL" class="player-input"
+    placeholder="رابط MP4 أو HLS">
+
+   <button class="btn primary" onclick="loadVideo()">
+    تشغيل الفيديو
+   </button>
+
+   <input id="subtitleURL" class="player-input"
+    placeholder="رابط ترجمة VTT اختياري">
+
+   <button class="btn secondary" onclick="loadSubtitle()">
+    إضافة الترجمة العربية
+   </button>
+
+   <p id="playerMessage" class="player-message"></p>
+  </div>
+ </div>
 </div>
 
 <footer>JUST CINEMA © 2026 — تجربة سينمائية مختلفة</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
 <script>
 const API="https://api.themoviedb.org/3";
 const IMG="https://image.tmdb.org/t/p/w500";
 const BACK="https://image.tmdb.org/t/p/original";
+
 let key=localStorage.getItem("jc_tmdb_key")||"";
 let heroItems=[],heroIndex=0,currentHero=null;
-let continueItems=JSON.parse(localStorage.getItem("jc_continue")||"[]");
+let currentItem=null,currentType="movie",hls=null;
+let continueItems=[];
+
+try{
+ continueItems=JSON.parse(localStorage.getItem("jc_continue")||"[]");
+}catch(e){continueItems=[]}
 
 async function api(path){
- if(!key) throw new Error("NO_KEY");
- const r=await fetch(API+path+(path.includes("?")?"&":"?")+"api_key="+encodeURIComponent(key)+"&language=ar");
+ if(!key)throw new Error("NO_KEY");
+ const r=await fetch(API+path+
+ (path.includes("?")?"&":"?")+
+ "api_key="+encodeURIComponent(key)+"&language=ar");
  if(!r.ok)throw new Error("API ERROR");
  return r.json();
 }
 
-function card(item,type="movie"){
- const name=item.title||item.name||"بدون عنوان";
- const poster=item.poster_path?IMG+item.poster_path:"";
- const year=(item.release_date||item.first_air_date||"").slice(0,4);
- return `<div class="card" onclick='details(${JSON.stringify(item).replace(/'/g,"&#39;")},"${type}")'>
- <img src="${poster}" loading="lazy" onerror="this.style.opacity='.2'">
- <h3>${escapeHTML(name)}</h3><small>${year||"JUST CINEMA"}</small></div>`;
+function createCard(item,type="movie"){
+ const div=document.createElement("div");
+ div.className="card";
+ const img=document.createElement("img");
+ img.loading="lazy";
+ img.src=item.poster_path?IMG+item.poster_path:"";
+ const h=document.createElement("h3");
+ h.textContent=item.title||item.name||"بدون عنوان";
+ const small=document.createElement("small");
+ small.textContent=(item.release_date||item.first_air_date||"").slice(0,4);
+ div.append(img,h,small);
+ div.onclick=()=>details(item,type);
+ return div;
 }
 
-function escapeHTML(s){
- return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderRail(id,items,type="movie"){
+ const el=document.getElementById(id);
+ el.replaceChildren();
+ if(!items||!items.length){
+  const p=document.createElement("p");
+  p.className="empty";p.textContent="لا توجد نتائج متاحة.";
+  el.appendChild(p);return;
+ }
+ items.forEach(item=>el.appendChild(createCard(item,type)));
 }
 
 async function section(path,id,type="movie"){
  const el=document.getElementById(id);
  try{
   const data=await api(path);
-  el.innerHTML=data.results.map(x=>card(x,type)).join("");
+  renderRail(id,data.results,type);
  }catch(e){
   el.innerHTML='<p class="empty">تعذر تحميل المحتوى. تأكد من إعدادات TMDB.</p>';
  }
@@ -168,148 +287,210 @@ async function section(path,id,type="movie"){
 async function start(){
  if(!key){
   document.getElementById("heroTitle").textContent="أهلاً بك في JUST CINEMA";
-  document.getElementById("heroDesc").textContent="أضف مفتاح TMDB الموجود عندك في إعدادات المتصفح لعرض الأفلام.";
+  document.getElementById("heroDesc").textContent="مفتاح TMDB غير موجود في هذا المتصفح.";
   return;
  }
+
  await Promise.all([
- section("/movie/now_playing","latestMovies"),
- section("/movie/popular","popularMovies"),
- section("/tv/on_the_air","latestTV","tv"),
- section("/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc","anime","tv"),
- section("/discover/movie?with_genres=16&sort_by=popularity.desc","cartoon")
+  section("/movie/now_playing","latestMovies"),
+  section("/movie/popular","popularMovies"),
+  section("/tv/on_the_air","latestTV","tv"),
+  section("/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc","anime","tv"),
+  section("/discover/movie?with_genres=16&sort_by=popularity.desc","cartoon")
  ]);
+
  try{
   const data=await api("/trending/movie/week");
   heroItems=data.results.filter(x=>x.backdrop_path);
   showHero();
  }catch(e){}
+
  showContinue();
 }
 
 function showHero(){
  if(!heroItems.length)return;
  currentHero=heroItems[heroIndex];
- document.getElementById("hero").style.backgroundImage=`url(${BACK+currentHero.backdrop_path})`;
- document.getElementById("heroTitle").textContent=currentHero.title||currentHero.name;
- document.getElementById("heroDesc").textContent=(currentHero.overview||"اكتشف هذا العمل على JUST CINEMA").slice(0,230);
+ document.getElementById("hero").style.backgroundImage=
+  `url("${BACK+currentHero.backdrop_path}")`;
+ document.getElementById("heroTitle").textContent=
+  currentHero.title||currentHero.name;
+ document.getElementById("heroDesc").textContent=
+  (currentHero.overview||"اكتشف هذا العمل على JUST CINEMA").slice(0,230);
 }
+
 function nextHero(){
  if(!heroItems.length)return;
- heroIndex=(heroIndex+1)%heroItems.length;showHero();
+ heroIndex=(heroIndex+1)%heroItems.length;
+ showHero();
 }
-function openHero(){if(currentHero)details(currentHero,"movie")}
+
+function openHero(){
+ if(currentHero)details(currentHero,"movie");
+}
+
 setInterval(nextHero,7000);
 
 function details(item,type){
- const name=item.title||item.name||"";
- const poster=item.poster_path?IMG+item.poster_path:"";
- document.getElementById("modalContent").innerHTML=`
- <img src="${poster}">
- <h2>${escapeHTML(name)}</h2>
- <p>⭐ ${item.vote_average?item.vote_average.toFixed(1):"غير متوفر"} | ${escapeHTML((item.release_date||item.first_air_date||"").slice(0,4))}</p>
- <p>${escapeHTML(item.overview||"لا يوجد وصف متاح باللغة العربية.")}</p>
- <button class="btn primary" onclick='addContinue(${JSON.stringify(item).replace(/'/g,"&#39;")},"${type}")'>أضف إلى أكمل المشاهدة</button>
- <p style="clear:both;color:#d9b45b">JUST CINEMA</p>`;
+ currentItem=item;
+ currentType=type;
+ const content=document.getElementById("modalContent");
+ content.replaceChildren();
+
+ const poster=document.createElement("img");
+ poster.src=item.poster_path?IMG+item.poster_path:"";
+
+ const title=document.createElement("h2");
+ title.textContent=item.title||item.name||"";
+
+ const rating=document.createElement("p");
+ rating.textContent="⭐ "+(item.vote_average?
+  item.vote_average.toFixed(1):"غير متوفر")+
+  " | "+(item.release_date||item.first_air_date||"").slice(0,4);
+
+ const overview=document.createElement("p");
+ overview.textContent=item.overview||"لا يوجد وصف متاح.";
+
+ const watch=document.createElement("button");
+ watch.className="btn primary";
+ watch.textContent="▶ شاهد الآن";
+ watch.onclick=()=>openPlayer(item.title||item.name);
+
+ const save=document.createElement("button");
+ save.className="btn secondary";
+ save.textContent="أضف إلى أكمل المشاهدة";
+ save.onclick=()=>addContinue(item,type);
+
+ content.append(poster,title,rating,overview,watch,save);
  document.getElementById("modal").style.display="flex";
 }
-function closeModal(){document.getElementById("modal").style.display="none"}
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
 
 function addContinue(item,type){
  continueItems=continueItems.filter(x=>x.id!==item.id);
  continueItems.unshift({...item,_type:type});
  continueItems=continueItems.slice(0,15);
  localStorage.setItem("jc_continue",JSON.stringify(continueItems));
- showContinue();closeModal();
-}
-function showContinue(){
- const el=document.getElementById("continueRail");
- el.innerHTML=continueItems.length?continueItems.map(x=>card(x,x._type)).join(""):'<p class="empty">لسه مفيش أعمال مضافة.</p>';
+ showContinue();
+ closeModal();
 }
 
-async function searchMovies(){
- const q=document.getElementById("search").value.trim();
+function showContinue(){
+ renderRail("continueRail",continueItems,
+ continueItems[0]?continueItems[0]._type:"movie");
+}
+
+function openPlayer(title){
+ closeModal();
+ document.getElementById("playerPage").style.display="block";
+ document.getElementById("videoTitle").textContent=title||"مشغل JUST CINEMA";
+ document.getElementById("playerMessage").textContent="";
+}
+
+function closePlayer(){
+ const video=document.getElementById("jcVideo");
+ video.pause();
+ video.removeAttribute("src");
+ video.querySelectorAll("track").forEach(t=>t.remove());
+ video.load();
+ if(hls){hls.destroy();hls=null}
+ document.getElementById("playerPage").style.display="none";
+}
+
+function loadVideo(){
+ const url=document.getElementById("videoURL").value.trim();
+ const msg=document.getElementById("playerMessage");
+ const video=document.getElementById("jcVideo");
+
+ if(!url){msg.textContent="اكتب رابط الفيديو أولاً.";return}
+ if(!/^https:\/\//i.test(url)){
+  msg.textContent="استخدم رابط HTTPS آمن.";return;
+ }
+
+ if(hls){hls.destroy();hls=null}
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ if(/\.m3u8($|\?)/i.test(url)){
+  if(video.canPlayType("application/vnd.apple.mpegurl")){
+   video.src=url;
+  }else if(window.Hls&&Hls.isSupported()){
+   hls=new Hls();
+   hls.loadSource(url);
+   hls.attachMedia(video);
+  }else{
+   msg.textContent="المتصفح لا يدعم تشغيل HLS.";
+   return;
+  }
+ }else{
+  video.src=url;
+ }
+
+ video.play().catch(()=>{
+  msg.textContent="اضغط زر التشغيل داخل الفيديو.";
+ });
+}
+
+function loadSubtitle(){
+ const url=document.getElementById("subtitleURL").value.trim();
+ const video=document.getElementById("jcVideo");
+ if(!url){alert("اكتب رابط الترجمة أولاً.");return}
+ if(!/^https:\/\//i.test(url)){
+  alert("استخدم رابط HTTPS آمن.");return;
+ }
+
+ video.querySelectorAll("track").forEach(t=>t.remove());
+ const track=document.createElement("track");
+ track.kind="subtitles";
+ track.srclang="ar";
+ track.label="العربية";
+ track.src=url;
+ track.default=true;
+ video.appendChild(track);
+
+ document.getElementById("playerMessage").textContent=
+ "تمت إضافة الترجمة. اختر العربية من إعدادات الفيديو.";
+}
+
+let searchTimer;
+document.getElementById("search").addEventListener("input",function(){
+ clearTimeout(searchTimer);
+ const q=this.value.trim();
  const area=document.getElementById("searchResults");
  if(q.length<2){area.style.display="none";return}
  area.style.display="block";
+ searchTimer=setTimeout(()=>searchMovies(q),450);
+});
+
+async function searchMovies(q){
  try{
   const data=await api("/search/multi?query="+encodeURIComponent(q));
-  document.getElementById("searchRail").innerHTML=data.results.filter(x=>x.media_type!=="person").map(x=>card(x,x.media_type)).join("")||'<p class="empty">لا توجد نتائج.</p>';
+  const results=data.results.filter(x=>
+   x.media_type==="movie"||x.media_type==="tv"
+  );
+  const el=document.getElementById("searchRail");
+  el.replaceChildren();
+  results.forEach(item=>
+   el.appendChild(createCard(item,item.media_type))
+  );
+  if(!results.length)el.innerHTML='<p class="empty">لا توجد نتائج.</p>';
  }catch(e){}
 }
+
 function loadMovies(){section("/movie/popular","latestMovies")}
 function loadTV(){section("/tv/popular","latestTV","tv")}
 function loadAnime(){section("/discover/tv?with_genres=16&with_original_language=ja","anime","tv")}
 function home(){window.scrollTo({top:0,behavior:"smooth"});start()}
 
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+
 start();
-</script>
-
-<style>
-#jcPlayerPage{
- display:none;position:fixed;inset:0;z-index:50;
- background:#050914;overflow:auto;padding:20px 5%;
-}
-.jc-player-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.jc-player-top h2{color:#d9b45b}
-.jc-back{background:#192941;color:white;border:1px solid #344765;padding:10px 18px;border-radius:8px}
-.jc-screen{width:100%;max-width:1000px;margin:auto}
-.jc-screen video{width:100%;background:#000;border-radius:12px;max-height:65vh}
-.jc-player-info{max-width:1000px;margin:20px auto;color:#fff}
-.jc-player-info p{color:#aab5c7;line-height:1.8}
-.jc-player-input{width:100%;padding:13px;background:#101b2e;color:white;border:1px solid #344765;border-radius:8px;margin:8px 0}
-</style>
-
-<div id="jcPlayerPage">
- <div class="jc-player-top">
-  <h2>JUST CINEMA</h2>
-  <button class="jc-back" onclick="jcClosePlayer()">رجوع ←</button>
- </div>
- <div class="jc-screen">
-  <video id="jcVideo" controls playsinline preload="metadata"></video>
-  <div class="jc-player-info">
-   <h2 id="jcVideoTitle">مشغل JUST CINEMA</h2>
-   <p>أدخل رابط فيديو تملكه أو لديك إذن بتشغيله.</p>
-   <input id="jcVideoURL" class="jc-player-input" placeholder="رابط ملف MP4 أو بث HLS">
-   <button class="btn primary" onclick="jcLoadVideo()">تشغيل الفيديو</button>
-   <input id="jcSubtitleURL" class="jc-player-input" placeholder="رابط ملف ترجمة VTT (اختياري)">
-   <button class="btn secondary" onclick="jcLoadSubtitle()">إضافة الترجمة</button>
-   <p id="jcPlayerMessage"></p>
-  </div>
- </div>
-</div>
-
-<script>
-function jcOpenPlayer(title){
- document.getElementById("jcPlayerPage").style.display="block";
- document.getElementById("jcVideoTitle").textContent=title||"مشغل JUST CINEMA";
- document.getElementById("jcPlayerMessage").textContent="";
-}
-function jcClosePlayer(){
- const v=document.getElementById("jcVideo");
- v.pause();v.removeAttribute("src");v.load();
- document.getElementById("jcPlayerPage").style.display="none";
-}
-function jcLoadVideo(){
- const url=document.getElementById("jcVideoURL").value.trim();
- const msg=document.getElementById("jcPlayerMessage");
- if(!url){msg.textContent="اكتب رابط الفيديو الأول.";return}
- if(!/^https:\/\//i.test(url)){msg.textContent="استخدم رابط HTTPS آمن.";return}
- const v=document.getElementById("jcVideo");
- v.src=url;v.load();
- v.play().catch(()=>{msg.textContent="اضغط زر التشغيل داخل الفيديو.";});
-}
-function jcLoadSubtitle(){
- const url=document.getElementById("jcSubtitleURL").value.trim();
- const v=document.getElementById("jcVideo");
- if(!url){alert("اكتب رابط الترجمة الأول.");return}
- if(!/^https:\/\//i.test(url)){alert("استخدم رابط HTTPS آمن.");return}
- v.querySelectorAll("track").forEach(x=>x.remove());
- const track=document.createElement("track");
- track.kind="subtitles";track.srclang="ar";track.label="العربية";
- track.src=url;track.default=true;
- v.appendChild(track);
- alert("تمت إضافة الترجمة. فعّلها من إعدادات الفيديو.");
-}
 </script>
 </body>
 </html>
