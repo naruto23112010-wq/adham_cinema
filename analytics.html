@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,21 +6,21 @@
 <title>Just Cinema | Analytics</title>
 <style>
 :root{
-  --bg:#050912;
-  --card:#101b2b;
-  --card2:#17263b;
-  --blue:#65caff;
-  --blue2:#168bd0;
+  --bg:#050811;
+  --card:#0b1324;
+  --card2:#0f1c35;
+  --accent:#38bdf8;
+  --accent2:#0284c7;
   --green:#55e6ad;
-  --text:#f3f8ff;
-  --muted:#91a7bd;
-  --border:rgba(255,255,255,.09);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:rgba(56,189,248,.2);
 }
 *{box-sizing:border-box}
 body{
   margin:0;padding:20px;
-  font-family:system-ui,Tahoma,sans-serif;
-  background:radial-gradient(circle at top,#142c49,var(--bg) 65%);
+  font-family:system-ui,-apple-system,Tahoma,sans-serif;
+  background:radial-gradient(circle at top,#0d1f3d,var(--bg) 62%);
   color:var(--text);
 }
 .wrap{max-width:1100px;margin:auto}
@@ -35,13 +34,14 @@ h1{font-size:1.5rem;margin:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{
   border:1px solid var(--border);
-  background:var(--card2);color:white;
+  background:var(--card2);color:#e2e8f0;
   padding:9px 13px;border-radius:10px;
   cursor:pointer;text-decoration:none;font-weight:700;
 }
+.btn:hover{border-color:var(--accent);color:#fff}
 .btn.primary{
-  background:linear-gradient(135deg,var(--blue2),#45baff);
-  color:#03101d;border:0;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#050811;border:0;font-weight:900;
 }
 .status{color:var(--muted);font-size:.85rem;margin:10px 0 16px}
 .kpis{
@@ -57,7 +57,7 @@ h1{font-size:1.5rem;margin:0}
 .lbl{color:var(--muted);font-size:.85rem;margin-bottom:8px}
 .val{font-size:1.8rem;font-weight:900}
 .live{color:var(--green)}
-.blue{color:var(--blue)}
+.accent{color:var(--accent)}
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
@@ -75,7 +75,7 @@ h1{font-size:1.5rem;margin:0}
 }
 .bar-fill{
   height:100%;
-  background:linear-gradient(90deg,var(--blue2),var(--blue));
+  background:linear-gradient(90deg,var(--accent2),var(--accent));
   border-radius:20px
 }
 .list{display:grid;gap:8px}
@@ -83,13 +83,14 @@ h1{font-size:1.5rem;margin:0}
   background:var(--card2);
   padding:11px;border-radius:10px;
   display:flex;justify-content:space-between;
-  gap:8px;flex-wrap:wrap;font-size:.85rem
+  gap:8px;flex-wrap:wrap;font-size:.85rem;
+  border:1px solid var(--border);
 }
 .empty{color:var(--muted);font-size:.9rem}
 .note{
   margin-top:16px;padding:13px;
-  border:1px solid rgba(101,202,255,.2);
-  background:rgba(101,202,255,.06);
+  border:1px solid var(--border);
+  background:rgba(56,189,248,.06);
   border-radius:12px;color:var(--muted);
   font-size:.83rem;line-height:1.7
 }
@@ -104,8 +105,9 @@ h1{font-size:1.5rem;margin:0}
     <div class="sub">لوحة مراقبة إحصائيات الموقع</div>
   </div>
   <div class="actions">
-    <button class="btn primary" id="refresh">تحديث البيانات</button>
+    <button class="btn primary" id="refresh" type="button">تحديث البيانات</button>
     <a class="btn" href="admin.html">الأدمن</a>
+    <a class="btn" href="reports.html">البلاغات</a>
     <a class="btn" href="index.html">الرئيسية</a>
   </div>
 </header>
@@ -119,7 +121,7 @@ h1{font-size:1.5rem;margin:0}
   </div>
   <div class="kpi">
     <div class="lbl">إجمالي المشاهدات المسجلة</div>
-    <div class="val blue" id="views">—</div>
+    <div class="val accent" id="views">—</div>
   </div>
   <div class="kpi">
     <div class="lbl">عدد الجلسات المسجلة</div>
@@ -127,7 +129,7 @@ h1{font-size:1.5rem;margin:0}
   </div>
   <div class="kpi">
     <div class="lbl">أكثر قسم مشاهدة</div>
-    <div class="val blue" id="top">—</div>
+    <div class="val accent" id="top">—</div>
   </div>
 </section>
 
@@ -172,6 +174,9 @@ const headers = {
 };
 
 const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"']/g, m => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[m]));
 
 async function getTable(table, query) {
   const response = await fetch(
@@ -191,7 +196,7 @@ async function loadStats() {
 
   try {
     const [events, presence] = await Promise.all([
-      getTable('jc_events','select=section,created_at&order=created_at.desc&limit=5000'),
+      getTable('jc_events','select=session_id,section,created_at&order=created_at.desc&limit=5000'),
       getTable('jc_presence','select=session_id,section,last_seen&order=last_seen.desc&limit=1000')
     ]);
 
@@ -213,11 +218,13 @@ async function loadStats() {
 
     const max = Math.max(1,...sorted.map(item=>item[1]));
 
+    const uniqueSessions = new Set(
+      [...events.map(e => e.session_id), ...active.map(p => p.session_id)].filter(Boolean)
+    );
+
     $('online').textContent = active.length;
     $('views').textContent = events.length;
-    $('visitors').textContent = new Set(
-      events.map(event => event.session_id)
-    ).size;
+    $('visitors').textContent = uniqueSessions.size;
 
     $('top').textContent = sorted.length
       ? labels[sorted[0][0]] || sorted[0][0]
@@ -227,7 +234,7 @@ async function loadStats() {
       ? sorted.map(([key,count]) => `
         <div class="bar-row">
           <div class="bar-head">
-            <span>${labels[key] || key}</span>
+            <span>${esc(labels[key] || key)}</span>
             <strong>${count}</strong>
           </div>
           <div class="bar-track">
@@ -240,7 +247,7 @@ async function loadStats() {
     $('sessions').innerHTML = active.length
       ? active.slice(0,10).map(item => `
         <div class="row">
-          <code>${String(item.session_id).slice(0,12)}</code>
+          <code>${esc(String(item.session_id || '').slice(0,12))}</code>
           <span style="color:var(--green)">● متصل الآن</span>
         </div>
       `).join('')
