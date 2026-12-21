@@ -5,89 +5,236 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adham Cinema</title>
   <style>
-    :root { --bg:#090b10; --surface:#131822; --card:#18202e; --accent:#e50914; --muted:#9aa6b8; --border:rgba(255,255,255,.1); }
+    :root {
+      --bg: #07090e;
+      --surface: #111622;
+      --card: #161d2d;
+      --accent: #e50914;
+      --accent2: #ff3d47;
+      --text: #f4f7fb;
+      --muted: #98a4b8;
+      --border: rgba(255,255,255,0.09);
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:#f4f6fa; }
-    a { color:inherit; text-decoration:none; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
     header {
-      position:sticky; top:0; z-index:30; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
-      padding:12px 18px; background:rgba(9,11,16,.93); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(7,9,14,0.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight:900; font-size:1.2rem; }
-    .brand span { color:var(--accent); }
-    .main-cats, .sub-bar { display:flex; flex-wrap:wrap; gap:8px; }
-    .main-cats button, .sub-bar button {
-      background:var(--surface); color:#cbd5e1; border:1px solid var(--border);
-      padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:700; font-size:.9rem;
+    .brand { font-weight: 900; font-size: 1.3rem; display: flex; align-items: center; gap: 6px; }
+    .brand .logo-box {
+      background: linear-gradient(135deg, var(--accent), #9b050d);
+      padding: 3px 8px; border-radius: 7px; font-size: 0.95rem;
     }
-    .main-cats button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .sub-bar button.active { border-color:var(--accent); color:#fff; background:rgba(229,9,20,.2); }
-    .right-tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-    .pill { background:var(--surface); border:1px solid var(--border); padding:8px 12px; border-radius:8px; font-weight:700; font-size:.88rem; }
-    input[type="search"] {
-      background:var(--surface); color:#fff; border:1px solid var(--border);
-      padding:8px 12px; border-radius:8px; min-width:180px;
+    .brand span.red { color: var(--accent); }
+    .main-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .main-cats button {
+      background: var(--surface); color: #cbd5e1; border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+      transition: all .2s;
     }
-    .search-btn { background:var(--accent); color:#fff; border:0; padding:8px 13px; border-radius:8px; font-weight:700; cursor:pointer; }
-    main { max-width:1400px; margin:0 auto; padding:20px; }
-    .filters-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:22px; display:grid; gap:12px; }
-    .filter-label { font-size:.85rem; color:var(--muted); margin-bottom:6px; font-weight:700; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
-    .poster { aspect-ratio:2/3; background:#0d1118; }
-    .poster img { width:100%; height:100%; object-fit:cover; display:block; }
-    .body { padding:10px; }
-    .title { font-weight:700; font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem; margin-top:4px; }
-    .more-wrap { display:flex; justify-content:center; margin-top:22px; }
-    .more-btn { background:var(--surface); color:#fff; border:1px solid var(--border); padding:11px 24px; border-radius:10px; font-weight:800; cursor:pointer; }
+    .main-cats button.active, .main-cats button:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(229,9,20,.35);
+    }
+    .right-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 0.85rem;
+    }
+    .search-box { display: flex; gap: 6px; }
+    .search-box input {
+      background: var(--surface); color: #fff; border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 10px; min-width: 170px;
+    }
+    .search-btn {
+      background: var(--accent); color: #fff; border: 0; padding: 7px 14px;
+      border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+
+    /* سلايدر الهيرو المتحرك */
+    .hero {
+      position: relative; min-height: 410px; display: flex; align-items: flex-end;
+      padding: 32px 20px; background-size: cover; background-position: center top;
+      transition: background-image 0.6s ease-in-out;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(0deg, var(--bg) 6%, rgba(7,9,14,0.65) 55%, rgba(7,9,14,0.18) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 680px; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .h-badge {
+      background: var(--accent); color: #fff; font-size: 0.78rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .h-badge.dark { background: rgba(255,255,255,0.15); backdrop-filter: blur(6px); }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.7rem); text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+    .hero p { margin: 0 0 16px; color: #dbe3ef; line-height: 1.6; font-size: 0.95rem; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-red {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; padding: 11px 22px; border-radius: 10px; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(229,9,20,.4);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.14); color: #fff; padding: 11px 18px;
+      border-radius: 10px; font-weight: 700; backdrop-filter: blur(6px);
+    }
+    .dots { display: flex; gap: 6px; margin-top: 14px; }
+    .dot {
+      width: 22px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.3);
+      cursor: pointer; transition: all .25s;
+    }
+    .dot.active { background: var(--accent); width: 34px; }
+
+    main { max-width: 1420px; margin: 0 auto; padding: 22px 18px 46px; }
+    section { margin-bottom: 30px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+    .sec-head h2 { margin: 0; font-size: 1.18rem; display: flex; align-items: center; gap: 8px; }
+    .sec-head h2::before {
+      content: ""; width: 4px; height: 18px; background: var(--accent); border-radius: 4px; display: inline-block;
+    }
+
+    /* شريط القنوات المباشرة */
+    .tv-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+    .tv-card {
+      min-width: 155px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; text-align: center; cursor: pointer;
+      transition: transform .18s, border-color .18s;
+    }
+    .tv-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .live-dot {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem;
+      color: #fca5a5; font-weight: 800; margin-bottom: 8px;
+    }
+    .live-dot i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .tv-name { font-weight: 800; font-size: 0.95rem; }
+    .tv-cat { color: var(--muted); font-size: 0.76rem; margin-top: 3px; }
+
+    /* الفلاتر والصيغ */
+    .filters-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 22px; display: grid; gap: 12px;
+    }
+    .filter-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    .sub-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+    .sub-bar button {
+      background: var(--card); color: #cbd5e1; border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.84rem;
+    }
+    .sub-bar button.active {
+      border-color: var(--accent); color: #fff; background: rgba(229,9,20,0.22);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; transition: transform .18s, border-color .18s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(229,9,20,.55); }
+    .poster { position: relative; aspect-ratio: 2 / 3; background: #0d1118; }
+    .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rate-pill {
+      position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.78);
+      color: #facc15; font-size: 0.76rem; font-weight: 800; padding: 3px 7px; border-radius: 6px;
+    }
+    .body { padding: 10px; }
+    .title { font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+    .more-wrap { display: flex; justify-content: center; margin-top: 24px; }
+    .more-btn {
+      background: var(--surface); color: #fff; border: 1px solid var(--border);
+      padding: 11px 28px; border-radius: 10px; font-weight: 800; cursor: pointer;
+    }
+    .more-btn:hover { border-color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html">Adham <span>Cinema</span></a>
+    <a class="brand" href="index.html">
+      <span class="logo-box">AC</span> Adham <span class="red">Cinema</span>
+    </a>
     <div class="main-cats" id="main-cats">
       <button class="active" data-cat="movies">أفلام</button>
+      <button data-cat="series">مسلسلات</button>
       <button data-cat="anime">أنيميات</button>
       <button data-cat="cartoons">كرتون</button>
-      <button data-cat="series">مسلسلات</button>
     </div>
     <div class="right-tools">
       <a class="pill" href="profiles.html" id="profile-link">البروفايلات</a>
-      <form id="search-form" style="display:flex;gap:6px;">
-        <input id="search-input" type="search" placeholder="ابحث..." />
+      <form class="search-box" id="search-form">
+        <input id="search-input" type="search" placeholder="ابحث عن فيلم أو مسلسل..." />
         <button class="search-btn" type="submit">بحث</button>
       </form>
     </div>
   </header>
 
+  <div class="hero" id="hero">
+    <div class="hero-content" id="hero-content"></div>
+  </div>
+
   <main>
+    <section id="saved-section" style="display:none;">
+      <div class="sec-head"><h2>قائمتي / أكمل المشاهدة</h2></div>
+      <div class="grid" id="saved-grid"></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>قنوات التلفزيون المباشر</h2></div>
+      <div class="tv-row" id="live-tv-row"></div>
+    </section>
+
     <div class="filters-box">
       <div>
-        <div class="filter-label">اللغة داخل القسم:</div>
+        <div class="filter-label">اللغة:</div>
         <div class="sub-bar" id="lang-bar">
           <button class="active" data-lang="">الكل</button>
           <button data-lang="ar">عربي</button>
           <button data-lang="en">إنجليزي</button>
           <button data-lang="ja">ياباني</button>
+          <button data-lang="ko">كوري</button>
+          <button data-lang="tr">تركي</button>
         </div>
       </div>
       <div>
-        <div class="filter-label">التصنيف الفرعي:</div>
+        <div class="filter-label">التصنيف:</div>
         <div class="sub-bar" id="genre-bar"></div>
+      </div>
+      <div>
+        <div class="filter-label">الجودة والصيغة / المنصة:</div>
+        <div class="sub-bar" id="format-bar">
+          <button class="active" data-fmt="">الكل</button>
+          <button data-fmt="8">Netflix</button>
+          <button data-fmt="337">Disney+</button>
+          <button data-fmt="119">Prime Video</button>
+          <button data-fmt="564">Shahid VIP</button>
+          <button data-fmt="1899">HBO Max</button>
+        </div>
       </div>
     </div>
 
-    <h2 id="section-title" style="margin:0 0 14px;">أفلام — الكل</h2>
-    <div class="grid" id="grid"></div>
-    <div class="more-wrap">
-      <button class="more-btn" id="more-btn">عرض المزيد</button>
-    </div>
+    <section>
+      <div class="sec-head"><h2 id="section-title">أفلام — الكل</h2></div>
+      <div class="grid" id="grid"></div>
+      <div class="more-wrap">
+        <button class="more-btn" id="more-btn">عرض المزيد</button>
+      </div>
+    </section>
   </main>
 
   <script>
     const API_KEY = '6610f3cb9a6526be075db072322f7f9d';
     const IMG = 'https://image.tmdb.org/t/p/w500';
+    const BACKDROP = 'https://image.tmdb.org/t/p/w1280';
 
     const active = JSON.parse(localStorage.getItem('ac_active_profile_v1') || 'null');
     if (!active) {
@@ -96,6 +243,15 @@
       document.getElementById('profile-link').textContent = `👤 ${active.name}`;
     }
 
+    const LIVE_CHANNELS = [
+      { name: 'MBC مصر', cat: 'ترفيه ودراما', url: 'https://www.youtube.com/results?search_query=MBC+Masr+Live' },
+      { name: 'MBC 1', cat: 'منوعات', url: 'https://www.youtube.com/results?search_query=MBC+1+Live' },
+      { name: 'MBC 2', cat: 'أفلام أجنبية', url: 'https://www.youtube.com/results?search_query=MBC+2+Live' },
+      { name: 'MBC 3', cat: 'أطفال وكرتون', url: 'https://www.youtube.com/results?search_query=MBC+3+Live' },
+      { name: 'CN Arabia', cat: 'كرتون نتورك', url: 'https://www.youtube.com/results?search_query=Cartoon+Network+Arabic+Live' },
+      { name: 'MBC Action', cat: 'أكشن', url: 'https://www.youtube.com/results?search_query=MBC+Action+Live' }
+    ];
+
     const GENRES = [
       { id: '', name: 'الكل' },
       { id: '28', name: 'أكشن' },
@@ -103,10 +259,93 @@
       { id: '18', name: 'دراما' },
       { id: '27', name: 'رعب' },
       { id: '878', name: 'خيال علمي' },
-      { id: '12', name: 'مغامرة' }
+      { id: '12', name: 'مغامرة' },
+      { id: '10749', name: 'رومانسي' }
     ];
 
-    let state = { cat: 'movies', lang: '', genre: '', page: 1, query: '' };
+    let state = { cat: 'movies', lang: '', genre: '', provider: '', page: 1, query: '' };
+    let heroItems = [];
+    let heroIdx = 0;
+
+    function renderLiveTV() {
+      document.getElementById('live-tv-row').innerHTML = LIVE_CHANNELS.map(ch => `
+        <a class="tv-card" href="${ch.url}" target="_blank" rel="noopener">
+          <div class="live-dot"><i></i> مباشر</div>
+          <div class="tv-name">${ch.name}</div>
+          <div class="tv-cat">${ch.cat}</div>
+        </a>
+      `).join('');
+    }
+
+    function updateHero() {
+      if (!heroItems.length) return;
+      const item = heroItems[heroIdx];
+      const type = item.media_type || (item.title ? 'movie' : 'tv');
+      const title = item.title || item.name;
+      const year = (item.release_date || item.first_air_date || '').slice(0, 4);
+      const rate = item.vote_average ? item.vote_average.toFixed(1) : '—';
+      const hero = document.getElementById('hero');
+      hero.style.backgroundImage = `url(${BACKDROP}${item.backdrop_path})`;
+      document.getElementById('hero-content').innerHTML = `
+        <div class="hero-badges">
+          <span class="h-badge">TOP ${heroIdx + 1}</span>
+          <span class="h-badge dark">${year}</span>
+          <span class="h-badge dark">★ ${rate}</span>
+        </div>
+        <h1>${title}</h1>
+        <p>${(item.overview || '').slice(0, 180)}${(item.overview || '').length > 180 ? '...' : ''}</p>
+        <div class="hero-actions">
+          <a class="btn-red" href="watch.html?type=${type}&id=${item.id}">▶ مشاهدة الآن</a>
+          <a class="btn-ghost" href="watch.html?type=${type}&id=${item.id}">التفاصيل والحلقات</a>
+        </div>
+        <div class="dots">
+          ${heroItems.map((_, i) => `<span class="dot ${i === heroIdx ? 'active' : ''}" data-hi="${i}"></span>`).join('')}
+        </div>
+      `;
+      hero.querySelectorAll('.dot').forEach(d => {
+        d.onclick = () => { heroIdx = Number(d.dataset.hi); updateHero(); };
+      });
+    }
+
+    async function loadHero() {
+      const res = await fetch(`https://api.themoviedb.org/3/trending/all/week?api_key=${API_KEY}&language=ar-SA`);
+      const data = await res.json();
+      heroItems = (data.results || []).filter(x => x.backdrop_path).slice(0, 6);
+      updateHero();
+      setInterval(() => {
+        if (!heroItems.length) return;
+        heroIdx = (heroIdx + 1) % heroItems.length;
+        updateHero();
+      }, 6000);
+    }
+
+    function cardHTML(item, fallbackType) {
+      const type = item.media_type || fallbackType;
+      const title = item.title || item.name || 'بدون عنوان';
+      const year = (item.release_date || item.first_air_date || '').slice(0, 4);
+      const rating = item.vote_average ? item.vote_average.toFixed(1) : '—';
+      return `
+        <a class="card" href="watch.html?type=${type}&id=${item.id}">
+          <div class="poster">
+            <img src="${IMG}${item.poster_path}" alt="${title}" loading="lazy" />
+            <span class="rate-pill">★ ${rating}</span>
+          </div>
+          <div class="body">
+            <div class="title">${title}</div>
+            <div class="meta"><span>${year}</span><span>${type === 'tv' ? 'مسلسل' : 'فيلم'}</span></div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderSaved() {
+      const profileName = active ? active.name : 'guest';
+      const list = JSON.parse(localStorage.getItem(`adham_saved_${profileName}`) || '[]');
+      const sec = document.getElementById('saved-section');
+      if (!list.length) { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
+      document.getElementById('saved-grid').innerHTML = list.map(i => cardHTML(i, i.media_type || 'movie')).join('');
+    }
 
     function renderGenres() {
       const bar = document.getElementById('genre-bar');
@@ -116,8 +355,7 @@
       bar.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
           state.genre = btn.dataset.genre;
-          state.page = 1;
-          state.query = '';
+          state.page = 1; state.query = '';
           renderGenres();
           fetchItems(false);
         };
@@ -129,13 +367,14 @@
       if (state.query) {
         return `${base}/search/multi?api_key=${API_KEY}&language=ar-SA&page=${page}&query=${encodeURIComponent(state.query)}`;
       }
-      const media = (state.cat === 'series') ? 'tv' : 'movie';
+      const media = state.cat === 'series' ? 'tv' : 'movie';
       const params = new URLSearchParams({
-        api_key: API_KEY,
-        language: 'ar-SA',
-        sort_by: 'popularity.desc',
-        page: String(page)
+        api_key: API_KEY, language: 'ar-SA', sort_by: 'popularity.desc', page: String(page)
       });
+      if (state.provider) {
+        params.set('with_watch_providers', state.provider);
+        params.set('watch_region', 'EG');
+      }
       if (state.cat === 'anime') {
         params.set('with_genres', state.genre ? `16,${state.genre}` : '16');
         params.set('with_original_language', state.lang || 'ja');
@@ -149,22 +388,6 @@
       return `${base}/discover/${media}?${params.toString()}`;
     }
 
-    function cardHTML(item, fallbackType) {
-      const type = item.media_type || fallbackType;
-      const title = item.title || item.name || 'بدون عنوان';
-      const year = (item.release_date || item.first_air_date || '').slice(0, 4);
-      const rating = item.vote_average ? item.vote_average.toFixed(1) : '—';
-      return `
-        <a class="card" href="watch.html?type=${type}&id=${item.id}">
-          <div class="poster"><img src="${IMG}${item.poster_path}" alt="${title}" loading="lazy" /></div>
-          <div class="body">
-            <div class="title">${title}</div>
-            <div class="meta"><span>${year}</span><span>★ ${rating}</span></div>
-          </div>
-        </a>
-      `;
-    }
-
     async function fetchItems(append) {
       const fallbackType = state.cat === 'series' ? 'tv' : 'movie';
       const res = await fetch(buildUrl(state.page));
@@ -172,10 +395,9 @@
       const items = (data.results || []).filter(i => i.poster_path && i.media_type !== 'person');
 
       const catNames = { movies: 'أفلام', anime: 'أنيميات', cartoons: 'كرتون', series: 'مسلسلات' };
-      const langNames = { '': 'الكل', ar: 'عربي', en: 'إنجليزي', ja: 'ياباني' };
       document.getElementById('section-title').textContent = state.query
         ? `نتائج البحث: "${state.query}"`
-        : `${catNames[state.cat]} — ${langNames[state.lang] || state.lang}`;
+        : catNames[state.cat];
 
       const grid = document.getElementById('grid');
       const html = items.map(it => cardHTML(it, fallbackType)).join('');
@@ -185,9 +407,7 @@
     document.querySelectorAll('#main-cats button').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#main-cats button').forEach(b => b.classList.toggle('active', b === btn));
-        state.cat = btn.dataset.cat;
-        state.page = 1;
-        state.query = '';
+        state.cat = btn.dataset.cat; state.page = 1; state.query = '';
         fetchItems(false);
       };
     });
@@ -195,9 +415,15 @@
     document.querySelectorAll('#lang-bar button').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#lang-bar button').forEach(b => b.classList.toggle('active', b === btn));
-        state.lang = btn.dataset.lang;
-        state.page = 1;
-        state.query = '';
+        state.lang = btn.dataset.lang; state.page = 1; state.query = '';
+        fetchItems(false);
+      };
+    });
+
+    document.querySelectorAll('#format-bar button').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#format-bar button').forEach(b => b.classList.toggle('active', b === btn));
+        state.provider = btn.dataset.fmt; state.page = 1; state.query = '';
         fetchItems(false);
       };
     });
@@ -209,12 +435,12 @@
       fetchItems(false);
     };
 
-    document.getElementById('more-btn').onclick = () => {
-      state.page += 1;
-      fetchItems(true);
-    };
+    document.getElementById('more-btn').onclick = () => { state.page += 1; fetchItems(true); };
 
+    renderLiveTV();
+    renderSaved();
     renderGenres();
+    loadHero();
     fetchItems(false);
   </script>
 </body>
