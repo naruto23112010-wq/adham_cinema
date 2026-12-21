@@ -26,7 +26,6 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* هيدر نظيف صف واحد على الموبايل */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -42,7 +41,6 @@
     }
     .btn-sm.red { background: linear-gradient(135deg,var(--accent),var(--accent2)); border-color: transparent; }
 
-    /* شريط أقسام أفقي قابل للسحب (زي المنصات الكبيرة) */
     .cats-strip {
       display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
       padding: 10px 16px; border-bottom: 1px solid var(--border); background: #0a0e17;
@@ -54,7 +52,6 @@
     }
     .cat-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* هيرو واضح بدون تراكب أزرار */
     .hero {
       position: relative; min-height: 360px; display: flex; align-items: flex-end;
       padding: 26px 18px 34px; background-size: cover; background-position: center top;
@@ -93,14 +90,12 @@
     .tv-video-wrap video { width: 100%; height: 100%; }
     .tv-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(165px,1fr)); gap: 12px; }
     .tv-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; cursor: pointer; }
-    .tv-card img { width: 100%; height: 58px; object-fit: contain; background: #0a0f18; border-radius: 8px; padding: 6px; }
 
     .search-panel { display: none; margin-bottom: 20px; }
     .search-panel.open { display: block; }
     .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-row input { flex: 1; background: var(--surface); color: #fff; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; }
 
-    /* مساعد AI صغير في الركن الأيسر فوق الدوك */
     .ai-fab {
       position: fixed; bottom: 84px; left: 14px; z-index: 55;
       background: #1d4ed8; color: #fff; border: 0; padding: 8px 12px;
@@ -114,7 +109,6 @@
     .ai-msgs { max-height: 180px; overflow-y: auto; display: grid; gap: 6px; font-size: .83rem; }
     .ai-msg { padding: 8px 10px; border-radius: 9px; background: #182238; }
 
-    /* شريط سفلي عائم نظيف */
     .dock {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 60;
       display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px;
@@ -132,7 +126,6 @@
     <a class="brand" href="index.html" id="brand-name">سينما</a>
     <div class="top-actions">
       <button class="btn-sm" id="lang-btn">EN</button>
-      <a class="btn-sm" href="updates.html">التحديثات</a>
       <a class="btn-sm red" href="profiles.html" id="profile-btn">البروفايلات</a>
     </div>
   </header>
@@ -144,236 +137,4 @@
     <button class="cat-pill" data-cat="cartoons">الكرتون</button>
     <button class="cat-pill" data-cat="anime">الأنمي</button>
     <button class="cat-pill" data-cat="tv">القنوات</button>
-    <a class="cat-pill" href="reports.html">البلاغات</a>
-  </div>
-
-  <div class="hero" id="hero"><div class="hero-c" id="hero-c"></div></div>
-
-  <main>
-    <section class="search-panel" id="search-panel">
-      <form class="search-row" id="search-form">
-        <input id="search-input" type="search" placeholder="ابحث عن فيلم، مسلسل، كرتون، أو أنمي..." />
-        <button class="btn-sm red" type="submit">بحث</button>
-      </form>
-      <div class="grid" id="search-grid"></div>
-    </section>
-
-    <section id="view-home">
-      <div class="sec-head"><h2>TOP 10</h2></div>
-      <div class="grid" id="top10-grid"></div>
-      <div class="sec-head" style="margin-top:26px;"><h2>المسلسلات الحالية والقادمة</h2></div>
-      <div class="grid" id="ongoing-grid"></div>
-      <div class="sec-head" style="margin-top:26px;"><h2>أفلام شائعة</h2></div>
-      <div class="grid" id="movies-grid"></div>
-    </section>
-
-    <section id="view-section" style="display:none;">
-      <div class="sec-head">
-        <h2 id="sec-title">القسم</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select class="arrow-select" id="genre-select">
-            <option value="">▾ كل الأنواع</option>
-            <option value="28">أكشن</option>
-            <option value="12">مغامرة</option>
-            <option value="35">كوميدي</option>
-            <option value="18">دراما</option>
-            <option value="27">رعب</option>
-            <option value="10751">عائلي</option>
-          </select>
-          <select class="arrow-select" id="audio-select">
-            <option value="">▾ الصوت</option>
-            <option value="ar">عربي</option>
-            <option value="ja">ياباني</option>
-            <option value="en">إنجليزي</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid" id="sec-grid"></div>
-      <div style="text-align:center;margin-top:18px;"><button class="btn-sm" id="more-btn">عرض المزيد</button></div>
-    </section>
-
-    <section id="view-tv" style="display:none;">
-      <div class="sec-head">
-        <h2>القنوات المباشرة</h2>
-        <button class="btn-sm" id="add-stream-btn">+ رابط m3u8</button>
-      </div>
-      <div class="tv-stage" id="tv-stage">
-        <div class="tv-stage-bar"><strong id="tv-now-title">قناة</strong><button class="btn-sm" id="tv-close">إغلاق</button></div>
-        <div class="tv-video-wrap" id="tv-video-wrap"></div>
-      </div>
-      <div class="tv-grid" id="tv-grid"></div>
-    </section>
-  </main>
-
-  <button class="ai-fab" id="ai-fab">✨ مساعد</button>
-  <div class="ai-box" id="ai-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>مساعد سينما</strong><button class="btn-sm" id="ai-close">✕</button></div>
-    <div class="ai-msgs" id="ai-msgs"><div class="ai-msg">اكتب: قنوات، كرتون، أنمي، أو تحديثات.</div></div>
-    <form class="search-row" id="ai-form" style="margin:0;"><input id="ai-input" placeholder="سؤالك..." /><button class="btn-sm red" type="submit">إرسال</button></form>
-  </div>
-
-  <nav class="dock">
-    <a class="dock-avatar" href="profiles.html"><img id="dock-avatar" src="" alt="" /></a>
-    <button class="dock-btn" data-dock="search">🔍</button>
-    <span class="dock-sep"></span>
-    <button class="dock-btn" data-dock="cartoons">🧸</button>
-    <button class="dock-btn" data-dock="anime">⚡</button>
-    <button class="dock-btn" data-dock="tv">📺</button>
-    <button class="dock-btn active" data-dock="home">🏠</button>
-  </nav>
-
-  <script src="analytics.js"></script>
-  <script>
-    const API_KEY = '6610f3cb9a6526be075db072322f7f9d';
-    const IMG = 'https://image.tmdb.org/t/p/w500';
-    const BACKDROP = 'https://image.tmdb.org/t/p/w1280';
-
-    const active = JSON.parse(localStorage.getItem('ac_active_profile_v1') || 'null');
-    if (active?.name) document.getElementById('profile-btn').textContent = `👤 ${active.name}`;
-    if (active?.avatar) document.getElementById('dock-avatar').src = active.avatar;
-
-    let lang = localStorage.getItem('jc_site_lang') || 'ar';
-    let currentCat = 'home', pageNum = 1, hlsInstance = null;
-    const CAT_LABELS = { movies: 'الأفلام', series: 'المسلسلات', cartoons: 'الكرتون', anime: 'الأنمي' };
-
-    function applyBrand() {
-      const isAr = lang === 'ar';
-      document.documentElement.lang = isAr ? 'ar' : 'en';
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-      document.title = isAr ? 'سينما' : 'Just Cima';
-      document.getElementById('brand-name').textContent = isAr ? 'سينما' : 'Just Cima';
-      document.getElementById('lang-btn').textContent = isAr ? 'EN' : 'عربي';
-    }
-
-    function cardHTML(item, fallback = 'movie', rank = null) {
-      const type = item.media_type || fallback;
-      const title = item.title || item.name || '';
-      const year = (item.release_date || item.first_air_date || '').slice(0, 4);
-      const rate = item.vote_average ? item.vote_average.toFixed(1) : '—';
-      return `<a class="card" href="watch.html?type=${type}&id=${item.id}"><div class="poster"><img src="${IMG}${item.poster_path}" alt="${title}" loading="lazy" />${rank ? `<span class="rank">#${rank}</span>` : ''}</div><div class="body"><div class="title">${title}</div><div class="meta"><span>${year}</span><span>★ ${rate}</span></div></div></a>`;
-    }
-
-    function renderHero(items, label = 'TOP 1') {
-      const it = (items || []).find(x => x.backdrop_path);
-      if (!it) return;
-      const type = it.media_type || (it.title ? 'movie' : 'tv');
-      document.getElementById('hero').style.backgroundImage = `url(${BACKDROP}${it.backdrop_path})`;
-      document.getElementById('hero-c').innerHTML = `<span class="badge">${label}</span><h1>${it.title || it.name}</h1><p>${(it.overview || '').slice(0, 160)}...</p><a class="cta" href="watch.html?type=${type}&id=${it.id}">${lang === 'ar' ? '▶ مشاهدة الآن' : '▶ Watch Now'}</a>`;
-    }
-
-    async function loadHome() {
-      const tLang = lang === 'ar' ? 'ar-SA' : 'en-US';
-      const [trend, ongoing, movies] = await Promise.all([
-        fetch(`https://api.themoviedb.org/3/trending/all/week?api_key=${API_KEY}&language=${tLang}`).then(r => r.json()),
-        fetch(`https://api.themoviedb.org/3/tv/on_the_air?api_key=${API_KEY}&language=${tLang}`).then(r => r.json()),
-        fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=${tLang}`).then(r => r.json())
-      ]);
-      const tItems = (trend.results || []).filter(x => x.poster_path);
-      renderHero(tItems, 'TOP 1');
-      document.getElementById('top10-grid').innerHTML = tItems.slice(0, 10).map((it, i) => cardHTML(it, it.media_type || 'movie', i + 1)).join('');
-      document.getElementById('ongoing-grid').innerHTML = (ongoing.results || []).filter(x => x.poster_path).slice(0, 10).map(it => cardHTML(it, 'tv')).join('');
-      document.getElementById('movies-grid').innerHTML = (movies.results || []).filter(x => x.poster_path).slice(0, 12).map(it => cardHTML(it, 'movie')).join('');
-    }
-
-    async function loadSection(append = false) {
-      const tLang = lang === 'ar' ? 'ar-SA' : 'en-US';
-      const genre = document.getElementById('genre-select').value;
-      const audio = document.getElementById('audio-select').value;
-      const isTv = currentCat === 'series' || currentCat === 'anime';
-      const media = isTv ? 'tv' : 'movie';
-      const params = new URLSearchParams({ api_key: API_KEY, language: tLang, sort_by: 'popularity.desc', page: String(pageNum) });
-      if (currentCat === 'anime') { params.set('with_genres', genre ? `16,${genre}` : '16'); params.set('with_original_language', audio || 'ja'); }
-      else if (currentCat === 'cartoons') { params.set('with_genres', genre ? `16,${genre}` : '16'); if (audio) params.set('with_original_language', audio); }
-      else { if (genre) params.set('with_genres', genre); if (audio) params.set('with_original_language', audio); }
-      const data = await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r => r.json());
-      const items = (data.results || []).filter(x => x.poster_path);
-      if (!append) renderHero(items, `TOP 1 • ${CAT_LABELS[currentCat] || ''}`);
-      const grid = document.getElementById('sec-grid');
-      const html = items.map(it => cardHTML(it, media)).join('');
-      grid.innerHTML = append ? grid.innerHTML + html : html;
-    }
-
-    function renderChannels() {
-      let custom = [];
-      try { custom = JSON.parse(localStorage.getItem('jc_custom_channels') || '[]'); } catch {}
-      const defaults = [
-        { name: 'MBC مصر', sub: 'أضف m3u8', stream: '', fallback: 'https://www.youtube.com/results?search_query=MBC+Masr+Live' },
-        { name: 'CN Arabia', sub: 'أضف m3u8', stream: '', fallback: 'https://www.youtube.com/results?search_query=Cartoon+Network+Arabic+Live' },
-        { name: 'MBC 3', sub: 'أضف m3u8', stream: '', fallback: 'https://www.youtube.com/results?search_query=MBC+3+Live' },
-        { name: 'أون تايم', sub: 'أضف m3u8', stream: '', fallback: 'https://www.youtube.com/@OnTimeSports/streams' }
-      ];
-      const list = [...custom, ...defaults];
-      const grid = document.getElementById('tv-grid');
-      grid.innerHTML = list.map((c, i) => `<div class="tv-card" data-i="${i}"><div style="font-weight:800;">${c.name}</div><div style="color:#6ee7b7;font-size:.76rem;margin-top:4px;">${c.stream ? '● بث داخلي' : (c.sub || 'مباشر')}</div></div>`).join('');
-      grid.querySelectorAll('.tv-card').forEach(el => el.onclick = () => {
-        const ch = list[Number(el.dataset.i)];
-        document.getElementById('tv-now-title').textContent = ch.name;
-        document.getElementById('tv-stage').classList.add('open');
-        if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-        const wrap = document.getElementById('tv-video-wrap');
-        if (ch.stream && ch.stream.includes('.m3u8')) {
-          wrap.innerHTML = '<video controls autoplay playsinline></video>';
-          const v = wrap.querySelector('video');
-          if (window.Hls && Hls.isSupported()) { hlsInstance = new Hls(); hlsInstance.loadSource(ch.stream); hlsInstance.attachMedia(v); }
-          else v.src = ch.stream;
-        } else {
-          wrap.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:16px;text-align:center;"><div><p>لا يوجد رابط m3u8 لهذه القناة.</p><a class="btn-sm red" href="${ch.fallback}" target="_blank" rel="noopener">فتح البث الرسمي</a></div></div>`;
-        }
-      });
-    }
-
-    function setCategory(cat) {
-      currentCat = cat; pageNum = 1;
-      window.JCAnalytics?.trackView?.(cat);
-      document.querySelectorAll('.cat-pill[data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.dock === cat));
-      document.getElementById('search-panel').classList.toggle('open', cat === 'search');
-      document.getElementById('view-home').style.display = cat === 'home' ? 'block' : 'none';
-      document.getElementById('view-section').style.display = ['movies','series','cartoons','anime'].includes(cat) ? 'block' : 'none';
-      document.getElementById('view-tv').style.display = cat === 'tv' ? 'block' : 'none';
-      if (cat === 'home') loadHome();
-      else if (cat === 'tv') renderChannels();
-      else if (cat !== 'search') { document.getElementById('sec-title').textContent = CAT_LABELS[cat] || cat; loadSection(false); }
-    }
-
-    document.querySelectorAll('.cat-pill[data-cat]').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
-    document.querySelectorAll('.dock-btn').forEach(b => b.onclick = () => setCategory(b.dataset.dock));
-    document.getElementById('genre-select').onchange = () => { pageNum = 1; loadSection(false); };
-    document.getElementById('audio-select').onchange = () => { pageNum = 1; loadSection(false); };
-    document.getElementById('more-btn').onclick = () => { pageNum += 1; loadSection(true); };
-    document.getElementById('tv-close').onclick = () => { if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; } document.getElementById('tv-video-wrap').innerHTML = ''; document.getElementById('tv-stage').classList.remove('open'); };
-    document.getElementById('add-stream-btn').onclick = () => {
-      const name = prompt('اسم القناة:'); const stream = prompt('رابط m3u8:');
-      if (!name || !stream) return;
-      const custom = JSON.parse(localStorage.getItem('jc_custom_channels') || '[]');
-      custom.unshift({ name, sub: 'مضافة', stream, fallback: stream });
-      localStorage.setItem('jc_custom_channels', JSON.stringify(custom));
-      renderChannels();
-    };
-    document.getElementById('search-form').onsubmit = async (e) => {
-      e.preventDefault();
-      const q = document.getElementById('search-input').value.trim(); if (!q) return;
-      const data = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&language=${lang === 'ar' ? 'ar-SA' : 'en-US'}&query=${encodeURIComponent(q)}`).then(r => r.json());
-      document.getElementById('search-grid').innerHTML = (data.results || []).filter(x => x.poster_path && x.media_type !== 'person').map(it => cardHTML(it)).join('');
-    };
-    document.getElementById('lang-btn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('jc_site_lang', lang); applyBrand(); setCategory(currentCat); };
-
-    const aiBox = document.getElementById('ai-box');
-    document.getElementById('ai-fab').onclick = () => aiBox.classList.toggle('open');
-    document.getElementById('ai-close').onclick = () => aiBox.classList.remove('open');
-    document.getElementById('ai-form').onsubmit = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById('ai-input'); const q = inp.value.trim(); if (!q) return;
-      inp.value = '';
-      if (/قناة|مباشر/i.test(q)) setCategory('tv');
-      else if (/كرتون/i.test(q)) setCategory('cartoons');
-      else if (/أنمي|anime/i.test(q)) setCategory('anime');
-      else if (/تحديث/i.test(q)) location.href = 'updates.html';
-      document.getElementById('ai-msgs').innerHTML += `<div class="ai-msg">تم تنفيذ طلبك: ${q}</div>`;
-    };
-
-    applyBrand();
-    loadHome();
-  </script>
-</body>
-</html>
+    <a class="cat
