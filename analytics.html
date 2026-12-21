@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سينما</title>
+  <style>
+    :root {
+      --bg: #05070d;
+      --card: #111829;
+      --card2: #172138;
+      --accent: #e50914;
+      --accent2: #ff3c46;
+      --ok: #10b981;
+      --gold: #f59e0b;
+      --text: #f5f7fb;
+      --muted: #9aa7bc;
+      --border: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1b253d 0%, var(--bg) 62%);
+      color: var(--text);
+      padding: 20px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: var(--card2); color: #fff; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer;
+      text-decoration: none; font-weight: 700; font-size: .86rem;
+    }
+    .btn.red { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
+    .btn.ok { background: #065f46; border-color: var(--ok); }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .kpi .lbl { color: var(--muted); font-size: .84rem; margin-bottom: 6px; }
+    .kpi .val { font-size: 1.7rem; font-weight: 900; }
+    .kpi .val.live { color: #6ee7b7; }
+    .kpi .val.gold { color: #fde68a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.08rem; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: 5px; }
+    .bar-track { height: 10px; background: #090e1a; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; transition: width .35s ease; }
+    .list { display: grid; gap: 8px; }
+    .row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: .86rem;
+    }
+    .note {
+      margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(245,158,11,.09); border: 1px solid rgba(245,158,11,.32);
+      color: #fde68a; font-size: .84rem; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="title" style="margin:0;">📊 إحصائيات سينما</h1>
+        <div id="sub" style="color:var(--muted);font-size:.86rem;margin-top:4px;">متابعة الزوار، المتواجدين الآن، وأكثر الأقسام تفاعلاً</div>
+      </div>
+      <div class="actions">
+        <button class="btn ok" id="ping-btn">+ تسجيل نبضة اختبار</button>
+        <button class="btn" id="export-btn">نسخ JSON</button>
+        <button class="btn red" id="reset-btn">تصفير</button>
+        <a class="btn" href="admin.html">الأدمن</a>
+        <a class="btn" href="index.html">← الرئيسية</a>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="lbl">المتواجدون الآن (آخر 45 ثانية)</div>
+        <div class="val live" id="k-online">0</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">إجمالي الزوار (هذا الجهاز)</div>
+        <div class="val" id="k-visitors">0</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">إجمالي المشاهدات</div>
+        <div class="val" id="k-views">0</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">الأكثر حباً للجمهور</div>
+        <div class="val gold" id="k-top">—</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>🔥 الاهتمامات حسب القسم</h2>
+        <div id="bars"></div>
+      </div>
+      <div class="panel">
+        <h2>🟢 الجلسات النشطة مؤخراً</h2>
+        <div class="list" id="sessions"></div>
+      </div>
+    </div>
+
+    <div class="note">
+      ملاحظة: الأرقام هنا تقرأ من <code>jc_stats_v1</code> على المتصفح؛ لظهور إحصائيات حقيقية لكل الناس من كل الأجهزة اربط <code>ENDPOINT</code> داخل <code>analytics.js</code> بـ Supabase أو Firebase.
+    </div>
+  </div>
+
+  <script src="analytics.js"></script>
+  <script>
+    const STATS_KEY = 'jc_stats_v1';
+    const SECTION_LABELS = {
+      home: 'الرئيسية',
+      movies: 'الأفلام',
+      series: 'المسلسلات',
+      cartoons: 'الكرتون',
+      anime: 'الأنمي',
+      tv: 'القنوات',
+      watch: 'المشاهدة'
+    };
+
+    const lang = localStorage.getItem('jc_site_lang') || 'ar';
+    const isAr = lang === 'ar';
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.title = isAr ? 'سينما' : 'Just Cima';
+
+    function readRaw() {
+      try {
+        return JSON.parse(localStorage.getItem(STATS_KEY) || 'null') || {
+          uniqueVisitors: 0,
+          pageViews: 0,
+          sections: {},
+          lastSeenBySession: {}
+        };
+      } catch {
+        return { uniqueVisitors: 0, pageViews: 0, sections: {}, lastSeenBySession: {} };
+      }
+    }
+
+    function render() {
+      const raw = readRaw();
+      const now = Date.now();
+      const sessions = Object.entries(raw.lastSeenBySession || {})
+        .sort((a, b) => b[1] - a[1]);
+      const online = sessions.filter(([, ts]) => now - ts <= 45000).length;
+
+      const sections = raw.sections || {};
+      const sortedSections = Object.entries(sections).sort((a, b) => b[1] - a[1]);
+      const maxVal = Math.max(1, ...sortedSections.map(([, v]) => v));
+      const topKey = sortedSections[0]?.[0];
+
+      document.getElementById('k-online').textContent = Math.max(online, 1);
+      document.getElementById('k-visitors').textContent = raw.uniqueVisitors || 0;
+      document.getElementById('k-views').textContent = raw.pageViews || 0;
+      document.getElementById('k-top').textContent = topKey ? (SECTION_LABELS[topKey] || topKey) : '—';
+
+      document.getElementById('bars').innerHTML = sortedSections.length
+        ? sortedSections.map(([key, count]) => {
+            const pct = Math.round((count / maxVal) * 100);
+            const label = SECTION_LABELS[key] || key;
+            return `
+              <div class="bar-row">
+                <div class="bar-head"><span>${label}</span><strong>${count}</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="row">لا توجد بيانات أقسام بعد.</div>';
+
+      document.getElementById('sessions').innerHTML = sessions.length
+        ? sessions.slice(0, 8).map(([sid, ts]) => {
+            const diffSec = Math.max(0, Math.round((now - ts) / 1000));
+            const status = diffSec <= 45 ? '● متصل الآن' : `منذ ${diffSec} ث`;
+            return `<div class="row"><code>${sid.slice(0, 14)}</code><span>${status}</span></div>`;
+          }).join('')
+        : '<div class="row">لا توجد جلسات مسجلة.</div>';
+    }
+
+    document.getElementById('ping-btn').onclick = () => {
+      window.JCAnalytics?.trackView?.('home');
+      render();
+    };
+
+    document.getElementById('export-btn').onclick = () => {
+      const payload = JSON.stringify(readRaw(), null, 2);
+      navigator.clipboard?.writeText(payload).catch(() => {});
+      alert('تم نسخ بيانات الإحصائيات.');
+    };
+
+    document.getElementById('reset-btn').onclick = () => {
+      if (!confirm('تصفير إحصائيات هذا الجهاز؟')) return;
+      localStorage.removeItem(STATS_KEY);
+      localStorage.removeItem('jc_seen_device_v1');
+      window.JCAnalytics?.trackView?.('home');
+      render();
+    };
+
+    render();
+    setInterval(render, 4000);
+  </script>
+</body>
+</html>
