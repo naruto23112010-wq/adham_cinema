@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,86 +7,160 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#07090f;--surface:#111726;--card:#151e31;--accent:#e50914;--accent2:#ff3c46;--text:#f5f7fb;--muted:#9aa7bc;--border:rgba(255,255,255,.1)}
+:root{
+  --bg:#050811;
+  --surface:#0b1324;
+  --card:#0f1c35;
+  --accent:#38bdf8;
+  --accent2:#0284c7;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:rgba(56,189,248,.18);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);padding-bottom:108px}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background:radial-gradient(circle at top,#0d1f3d 0%,var(--bg) 56%);
+  color:var(--text);
+  padding-bottom:108px;
+}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;background:rgba(7,9,15,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 16px;background:rgba(5,8,17,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+}
 .brand{font-weight:900;font-size:1.25rem;white-space:nowrap}
-.top-actions{display:flex;align-items:center;gap:7px}
-.btn-sm{background:var(--surface);color:#fff;border:1px solid var(--border);padding:6px 11px;border-radius:9px;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap}
-.btn-sm.red{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
-.cats-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;border-bottom:1px solid var(--border);background:#0a0e17}
+.brand span{color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.btn-sm{
+  background:var(--surface);color:#e2e8f0;border:1px solid var(--border);
+  padding:6px 11px;border-radius:9px;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap;
+}
+.btn-sm:hover{border-color:var(--accent);color:#fff}
+.btn-sm.cyan{
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#050811;border-color:transparent;font-weight:900;
+}
+.cats-strip{
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;
+  border-bottom:1px solid var(--border);background:rgba(7,12,24,.94);
+}
 .cats-strip::-webkit-scrollbar{display:none}
-.cat-pill{background:var(--surface);color:#cbd5e1;border:1px solid var(--border);padding:6px 13px;border-radius:999px;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap}
-.cat-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.hero{position:relative;min-height:360px;display:flex;align-items:flex-end;padding:26px 18px 34px;background-size:cover;background-position:center top;border-bottom:1px solid var(--border)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 8%,rgba(7,9,15,.62) 55%,rgba(7,9,15,.15) 100%)}
-.hero-c{position:relative;z-index:2;max-width:640px}
-.badge{display:inline-block;background:var(--accent);font-weight:800;font-size:.75rem;padding:3px 9px;border-radius:6px}
-.hero h1{margin:8px 0 6px;font-size:clamp(1.5rem,4vw,2.5rem)}
-.hero p{margin:0 0 14px;color:#dbe3ef;font-size:.92rem;line-height:1.55}
-.cta{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:10px 18px;border-radius:10px;font-weight:800;font-size:.9rem}
+.cat-pill{
+  background:var(--surface);color:#cbd5e1;border:1px solid var(--border);
+  padding:6px 13px;border-radius:999px;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap;
+}
+.cat-pill.active{background:var(--accent);border-color:var(--accent);color:#050811;font-weight:900}
+.hero{
+  position:relative;min-height:385px;display:flex;align-items:flex-end;padding:28px 18px 36px;
+  background-size:cover;background-position:center top;border-bottom:1px solid var(--border);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,var(--bg) 8%,rgba(5,8,17,.68) 55%,rgba(5,8,17,.18) 100%);
+}
+.hero-c{position:relative;z-index:2;max-width:680px}
+.badge{
+  display:inline-block;background:rgba(56,189,248,.16);border:1px solid var(--accent);
+  color:var(--accent);font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:6px;
+}
+.hero h1{margin:8px 0 6px;font-size:clamp(1.55rem,4vw,2.55rem)}
+.hero p{margin:0 0 14px;color:#dbeafe;font-size:.93rem;line-height:1.58}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cta{
+  display:inline-block;background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#050811;padding:10px 18px;border-radius:10px;font-weight:900;font-size:.9rem;
+}
 main{max-width:1400px;margin:0 auto;padding:20px 16px}
 section{margin-bottom:28px}
 .sec-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .sec-head h2{margin:0;font-size:1.12rem;display:flex;align-items:center;gap:8px}
 .sec-head h2::before{content:"";width:4px;height:17px;background:var(--accent);border-radius:4px}
+.chips-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin-bottom:14px}
+.chips-row::-webkit-scrollbar{display:none}
+.chip-btn{
+  background:var(--surface);color:#cbd5e1;border:1px solid var(--border);
+  padding:7px 14px;border-radius:10px;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap;
+}
+.chip-btn:hover,.chip-btn.active{border-color:var(--accent);color:#050811;background:var(--accent);font-weight:900}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:13px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.poster{position:relative;aspect-ratio:2/3;background:#0c111b}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  transition:transform .16s ease,border-color .16s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.poster{position:relative;aspect-ratio:2/3;background:#081020}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
-.rank{position:absolute;top:7px;right:7px;background:rgba(0,0,0,.85);padding:2px 7px;border-radius:6px;font-size:.75rem;font-weight:900}
+.rank{
+  position:absolute;top:7px;right:7px;background:rgba(5,8,17,.9);
+  border:1px solid var(--border);color:var(--accent);padding:2px 7px;border-radius:6px;font-size:.75rem;font-weight:900;
+}
 .body{padding:9px}
 .title{font-weight:700;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.74rem;margin-top:4px}
-.tv-stage{background:#0b101b;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;display:none}
+.tv-stage{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;display:none}
 .tv-stage.open{display:block}
 .tv-stage-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border)}
 .tv-video-wrap{width:100%;aspect-ratio:16/9;background:#000}
 .tv-video-wrap video{width:100%;height:100%}
 .tv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
 .tv-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+.tv-card:hover{border-color:var(--accent)}
 .search-panel{display:none;margin-bottom:20px}
 .search-panel.open{display:block}
 .search-row{display:flex;gap:8px;margin-bottom:12px}
-.search-row input{flex:1;min-width:0;background:var(--surface);color:#fff;border:1px solid var(--border);padding:10px 12px;border-radius:10px}
-.ai-fab{position:fixed;bottom:84px;left:14px;z-index:55;background:#1d4ed8;color:#fff;border:0;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.78rem;cursor:pointer}
-.ai-box{position:fixed;bottom:128px;left:14px;z-index:65;width:min(320px,90vw);background:#0e1422;border:1px solid var(--border);border-radius:14px;padding:12px;display:none}
+.search-row input{
+  flex:1;min-width:0;background:var(--surface);color:#fff;
+  border:1px solid var(--border);padding:10px 12px;border-radius:10px;
+}
+.ai-fab{
+  position:fixed;bottom:84px;left:14px;z-index:55;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));color:#050811;
+  border:0;padding:8px 13px;border-radius:999px;font-weight:900;font-size:.78rem;cursor:pointer;
+}
+.ai-box{
+  position:fixed;bottom:128px;left:14px;z-index:65;width:min(320px,90vw);
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;display:none;
+}
 .ai-box.open{display:grid;gap:8px}
 .ai-msgs{max-height:180px;overflow-y:auto;display:grid;gap:6px;font-size:.83rem}
-.ai-msg{padding:8px 10px;border-radius:9px;background:#182238}
-.dock{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(22,26,36,.94);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16)}
-.dock-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.ai-msg{padding:8px 10px;border-radius:9px;background:var(--card)}
+.dock{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;
+  background:rgba(11,19,36,.95);backdrop-filter:blur(16px);border:1px solid var(--border);
+}
+.dock-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1px solid var(--border)}
 .dock-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.dock-sep{width:1px;height:22px;background:rgba(255,255,255,.16);margin:0 2px}
-.dock-btn{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#cbd5e1;font-size:1.05rem;cursor:pointer}
-.dock-btn.active{background:rgba(255,255,255,.18);color:#fff}
+.dock-sep{width:1px;height:22px;background:var(--border);margin:0 2px}
+.dock-btn{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#94a3b8;font-size:1.05rem;cursor:pointer}
+.dock-btn.active{background:rgba(56,189,248,.22);color:var(--accent)}
 /* Account modal */
-.auth-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px}
+.auth-overlay{position:fixed;inset:0;z-index:100;background:rgba(2,6,15,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
 .auth-overlay.open{display:flex}
-.auth-box{width:min(420px,100%);background:#101827;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 80px #000}
+.auth-box{width:min(420px,100%);background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 80px #000}
 .auth-box h2{margin:0 0 7px}
 .auth-sub{color:var(--muted);font-size:.88rem;margin:0 0 18px}
 .auth-box label{display:block;font-size:.85rem;margin:12px 0 6px}
-.auth-box input{width:100%;background:#080e19;color:#fff;border:1px solid var(--border);padding:12px;border-radius:10px;outline:none}
+.auth-box input{width:100%;background:var(--bg);color:#fff;border:1px solid var(--border);padding:12px;border-radius:10px;outline:none}
 .auth-box input:focus{border-color:var(--accent)}
 .auth-buttons{display:flex;gap:8px;margin-top:16px}
 .auth-buttons button{flex:1}
-.auth-message{font-size:.85rem;line-height:1.5;margin-top:12px;color:#fbbf24;min-height:20px}
+.auth-message{font-size:.85rem;line-height:1.5;margin-top:12px;color:var(--accent);min-height:20px}
 .auth-user{font-size:.85rem;color:#cbd5e1;margin:12px 0;overflow-wrap:anywhere}
-.owner-link{display:none}
+.owner-only{display:none}
 </style>
 </head>
 <body>
 <header class="topbar">
-<a class="brand" href="index.html" id="brand-name">سينما</a>
+<a class="brand" href="index.html" id="brand-name">سين<span>ما</span></a>
 <div class="top-actions">
 <button class="btn-sm" id="lang-btn">EN</button>
 <button class="btn-sm" id="account-btn">تسجيل الدخول</button>
-<a class="btn-sm red" href="profiles.html" id="profile-btn">البروفايلات</a>
-<a class="btn-sm owner-link" href="admin.html" id="owner-link">⚙️ الأدمن</a>
+<a class="btn-sm cyan" href="profiles.html" id="profile-btn">البروفايلات</a>
+<a class="btn-sm owner-only" href="admin.html" id="owner-link">⚙️ الأدمن</a>
 </div>
 </header>
 
@@ -98,7 +171,7 @@ section{margin-bottom:28px}
 <button class="cat-pill" data-cat="cartoons">الكرتون</button>
 <button class="cat-pill" data-cat="anime">الأنمي</button>
 <button class="cat-pill" data-cat="tv">القنوات</button>
-<a class="cat-pill" href="reports.html">البلاغات</a>
+<a class="cat-pill owner-only" href="reports.html" id="reports-link">البلاغات</a>
 </div>
 
 <div class="hero" id="hero"><div class="hero-c" id="hero-c"></div></div>
@@ -106,25 +179,44 @@ section{margin-bottom:28px}
 <section class="search-panel" id="search-panel">
 <form class="search-row" id="search-form">
 <input id="search-input" type="search" placeholder="ابحث عن فيلم، مسلسل، كرتون، أو أنمي..."/>
-<button class="btn-sm red" type="submit">بحث</button>
+<button class="btn-sm cyan" type="submit">بحث</button>
 </form>
 <div class="grid" id="search-grid"></div>
 </section>
+
 <section id="view-home">
-<div class="sec-head"><h2>TOP 10</h2></div>
+<div class="sec-head"><h2>TOP 10 الأفلام</h2></div>
 <div class="grid" id="top10-grid"></div>
+
 <div class="sec-head" style="margin-top:26px"><h2>المسلسلات الحالية والقادمة</h2></div>
 <div class="grid" id="ongoing-grid"></div>
+
 <div class="sec-head" style="margin-top:26px"><h2>أفلام شائعة</h2></div>
 <div class="grid" id="movies-grid"></div>
+
+<div class="sec-head" style="margin-top:26px"><h2>تصفح حسب الاستوديو</h2></div>
+<div class="chips-row" id="studio-chips">
+<button class="chip-btn active" data-company="420">Marvel</button>
+<button class="chip-btn" data-company="9993">DC</button>
+<button class="chip-btn" data-company="3">Pixar</button>
+<button class="chip-btn" data-company="41077">A24</button>
+<button class="chip-btn" data-company="174">Warner Bros</button>
+<button class="chip-btn" data-company="33">Universal</button>
+</div>
+<div class="grid" id="studio-grid"></div>
 </section>
+
 <section id="view-section" style="display:none">
 <div class="sec-head"><h2 id="sec-title">القسم</h2></div>
 <div class="grid" id="sec-grid"></div>
 <div style="text-align:center;margin-top:18px"><button class="btn-sm" id="more-btn">عرض المزيد</button></div>
 </section>
+
 <section id="view-tv" style="display:none">
-<div class="sec-head"><h2>القنوات المباشرة</h2><button class="btn-sm" id="add-stream-btn">+ رابط m3u8</button></div>
+<div class="sec-head">
+<h2>القنوات المباشرة</h2>
+<button class="btn-sm owner-only" id="add-stream-btn">+ رابط m3u8</button>
+</div>
 <div class="tv-stage" id="tv-stage">
 <div class="tv-stage-bar"><strong id="tv-now-title">قناة</strong><button class="btn-sm" id="tv-close">إغلاق</button></div>
 <div class="tv-video-wrap" id="tv-video-wrap"></div>
@@ -137,7 +229,7 @@ section{margin-bottom:28px}
 <div class="ai-box" id="ai-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><strong>مساعد سينما</strong><button class="btn-sm" id="ai-close">✕</button></div>
 <div class="ai-msgs" id="ai-msgs"><div class="ai-msg">اكتب: قنوات، كرتون، أو أنمي.</div></div>
-<form class="search-row" id="ai-form" style="margin:0"><input id="ai-input" placeholder="سؤالك..."/><button class="btn-sm red" type="submit">إرسال</button></form>
+<form class="search-row" id="ai-form" style="margin:0"><input id="ai-input" placeholder="سؤالك..."/><button class="btn-sm cyan" type="submit">إرسال</button></form>
 </div>
 
 <nav class="dock">
@@ -164,14 +256,14 @@ section{margin-bottom:28px}
 <label for="auth-password">كلمة المرور</label>
 <input id="auth-password" type="password" autocomplete="current-password" placeholder="كلمة المرور"/>
 <div class="auth-buttons">
-<button class="btn-sm red" id="auth-submit">دخول</button>
+<button class="btn-sm cyan" id="auth-submit">دخول</button>
 <button class="btn-sm" id="auth-switch">إنشاء حساب</button>
 </div>
 </div>
 <div id="auth-account-area" style="display:none">
 <div class="auth-user" id="auth-user-email"></div>
 <div class="auth-user" id="auth-user-role"></div>
-<button class="btn-sm red" id="auth-logout" style="width:100%">تسجيل الخروج</button>
+<button class="btn-sm cyan" id="auth-logout" style="width:100%">تسجيل الخروج</button>
 </div>
 <div class="auth-message" id="auth-message" role="status"></div>
 </div>
@@ -196,99 +288,87 @@ const accountBtn=document.getElementById('account-btn');
 const authOverlay=document.getElementById('auth-overlay');
 const authMessage=document.getElementById('auth-message');
 
+function applyOwnerVisibility(isOwner){
+  document.querySelectorAll('.owner-only').forEach(el=>{
+    if(el.classList.contains('cat-pill')) el.style.display=isOwner?'inline-flex':'none';
+    else el.style.display=isOwner?'inline-block':'none';
+  });
+}
 function showAuthMessage(message,isError=false){
-authMessage.textContent=message;
-authMessage.style.color=isError?'#f87171':'#fbbf24';
+  authMessage.textContent=message;
+  authMessage.style.color=isError?'#f87171':'var(--accent)';
 }
-function openAuth(){
-authOverlay.classList.add('open');
-showAuthMessage('');
-}
+function openAuth(){authOverlay.classList.add('open');showAuthMessage('')}
 function closeAuth(){authOverlay.classList.remove('open')}
 function setAuthMode(mode){
-authMode=mode;
-document.getElementById('auth-title').textContent=mode==='login'?'تسجيل الدخول':'إنشاء حساب جديد';
-document.getElementById('auth-sub').textContent=mode==='login'?'ادخل إلى حسابك باستخدام البريد الإلكتروني وكلمة المرور.':'أنشئ حسابًا جديدًا باستخدام بريدك الإلكتروني.';
-document.getElementById('auth-submit').textContent=mode==='login'?'دخول':'إنشاء الحساب';
-document.getElementById('auth-switch').textContent=mode==='login'?'إنشاء حساب':'عندي حساب بالفعل';
-document.getElementById('auth-password').autocomplete=mode==='login'?'current-password':'new-password';
-showAuthMessage('');
+  authMode=mode;
+  document.getElementById('auth-title').textContent=mode==='login'?'تسجيل الدخول':'إنشاء حساب جديد';
+  document.getElementById('auth-sub').textContent=mode==='login'?'ادخل إلى حسابك باستخدام البريد الإلكتروني وكلمة المرور.':'أنشئ حسابًا جديدًا باستخدام بريدك الإلكتروني.';
+  document.getElementById('auth-submit').textContent=mode==='login'?'دخول':'إنشاء الحساب';
+  document.getElementById('auth-switch').textContent=mode==='login'?'إنشاء حساب':'عندي حساب بالفعل';
+  document.getElementById('auth-password').autocomplete=mode==='login'?'current-password':'new-password';
+  showAuthMessage('');
 }
 async function refreshAccount(user){
-currentUser=user||null;
-currentRole='user';
-document.getElementById('owner-link').style.display='none';
-if(!currentUser){
-accountBtn.textContent='تسجيل الدخول';
-document.getElementById('auth-form-area').style.display='block';
-document.getElementById('auth-account-area').style.display='none';
-return;
-}
-accountBtn.textContent='حسابي';
-document.getElementById('auth-form-area').style.display='none';
-document.getElementById('auth-account-area').style.display='block';
-document.getElementById('auth-user-email').textContent=currentUser.email||'حساب المستخدم';
-document.getElementById('auth-user-role').textContent='نوع الحساب: مستخدم';
-try{
-const {data,error}=await supabaseClient.from('admin_roles').select('role').eq('user_id',currentUser.id).maybeSingle();
-if(!error&&data&&data.role==='owner'){
-currentRole='owner';
-document.getElementById('auth-user-role').textContent='نوع الحساب: Owner';
-document.getElementById('owner-link').style.display='inline-block';
-}
-}catch(error){console.warn('Role lookup failed',error)}
+  currentUser=user||null;
+  currentRole='user';
+  applyOwnerVisibility(false);
+  if(!currentUser){
+    accountBtn.textContent='تسجيل الدخول';
+    document.getElementById('auth-form-area').style.display='block';
+    document.getElementById('auth-account-area').style.display='none';
+    return;
+  }
+  accountBtn.textContent='حسابي';
+  document.getElementById('auth-form-area').style.display='none';
+  document.getElementById('auth-account-area').style.display='block';
+  document.getElementById('auth-user-email').textContent=currentUser.email||'حساب المستخدم';
+  document.getElementById('auth-user-role').textContent='نوع الحساب: مستخدم';
+  try{
+    const {data,error}=await supabaseClient.from('admin_roles').select('role').eq('user_id',currentUser.id).maybeSingle();
+    if(!error&&data&&data.role==='owner'){
+      currentRole='owner';
+      document.getElementById('auth-user-role').textContent='نوع الحساب: Owner';
+      applyOwnerVisibility(true);
+    }
+  }catch(error){console.warn('Role lookup failed',error)}
 }
 accountBtn.addEventListener('click',openAuth);
 document.getElementById('auth-close').addEventListener('click',closeAuth);
 authOverlay.addEventListener('click',e=>{if(e.target===authOverlay)closeAuth()});
-document.getElementById('auth-switch').addEventListener('click',()=>{
-setAuthMode(authMode==='login'?'signup':'login');
-});
+document.getElementById('auth-switch').addEventListener('click',()=>{setAuthMode(authMode==='login'?'signup':'login')});
 document.getElementById('auth-submit').addEventListener('click',async()=>{
-const email=document.getElementById('auth-email').value.trim();
-const password=document.getElementById('auth-password').value;
-if(!email||!password){showAuthMessage('اكتب البريد الإلكتروني وكلمة المرور.',true);return}
-if(password.length<6){showAuthMessage('كلمة المرور لازم تكون 6 أحرف على الأقل.',true);return}
-const submit=document.getElementById('auth-submit');
-submit.disabled=true;submit.textContent='جارٍ التنفيذ...';
-try{
-if(authMode==='signup'){
-const {data,error}=await supabaseClient.auth.signUp({email,password});
-if(error)throw error;
-if(data.session){
-await refreshAccount(data.user);
-showAuthMessage('تم إنشاء الحساب وتسجيل الدخول بنجاح.');
-}else{
-showAuthMessage('تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب قبل تسجيل الدخول.');
-}
-}else{
-const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-if(error)throw error;
-await refreshAccount(data.user);
-showAuthMessage('تم تسجيل الدخول بنجاح.');
-}
-}catch(error){
-showAuthMessage(error.message||'حصل خطأ. حاول مرة أخرى.',true);
-}finally{
-submit.disabled=false;
-submit.textContent=authMode==='login'?'دخول':'إنشاء الحساب';
-}
+  const email=document.getElementById('auth-email').value.trim();
+  const password=document.getElementById('auth-password').value;
+  if(!email||!password){showAuthMessage('اكتب البريد الإلكتروني وكلمة المرور.',true);return}
+  if(password.length<6){showAuthMessage('كلمة المرور لازم تكون 6 أحرف على الأقل.',true);return}
+  const submit=document.getElementById('auth-submit');
+  submit.disabled=true;submit.textContent='جارٍ التنفيذ...';
+  try{
+    if(authMode==='signup'){
+      const {data,error}=await supabaseClient.auth.signUp({email,password});
+      if(error)throw error;
+      if(data.session){await refreshAccount(data.user);showAuthMessage('تم إنشاء الحساب وتسجيل الدخول بنجاح.')}
+      else{showAuthMessage('تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب قبل تسجيل الدخول.')}
+    }else{
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      await refreshAccount(data.user);
+      showAuthMessage('تم تسجيل الدخول بنجاح.')
+    }
+  }catch(error){showAuthMessage(error.message||'حصل خطأ. حاول مرة أخرى.',true)}
+  finally{submit.disabled=false;submit.textContent=authMode==='login'?'دخول':'إنشاء الحساب'}
 });
 document.getElementById('auth-logout').addEventListener('click',async()=>{
-const {error}=await supabaseClient.auth.signOut();
-if(error){showAuthMessage(error.message,true);return}
-await refreshAccount(null);
-document.getElementById('auth-email').value='';
-document.getElementById('auth-password').value='';
-showAuthMessage('تم تسجيل الخروج.');
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){showAuthMessage(error.message,true);return}
+  await refreshAccount(null);
+  document.getElementById('auth-email').value='';
+  document.getElementById('auth-password').value='';
+  showAuthMessage('تم تسجيل الخروج.');
 });
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
-setTimeout(()=>{refreshAccount(session?.user||null)},0);
-});
-(async()=>{
-const {data}=await supabaseClient.auth.getSession();
-await refreshAccount(data.session?.user||null);
-})();
+supabaseClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{refreshAccount(session?.user||null)},0)});
+(async()=>{const {data}=await supabaseClient.auth.getSession();await refreshAccount(data.session?.user||null)})();
 
 /* Existing Cinema site */
 const API_KEY='6610f3cb9a6526be075db072322f7f9d';
@@ -303,154 +383,166 @@ let currentCat='home',pageNum=1,hlsInstance=null;
 const CAT_LABELS={movies:'الأفلام',series:'المسلسلات',cartoons:'الكرتون',anime:'الأنمي'};
 
 function applyBrand(){
-const isAr=lang==='ar';
-document.documentElement.lang=isAr?'ar':'en';
-document.documentElement.dir=isAr?'rtl':'ltr';
-document.title=isAr?'سينما':'Just Cima';
-document.getElementById('brand-name').textContent=isAr?'سينما':'Just Cima';
-document.getElementById('lang-btn').textContent=isAr?'EN':'عربي';
+  const isAr=lang==='ar';
+  document.documentElement.lang=isAr?'ar':'en';
+  document.documentElement.dir=isAr?'rtl':'ltr';
+  document.title=isAr?'سينما':'Just Cima';
+  document.getElementById('brand-name').innerHTML=isAr?'سين<span>ما</span>':'Just <span>Cima</span>';
+  document.getElementById('lang-btn').textContent=isAr?'EN':'عربي';
 }
 function cardHTML(item,fallback='movie',rank=null){
-const type=item.media_type||fallback;
-const title=item.title||item.name||'';
-const year=(item.release_date||item.first_air_date||'').slice(0,4);
-const rate=item.vote_average?item.vote_average.toFixed(1):'—';
-return `<a class="card" href="watch.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(item.id)}"><div class="poster"><img src="${IMG}${item.poster_path||''}" alt="${title}" loading="lazy"/>${rank?`<span class="rank">#${rank}</span>`:''}</div><div class="body"><div class="title">${title}</div><div class="meta"><span>${year}</span><span>★ ${rate}</span></div></div></a>`;
+  const type=item.media_type||fallback;
+  const title=item.title||item.name||'';
+  const year=(item.release_date||item.first_air_date||'').slice(0,4);
+  const rate=item.vote_average?item.vote_average.toFixed(1):'—';
+  return `<a class="card" href="watch.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(item.id)}"><div class="poster"><img src="${IMG}${item.poster_path||''}" alt="${title}" loading="lazy"/>${rank?`<span class="rank">#${rank}</span>`:''}</div><div class="body"><div class="title">${title}</div><div class="meta"><span>${year}</span><span>★ ${rate}</span></div></div></a>`;
 }
-function renderHero(items,label='TOP 1'){
-const it=(items||[]).find(x=>x.backdrop_path);
-if(!it)return;
-const type=it.media_type||(it.title?'movie':'tv');
-document.getElementById('hero').style.backgroundImage=`url(${BACKDROP}${it.backdrop_path})`;
-document.getElementById('hero-c').innerHTML=`<span class="badge">${label}</span><h1>${it.title||it.name}</h1><p>${(it.overview||'').slice(0,160)}...</p><a class="cta" href="watch.html?type=${type}&id=${it.id}">${lang==='ar'?'▶ مشاهدة الآن':'▶ Watch Now'}</a>`;
+function renderHero(items,label='TOP 10'){
+  const it=(items||[]).find(x=>x.backdrop_path);
+  if(!it)return;
+  const type=it.media_type||(it.title?'movie':'tv');
+  document.getElementById('hero').style.backgroundImage=`url(${BACKDROP}${it.backdrop_path})`;
+  document.getElementById('hero-c').innerHTML=`<span class="badge">${label}</span><h1>${it.title||it.name}</h1><p>${(it.overview||'').slice(0,160)}...</p><div class="hero-actions"><a class="cta" href="watch.html?type=${type}&id=${it.id}">${lang==='ar'?'▶ مشاهدة الآن':'▶ Watch Now'}</a><a class="btn-sm" href="reports.html?type=${type}&id=${it.id}">${lang==='ar'?'إبلاغ عن ترجمة/سيرفر':'Report'}</a></div>`;
+}
+async function loadStudio(companyId){
+  const tLang=lang==='ar'?'ar-SA':'en-US';
+  try{
+    const data=await fetch(`https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&language=${tLang}&with_companies=${companyId}&sort_by=popularity.desc`).then(r=>r.json());
+    document.getElementById('studio-grid').innerHTML=(data.results||[]).filter(x=>x.poster_path).slice(0,8).map(it=>cardHTML(it,'movie')).join('');
+  }catch(error){console.error(error)}
 }
 async function loadHome(){
-const tLang=lang==='ar'?'ar-SA':'en-US';
-try{
-const [trend,ongoing,movies]=await Promise.all([
-fetch(`https://api.themoviedb.org/3/trending/all/week?api_key=${API_KEY}&language=${tLang}`).then(r=>r.json()),
-fetch(`https://api.themoviedb.org/3/tv/on_the_air?api_key=${API_KEY}&language=${tLang}`).then(r=>r.json()),
-fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=${tLang}`).then(r=>r.json())
-]);
-const tItems=(trend.results||[]).filter(x=>x.poster_path);
-renderHero(tItems,'TOP 1');
-document.getElementById('top10-grid').innerHTML=tItems.slice(0,10).map((it,i)=>cardHTML(it,it.media_type||'movie',i+1)).join('');
-document.getElementById('ongoing-grid').innerHTML=(ongoing.results||[]).filter(x=>x.poster_path).slice(0,10).map(it=>cardHTML(it,'tv')).join('');
-document.getElementById('movies-grid').innerHTML=(movies.results||[]).filter(x=>x.poster_path).slice(0,12).map(it=>cardHTML(it,'movie')).join('');
-}catch(error){console.error(error)}
+  const tLang=lang==='ar'?'ar-SA':'en-US';
+  try{
+    const [ongoing,movies]=await Promise.all([
+      fetch(`https://api.themoviedb.org/3/tv/on_the_air?api_key=${API_KEY}&language=${tLang}`).then(r=>r.json()),
+      fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=${tLang}`).then(r=>r.json())
+    ]);
+    const movieItems=(movies.results||[]).filter(x=>x.poster_path);
+    renderHero(movieItems,lang==='ar'?'TOP 10 الأفلام':'TOP 10 MOVIES');
+    document.getElementById('top10-grid').innerHTML=movieItems.slice(0,10).map((it,i)=>cardHTML(it,'movie',i+1)).join('');
+    document.getElementById('ongoing-grid').innerHTML=(ongoing.results||[]).filter(x=>x.poster_path).slice(0,10).map(it=>cardHTML(it,'tv')).join('');
+    document.getElementById('movies-grid').innerHTML=movieItems.slice(0,12).map(it=>cardHTML(it,'movie')).join('');
+    loadStudio('420');
+  }catch(error){console.error(error)}
 }
+document.querySelectorAll('#studio-chips .chip-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('#studio-chips .chip-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    loadStudio(btn.dataset.company);
+  };
+});
 async function loadSection(append=false){
-const tLang=lang==='ar'?'ar-SA':'en-US';
-const isTv=currentCat==='series'||currentCat==='anime';
-const media=isTv?'tv':'movie';
-const params=new URLSearchParams({api_key:API_KEY,language:tLang,sort_by:'popularity.desc',page:String(pageNum)});
-if(currentCat==='anime'){params.set('with_genres','16');params.set('with_original_language','ja')}
-else if(currentCat==='cartoons'){params.set('with_genres','16')}
-try{
-const data=await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r=>r.json());
-let items=(data.results||[]).filter(x=>x.poster_path);
-if(lang==='ar'&&items.length>0&&items.some(x=>!x.overview)){
-params.set('language','en-US');
-const fallbackData=await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r=>r.json());
-const enMap=new Map((fallbackData.results||[]).map(x=>[x.id,x]));
-items=items.map(it=>({...it,overview:it.overview||enMap.get(it.id)?.overview||''}));
-}
-if(!append)renderHero(items,`TOP 1 • ${CAT_LABELS[currentCat]||''}`);
-const grid=document.getElementById('sec-grid');
-const html=items.map(it=>cardHTML(it,media)).join('');
-grid.innerHTML=append?grid.innerHTML+html:html;
-}catch(error){console.error(error)}
+  const tLang=lang==='ar'?'ar-SA':'en-US';
+  const isTv=currentCat==='series'||currentCat==='anime';
+  const media=isTv?'tv':'movie';
+  const params=new URLSearchParams({api_key:API_KEY,language:tLang,sort_by:'popularity.desc',page:String(pageNum)});
+  if(currentCat==='anime'){params.set('with_genres','16');params.set('with_original_language','ja')}
+  else if(currentCat==='cartoons'){params.set('with_genres','16')}
+  try{
+    const data=await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r=>r.json());
+    let items=(data.results||[]).filter(x=>x.poster_path);
+    if(lang==='ar'&&items.length>0&&items.some(x=>!x.overview)){
+      params.set('language','en-US');
+      const fallbackData=await fetch(`https://api.themoviedb.org/3/discover/${media}?${params.toString()}`).then(r=>r.json());
+      const enMap=new Map((fallbackData.results||[]).map(x=>[x.id,x]));
+      items=items.map(it=>({...it,overview:it.overview||enMap.get(it.id)?.overview||''}));
+    }
+    if(!append)renderHero(items,CAT_LABELS[currentCat]||'');
+    const grid=document.getElementById('sec-grid');
+    const html=items.map(it=>cardHTML(it,media)).join('');
+    grid.innerHTML=append?grid.innerHTML+html:html;
+  }catch(error){console.error(error)}
 }
 function renderChannels(){
-let custom=[];
-try{custom=JSON.parse(localStorage.getItem('jc_custom_channels')||'[]')}catch{}
-const defaults=[
-{name:'MBC مصر',sub:'أضف m3u8',stream:'',fallback:'https://www.youtube.com/results?search_query=MBC+Masr+Live'},
-{name:'CN Arabia',sub:'أضف m3u8',stream:'',fallback:'https://www.youtube.com/results?search_query=Cartoon+Network+Arabic+Live'},
-{name:'MBC 3',sub:'أضف m3u8',stream:'',fallback:'https://www.youtube.com/results?search_query=MBC+3+Live'},
-{name:'أون تايم',sub:'أضف m3u8',stream:'',fallback:'https://www.youtube.com/@OnTimeSports/streams'}
-];
-const list=[...custom,...defaults];
-const grid=document.getElementById('tv-grid');
-grid.innerHTML=list.map((c,i)=>`<div class="tv-card" data-i="${i}"><div style="font-weight:800">${c.name}</div><div style="color:#6ee7b7;font-size:.76rem;margin-top:4px">${c.stream?'● بث داخلي':(c.sub||'مباشر')}</div></div>`).join('');
-grid.querySelectorAll('.tv-card').forEach(el=>el.onclick=()=>{
-const ch=list[Number(el.dataset.i)];
-document.getElementById('tv-now-title').textContent=ch.name;
-document.getElementById('tv-stage').classList.add('open');
-if(hlsInstance){hlsInstance.destroy();hlsInstance=null}
-const wrap=document.getElementById('tv-video-wrap');
-if(ch.stream&&ch.stream.includes('.m3u8')){
-wrap.innerHTML='<video controls autoplay playsinline></video>';
-const v=wrap.querySelector('video');
-if(window.Hls&&Hls.isSupported()){hlsInstance=new Hls();hlsInstance.loadSource(ch.stream);hlsInstance.attachMedia(v)}
-else v.src=ch.stream;
-}else{
-wrap.innerHTML=`<div style="height:100%;display:grid;place-items:center;padding:16px;text-align:center"><div><p>لا يوجد رابط m3u8 لهذه القناة.</p><a class="btn-sm red" href="${ch.fallback}" target="_blank" rel="noopener">فتح البث الرسمي</a></div></div>`;
-}
-});
+  let custom=[];
+  try{custom=JSON.parse(localStorage.getItem('jc_custom_channels')||'[]')}catch{}
+  const defaults=[
+    {name:'MBC مصر',sub:'مباشر',stream:'',fallback:'https://www.youtube.com/results?search_query=MBC+Masr+Live'},
+    {name:'CN Arabia',sub:'مباشر',stream:'',fallback:'https://www.youtube.com/results?search_query=Cartoon+Network+Arabic+Live'},
+    {name:'MBC 3',sub:'مباشر',stream:'',fallback:'https://www.youtube.com/results?search_query=MBC+3+Live'},
+    {name:'أون تايم',sub:'مباشر',stream:'',fallback:'https://www.youtube.com/@OnTimeSports/streams'}
+  ];
+  const list=[...custom,...defaults];
+  const grid=document.getElementById('tv-grid');
+  grid.innerHTML=list.map((c,i)=>`<div class="tv-card" data-i="${i}"><div style="font-weight:800">${c.name}</div><div style="color:var(--accent);font-size:.76rem;margin-top:4px">${c.stream?'● بث داخلي':(c.sub||'مباشر')}</div></div>`).join('');
+  grid.querySelectorAll('.tv-card').forEach(el=>el.onclick=()=>{
+    const ch=list[Number(el.dataset.i)];
+    document.getElementById('tv-now-title').textContent=ch.name;
+    document.getElementById('tv-stage').classList.add('open');
+    if(hlsInstance){hlsInstance.destroy();hlsInstance=null}
+    const wrap=document.getElementById('tv-video-wrap');
+    if(ch.stream&&ch.stream.includes('.m3u8')){
+      wrap.innerHTML='<video controls autoplay playsinline></video>';
+      const v=wrap.querySelector('video');
+      if(window.Hls&&Hls.isSupported()){hlsInstance=new Hls();hlsInstance.loadSource(ch.stream);hlsInstance.attachMedia(v)}
+      else v.src=ch.stream;
+    }else{
+      wrap.innerHTML=`<div style="height:100%;display:grid;place-items:center;padding:16px;text-align:center"><div><p>لا يوجد رابط m3u8 لهذه القناة.</p><a class="btn-sm cyan" href="${ch.fallback}" target="_blank" rel="noopener">فتح البث الرسمي</a></div></div>`;
+    }
+  });
 }
 function setCategory(cat){
-currentCat=cat;pageNum=1;
-window.JCAnalytics?.trackView?.(cat);
-document.querySelectorAll('.cat-pill[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
-document.querySelectorAll('.dock-btn').forEach(b=>b.classList.toggle('active',b.dataset.dock===cat));
-document.getElementById('search-panel').classList.toggle('open',cat==='search');
-document.getElementById('view-home').style.display=cat==='home'?'block':'none';
-document.getElementById('view-section').style.display=['movies','series','cartoons','anime'].includes(cat)?'block':'none';
-document.getElementById('view-tv').style.display=cat==='tv'?'block':'none';
-if(cat==='home')loadHome();
-else if(cat==='tv')renderChannels();
-else if(cat!=='search'){
-document.getElementById('sec-title').textContent=CAT_LABELS[cat]||cat;
-loadSection(false);
-}
+  currentCat=cat;pageNum=1;
+  window.JCAnalytics?.trackView?.(cat);
+  document.querySelectorAll('.cat-pill[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  document.querySelectorAll('.dock-btn').forEach(b=>b.classList.toggle('active',b.dataset.dock===cat));
+  document.getElementById('search-panel').classList.toggle('open',cat==='search');
+  document.getElementById('view-home').style.display=cat==='home'?'block':'none';
+  document.getElementById('view-section').style.display=['movies','series','cartoons','anime'].includes(cat)?'block':'none';
+  document.getElementById('view-tv').style.display=cat==='tv'?'block':'none';
+  if(cat==='home')loadHome();
+  else if(cat==='tv')renderChannels();
+  else if(cat!=='search'){document.getElementById('sec-title').textContent=CAT_LABELS[cat]||cat;loadSection(false)}
 }
 document.querySelectorAll('.cat-pill[data-cat]').forEach(b=>b.onclick=()=>setCategory(b.dataset.cat));
 document.querySelectorAll('.dock-btn').forEach(b=>b.onclick=()=>setCategory(b.dataset.dock));
 document.getElementById('more-btn').onclick=()=>{pageNum+=1;loadSection(true)};
 document.getElementById('tv-close').onclick=()=>{
-if(hlsInstance){hlsInstance.destroy();hlsInstance=null}
-document.getElementById('tv-video-wrap').innerHTML='';
-document.getElementById('tv-stage').classList.remove('open');
+  if(hlsInstance){hlsInstance.destroy();hlsInstance=null}
+  document.getElementById('tv-video-wrap').innerHTML='';
+  document.getElementById('tv-stage').classList.remove('open');
 };
 document.getElementById('add-stream-btn').onclick=()=>{
-const name=prompt('اسم القناة:');
-const stream=prompt('رابط m3u8:');
-if(!name||!stream)return;
-const custom=JSON.parse(localStorage.getItem('jc_custom_channels')||'[]');
-custom.unshift({name,sub:'مضافة',stream,fallback:stream});
-localStorage.setItem('jc_custom_channels',JSON.stringify(custom));
-renderChannels();
+  if(currentRole!=='owner')return alert('هذه الميزة للأونر فقط.');
+  const name=prompt('اسم القناة:');
+  const stream=prompt('رابط m3u8:');
+  if(!name||!stream)return;
+  const custom=JSON.parse(localStorage.getItem('jc_custom_channels')||'[]');
+  custom.unshift({name,sub:'مضافة',stream,fallback:stream});
+  localStorage.setItem('jc_custom_channels',JSON.stringify(custom));
+  renderChannels();
 };
 document.getElementById('search-form').onsubmit=async e=>{
-e.preventDefault();
-const q=document.getElementById('search-input').value.trim();
-if(!q)return;
-try{
-const data=await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&language=${lang==='ar'?'ar-SA':'en-US'}&query=${encodeURIComponent(q)}`).then(r=>r.json());
-document.getElementById('search-grid').innerHTML=(data.results||[]).filter(x=>x.poster_path&&x.media_type!=='person').map(it=>cardHTML(it)).join('');
-}catch(error){console.error(error)}
+  e.preventDefault();
+  const q=document.getElementById('search-input').value.trim();
+  if(!q)return;
+  try{
+    const data=await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&language=${lang==='ar'?'ar-SA':'en-US'}&query=${encodeURIComponent(q)}`).then(r=>r.json());
+    document.getElementById('search-grid').innerHTML=(data.results||[]).filter(x=>x.poster_path&&x.media_type!=='person').map(it=>cardHTML(it)).join('');
+  }catch(error){console.error(error)}
 };
 document.getElementById('lang-btn').onclick=()=>{
-lang=lang==='ar'?'en':'ar';
-localStorage.setItem('jc_site_lang',lang);
-applyBrand();setCategory(currentCat);
+  lang=lang==='ar'?'en':'ar';
+  localStorage.setItem('jc_site_lang',lang);
+  applyBrand();setCategory(currentCat);
 };
 const aiBox=document.getElementById('ai-box');
 document.getElementById('ai-fab').onclick=()=>aiBox.classList.toggle('open');
 document.getElementById('ai-close').onclick=()=>aiBox.classList.remove('open');
 document.getElementById('ai-form').onsubmit=e=>{
-e.preventDefault();
-const inp=document.getElementById('ai-input');
-const q=inp.value.trim();if(!q)return;
-inp.value='';
-if(/قناة|مباشر/i.test(q))setCategory('tv');
-else if(/كرتون/i.test(q))setCategory('cartoons');
-else if(/أنمي|anime/i.test(q))setCategory('anime');
-const msg=document.createElement('div');
-msg.className='ai-msg';
-msg.textContent='تم تنفيذ طلبك: '+q;
-document.getElementById('ai-msgs').appendChild(msg);
+  e.preventDefault();
+  const inp=document.getElementById('ai-input');
+  const q=inp.value.trim();if(!q)return;
+  inp.value='';
+  if(/قناة|مباشر/i.test(q))setCategory('tv');
+  else if(/كرتون/i.test(q))setCategory('cartoons');
+  else if(/أنمي|anime/i.test(q))setCategory('anime');
+  const msg=document.createElement('div');
+  msg.className='ai-msg';
+  msg.textContent='تم تنفيذ طلبك: '+q;
+  document.getElementById('ai-msgs').appendChild(msg);
 };
 applyBrand();
 loadHome();
