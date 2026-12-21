@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مين بيتفرج؟ — Adham Cinema</title>
+  <title>مين بيتفرج؟ — Just Cima</title>
   <style>
-    :root { --bg:#07090e; --card:#121826; --accent:#e50914; --muted:#98a4b8; --border:rgba(255,255,255,.12); }
+    :root { --bg:#07090f; --card:#121826; --accent:#e50914; --muted:#98a4b8; --border:rgba(255,255,255,.12); }
     * { box-sizing:border-box; }
     body {
       margin:0; min-height:100vh; font-family:system-ui,-apple-system,sans-serif;
       background:radial-gradient(circle at top,#1d273b 0%,var(--bg) 68%); color:#fff;
       display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;
     }
-    .brand { font-weight:900; font-size:1.45rem; margin-bottom:8px; }
+    .brand { font-weight:900; font-size:1.5rem; margin-bottom:8px; }
     .brand span { color:var(--accent); }
     h1 { margin:0 0 26px; font-size:1.9rem; }
     .grid { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; max-width:900px; }
@@ -28,7 +28,7 @@
     .tile-actions { display:flex; gap:6px; justify-content:center; margin-top:6px; }
     .mini { background:#182133; color:#cbd5e1; border:1px solid var(--border); padding:4px 8px; border-radius:6px; font-size:.75rem; cursor:pointer; }
     .create-btn {
-      margin-top:28px; background:linear-gradient(135deg,var(--accent),#ff3d47); color:#fff; border:0;
+      margin-top:28px; background:linear-gradient(135deg,var(--accent),#ff3b46); color:#fff; border:0;
       padding:12px 26px; border-radius:12px; font-weight:800; cursor:pointer; font-size:1rem;
       box-shadow:0 8px 24px rgba(229,9,20,.35);
     }
@@ -37,19 +37,14 @@
       align-items:center; justify-content:center; padding:18px; z-index:50;
     }
     .modal-bg.open { display:flex; }
-    .modal {
-      width:100%; max-width:420px; background:var(--card); border:1px solid var(--border);
-      border-radius:16px; padding:20px;
-    }
+    .modal { width:100%; max-width:420px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
     .modal h2 { margin:0 0 14px; font-size:1.2rem; }
     .modal input[type="text"], .modal input[type="password"] {
       width:100%; background:#0b0f17; color:#fff; border:1px solid var(--border);
       padding:10px 12px; border-radius:9px; margin-bottom:12px; font-size:.95rem;
     }
     .presets { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
-    .preset {
-      border:2px solid transparent; border-radius:12px; overflow:hidden; cursor:pointer; aspect-ratio:1/1; background:#0b0f17;
-    }
+    .preset { border:2px solid transparent; border-radius:12px; overflow:hidden; cursor:pointer; aspect-ratio:1/1; background:#0b0f17; }
     .preset.active { border-color:var(--accent); }
     .preset img { width:100%; height:100%; object-fit:cover; display:block; }
     .upload-lbl { display:block; font-size:.84rem; color:var(--muted); margin-bottom:12px; }
@@ -59,7 +54,7 @@
   </style>
 </head>
 <body>
-  <div class="brand">Adham <span>Cinema</span></div>
+  <div class="brand">Just <span>Cima</span></div>
   <h1>مين بيتفرج؟</h1>
 
   <div class="grid" id="grid"></div>
@@ -103,7 +98,7 @@
     }
 
     const PRESETS = [
-      makeAvatar('#e50914', '#581c87', 'AC'),
+      makeAvatar('#e50914', '#581c87', 'JC'),
       makeAvatar('#0284c7', '#0f172a', 'VIP'),
       makeAvatar('#16a34a', '#064e3b', 'KIDS'),
       makeAvatar('#d97706', '#7c2d12', 'PRO')
@@ -135,23 +130,16 @@
     function renderPresets() {
       const wrap = document.getElementById('presets');
       wrap.innerHTML = PRESETS.map((src, i) => `
-        <div class="preset ${selectedAvatar === src ? 'active' : ''}" data-i="${i}">
-          <img src="${src}" alt="avatar" />
-        </div>
+        <div class="preset ${selectedAvatar === src ? 'active' : ''}" data-i="${i}"><img src="${src}" alt="avatar" /></div>
       `).join('');
       wrap.querySelectorAll('.preset').forEach(el => {
-        el.onclick = () => {
-          selectedAvatar = PRESETS[Number(el.dataset.i)];
-          document.getElementById('p-file').value = '';
-          renderPresets();
-        };
+        el.onclick = () => { selectedAvatar = PRESETS[Number(el.dataset.i)]; document.getElementById('p-file').value = ''; renderPresets(); };
       });
     }
 
     function render() {
       const list = loadProfiles();
-      const grid = document.getElementById('grid');
-      grid.innerHTML = list.map(p => `
+      document.getElementById('grid').innerHTML = list.map(p => `
         <div class="tile">
           <div class="avatar-box" data-enter="${p.id}">
             <img src="${p.avatar || PRESETS[0]}" alt="${p.name}" />
@@ -167,7 +155,7 @@
         </div>
       `).join('');
 
-      grid.querySelectorAll('[data-enter]').forEach(el => {
+      document.querySelectorAll('[data-enter]').forEach(el => {
         el.onclick = () => {
           const prof = list.find(x => x.id === el.dataset.enter);
           if (!prof) return;
@@ -180,12 +168,11 @@
         };
       });
 
-      grid.querySelectorAll('[data-edit]').forEach(btn => {
+      document.querySelectorAll('[data-edit]').forEach(btn => {
         btn.onclick = () => {
           const prof = list.find(x => x.id === btn.dataset.edit);
           if (!prof) return;
-          editingId = prof.id;
-          selectedAvatar = prof.avatar || PRESETS[0];
+          editingId = prof.id; selectedAvatar = prof.avatar || PRESETS[0];
           document.getElementById('modal-title').textContent = 'تعديل البروفايل';
           document.getElementById('p-name').value = prof.name;
           document.getElementById('p-pin').value = prof.pin || '';
@@ -195,7 +182,7 @@
         };
       });
 
-      grid.querySelectorAll('[data-del]').forEach(btn => {
+      document.querySelectorAll('[data-del]').forEach(btn => {
         btn.onclick = () => {
           if (!confirm('حذف البروفايل؟')) return;
           const next = loadProfiles().filter(x => x.id !== btn.dataset.del);
@@ -209,24 +196,17 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        selectedAvatar = String(reader.result);
-        document.querySelectorAll('.preset').forEach(p => p.classList.remove('active'));
-      };
+      reader.onload = () => { selectedAvatar = String(reader.result); document.querySelectorAll('.preset').forEach(p => p.classList.remove('active')); };
       reader.readAsDataURL(file);
     });
 
     document.getElementById('open-create').onclick = () => {
-      editingId = null;
-      selectedAvatar = PRESETS[0];
+      editingId = null; selectedAvatar = PRESETS[0];
       document.getElementById('modal-title').textContent = 'إنشاء بروفايل جديد';
-      document.getElementById('p-name').value = '';
-      document.getElementById('p-pin').value = '';
-      document.getElementById('p-file').value = '';
+      document.getElementById('p-name').value = ''; document.getElementById('p-pin').value = ''; document.getElementById('p-file').value = '';
       renderPresets();
       document.getElementById('create-modal').classList.add('open');
     };
-
     document.getElementById('cancel-create').onclick = () => document.getElementById('create-modal').classList.remove('open');
 
     document.getElementById('save-profile').onclick = () => {
