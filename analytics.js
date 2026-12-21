@@ -4,15 +4,9 @@
   const SESSION_KEY = 'jc_session_id_v1';
 
   const SUPABASE_URL = 'https://mgdsdwtqidkfpugjigrg.supabase.co';
-  const SUPABASE_KEY = 'ضع_المفتاح_العام_هنا';
+  const SUPABASE_KEY = 'sb_publishable_sP2q331LHd8CnrcFUetGLw_UTJ6imK0';
 
-  const EVENTS_TABLE = 'jc_events';
-  const PRESENCE_TABLE = 'jc_presence';
-
-  const sid =
-    sessionStorage.getItem(SESSION_KEY) ||
-    crypto.randomUUID();
-
+  const sid = sessionStorage.getItem(SESSION_KEY) || crypto.randomUUID();
   sessionStorage.setItem(SESSION_KEY, sid);
 
   const now = () => new Date().toISOString();
@@ -40,8 +34,6 @@
   }
 
   async function send(table, row, upsert = false) {
-    if (!SUPABASE_KEY || SUPABASE_KEY === 'ضع_المفتاح_العام_هنا') return;
-
     try {
       const response = await fetch(
         `${SUPABASE_URL}/rest/v1/${table}`,
@@ -61,7 +53,7 @@
       );
 
       if (!response.ok) {
-        console.error('JC Analytics error:', table, response.status);
+        console.error('JC Analytics:', table, response.status, await response.text());
       }
     } catch (error) {
       console.error('JC Analytics connection error:', error);
@@ -82,7 +74,7 @@
 
     writeStats(stats);
 
-    send(EVENTS_TABLE, {
+    send('jc_events', {
       session_id: sid,
       section,
       path: location.pathname,
@@ -99,14 +91,12 @@
     stats.lastSeenBySession[sid] = time;
 
     for (const [key, lastSeen] of Object.entries(stats.lastSeenBySession)) {
-      if (lastSeen < time - 45000) {
-        delete stats.lastSeenBySession[key];
-      }
+      if (lastSeen < time - 45000) delete stats.lastSeenBySession[key];
     }
 
     writeStats(stats);
 
-    send(PRESENCE_TABLE, {
+    send('jc_presence', {
       session_id: sid,
       section,
       last_seen: now()
@@ -121,8 +111,7 @@
       .filter(time => time >= cutoff).length;
 
     const sections = stats.sections || {};
-    const entries = Object.entries(sections)
-      .sort((a, b) => b[1] - a[1]);
+    const entries = Object.entries(sections).sort((a, b) => b[1] - a[1]);
 
     return {
       uniqueVisitors: stats.uniqueVisitors || 0,
@@ -133,17 +122,9 @@
     };
   }
 
-  window.JCAnalytics = {
-    trackView,
-    heartbeat,
-    getSnapshot
-  };
+  window.JCAnalytics = { trackView, heartbeat, getSnapshot };
 
-  const section = location.pathname.includes('watch')
-    ? 'watch'
-    : 'home';
-
-  trackView(section);
+  trackView(location.pathname.includes('watch') ? 'watch' : 'home');
 
   setInterval(() => heartbeat(), 20000);
   window.addEventListener('pagehide', () => heartbeat());
