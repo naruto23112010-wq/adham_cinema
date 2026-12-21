@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المشاهدة — Adham Cinema</title>
+  <style>
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0d12; color: #f3f5f8; padding: 20px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .back { color: #fff; background: #1c2230; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
+    .player-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #000; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .player-box iframe { width: 100%; height: 100%; border: 0; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0;
+    }
+    .server-btn {
+      background: #181e2a; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .server-btn.active { background: #e50914; border-color: #e50914; color: #fff; }
+    select {
+      background: #181e2a; color: #fff; border: 1px solid rgba(255,255,255,0.15);
+      padding: 8px 12px; border-radius: 8px;
+    }
+    .info { background: #141821; padding: 18px; border-radius: 12px; margin-top: 16px; }
+    .info p { color: #cbd5e1; line-height: 1.65; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1 id="title" style="margin:0; font-size:1.4rem;">جاري التحميل...</h1>
+      <a class="back" href="index.html">← الرئيسية</a>
+    </div>
+
+    <div class="controls" id="tv-controls" style="display:none;">
+      <label>الموسم: <select id="season-select"></select></label>
+      <label>الحلقة: <select id="episode-select"></select></label>
+    </div>
+
+    <div class="controls" id="servers-bar"></div>
+
+    <div class="player-box">
+      <iframe id="player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+
+    <div class="info" id="details">
+      <p id="overview"></p>
+      <div id="meta" style="color:#94a3b8; font-size:0.9rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_KEY = '6610f3cb9a6526be075db072322f7f9d';
+    const params = new URLSearchParams(location.search);
+    const type = params.get('type') === 'tv' ? 'tv' : 'movie';
+    const id = params.get('id');
+    let season = Number(params.get('s') || 1);
+    let episode = Number(params.get('e') || 1);
+
+    const SERVERS = [
+      {
+        name: 'مصدر 1 (VidSrc)',
+        url: () => type === 'tv'
+          ? `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}`
+          : `https://vidsrc.xyz/embed/movie/${id}`
+      },
+      {
+        name: 'مصدر 2 (VidSrc ME)',
+        url: () => type === 'tv'
+          ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}`
+          : `https://vidsrc.me/embed/movie?tmdb=${id}`
+      },
+      {
+        name: 'مصدر 3 (SuperEmbed)',
+        url: () => type === 'tv'
+          ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}`
+          : `https://multiembed.mov/?video_id=${id}&tmdb=1`
+      }
+    ];
+
+    let currentServer = 0;
+
+    function renderPlayer() {
+      const bar = document.getElementById('servers-bar');
+      bar.innerHTML = SERVERS.map((s, idx) =>
+        `<button class="server-btn ${idx === currentServer ? 'active' : ''}" data-i="${idx}">${s.name}</button>`
+      ).join('');
+      bar.querySelectorAll('.server-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentServer = Number(btn.dataset.i);
+          renderPlayer();
+        });
+      });
+      document.getElementById('player').src = SERVERS[currentServer].url();
+    }
+
+    async function loadDetails() {
+      if (!id) return;
+      const res = await fetch(`https://api.themoviedb.org/3/${type}/${id}?api_key=${API_KEY}&language=ar-SA`);
+      const data = await res.json();
+      document.title = `${data.title || data.name} — Adham Cinema`;
+      document.getElementById('title').textContent = data.title || data.name || '';
+      document.getElementById('overview').textContent = data.overview || 'لا يوجد وصف متاح.';
+      const date = data.release_date || data.first_air_date || '';
+      const rating = data.vote_average ? data.vote_average.toFixed(1) : '—';
+      document.getElementById('meta').textContent = `التقييم: ★ ${rating} | التاريخ: ${date}`;
+
+      if (type === 'tv' && Array.isArray(data.seasons)) {
+        const tvCtrl = document.getElementById('tv-controls');
+        const sSel = document.getElementById('season-select');
+        const eSel = document.getElementById('episode-select');
+        const validSeasons = data.seasons.filter(s => s.season_number > 0);
+        sSel.innerHTML = validSeasons.map(s =>
+          `<option value="${s.season_number}" data-eps="${s.episode_count}">الموسم ${s.season_number}</option>`
+        ).join('');
+        sSel.value = String(season);
+
+        function fillEpisodes() {
+          const count = Number(sSel.selectedOptions[0]?.dataset.eps || 10);
+          eSel.innerHTML = Array.from({ length: count }, (_, i) =>
+            `<option value="${i + 1}">الحلقة ${i + 1}</option>`
+          ).join('');
+          eSel.value = String(Math.min(episode, count));
+        }
+        fillEpisodes();
+        tvCtrl.style.display = 'flex';
+
+        sSel.addEventListener('change', () => {
+          season = Number(sSel.value);
+          episode = 1;
+          fillEpisodes();
+          renderPlayer();
+        });
+        eSel.addEventListener('change', () => {
+          episode = Number(eSel.value);
+          renderPlayer();
+        });
+      }
+      renderPlayer();
+    }
+
+    loadDetails();
+  </script>
+</body>
+</html>
