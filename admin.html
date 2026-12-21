@@ -5,125 +5,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سينما</title>
   <style>
-    :root { --bg:#05070d; --card:#111829; --card2:#172138; --accent:#e50914; --accent2:#ff3c46; --gold:#f59e0b; --text:#f5f7fb; --muted:#9aa7bc; --border:rgba(255,255,255,.11); }
+    :root { --bg:#05070d; --card:#111829; --card2:#172138; --accent:#e50914; --gold:#f59e0b; --text:#f5f7fb; --muted:#9aa7bc; --border:rgba(255,255,255,.11); }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:radial-gradient(circle at top,#1b253d 0%,var(--bg) 62%); color:var(--text); padding:20px; }
-    .wrap { max-width:1180px; margin:0 auto; }
-    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .btn { background:var(--card2); color:#fff; border:1px solid var(--border); padding:8px 14px; border-radius:10px; cursor:pointer; text-decoration:none; font-weight:700; font-size:.86rem; }
-    .btn.red { background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; }
-    .btn.gold { background:linear-gradient(135deg,#d97706,var(--gold)); color:#090d16; border:0; }
-    .note { background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); color:#fde68a; border-radius:12px; padding:12px 14px; font-size:.86rem; margin-bottom:18px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:16px; }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
-    .form-grid { display:grid; gap:10px; }
-    input, select { width:100%; background:#090e1a; color:#fff; border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-family:inherit; }
-    .list { display:grid; gap:8px; margin-top:12px; }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:.86rem; }
-    .lock-box { max-width:420px; margin:70px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .lock { max-width:390px; margin:90px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+    .grid { display:grid; gap:10px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; }
+    input, select, textarea { width:100%; background:#090e1a; color:#fff; border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-family:inherit; }
+    .btn { background:var(--card2); color:#fff; border:1px solid var(--border); padding:8px 13px; border-radius:9px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.85rem; }
+    .btn.red { background:var(--accent); border-color:transparent; }
+    .btn.gold { background:var(--gold); color:#090d16; border-color:transparent; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 12px; margin-top:8px; font-size:.85rem; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
   </style>
 </head>
 <body>
-  <div id="lock-screen" class="lock-box">
-    <h1 style="margin:0 0 8px;">دخول الأدمن</h1>
-    <p style="color:var(--muted);font-size:.88rem;margin:0 0 14px;">الكود الافتراضي المحلي: <code>DOMIX-ADMIN</code></p>
-    <form id="login-form" class="form-grid">
-      <input id="adm-name" placeholder="اسمك" required />
-      <input id="adm-code" type="password" placeholder="كود الأدمن" required />
-      <button class="btn red" type="submit">دخول اللوحة</button>
+  <div class="lock" id="lock">
+    <h1 style="margin:0 0 12px;font-size:1.25rem;">تسجيل الدخول</h1>
+    <form class="grid" id="login-form">
+      <input id="adm-user" placeholder="المعرف" required />
+      <input id="adm-pass" type="password" placeholder="كلمة المرور" required />
+      <button class="btn red" type="submit">دخول</button>
     </form>
   </div>
 
-  <div id="app" class="wrap" style="display:none;">
+  <div class="wrap" id="dash" style="display:none;">
     <div class="top">
-      <div><h1 style="margin:0;">🛡️ لوحة تحكم الأدمن</h1><div id="adm-badge" style="color:var(--muted);font-size:.86rem;margin-top:4px;"></div></div>
+      <h1 style="margin:0;">إدارة سينما</h1>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="challenges.html">التحديات</a>
+        <a class="btn" href="analytics.html">الإحصائيات</a>
         <a class="btn" href="reports.html">البلاغات</a>
-        <a class="btn" href="index.html">← الرئيسية</a>
-        <button class="btn red" id="logout-btn">خروج</button>
+        <a class="btn" href="updates.html">التحديثات</a>
+        <a class="btn" href="index.html">الرئيسية</a>
+        <button class="btn red" id="logout">خروج</button>
       </div>
     </div>
-    <div class="note">التخزين الحالي محلي (<code>localStorage</code>). للمشاركة بين كل الأجهزة اربط نفس المفاتيح بـ Firebase أو Supabase.</div>
+
     <div class="grid-2">
       <div class="panel">
-        <h2 style="margin:0 0 12px;">👥 إضافة وإدارة الأدمن</h2>
-        <form id="admin-form" class="form-grid">
-          <input id="new-adm-name" placeholder="اسم الأدمن الجديد" required />
-          <select id="new-adm-role"><option value="editor">محرر</option><option value="moderator">مشرف</option><option value="super">أدمن كامل</option></select>
-          <button class="btn gold" type="submit">+ إضافة أدمن</button>
+        <h2 style="margin:0 0 10px;">إضافة أدمن مسموح</h2>
+        <form class="grid" id="adm-form">
+          <input id="new-adm-user" placeholder="معرف الأدمن" required />
+          <input id="new-adm-pass" type="password" placeholder="كلمة مرور الأدمن" required />
+          <button class="btn gold" type="submit">إضافة</button>
         </form>
-        <div class="list" id="admins-list"></div>
+        <div id="adm-list"></div>
       </div>
+
       <div class="panel">
-        <h2 style="margin:0 0 12px;">📺 إضافة قناة أو رابط بث</h2>
-        <form id="channel-form" class="form-grid">
+        <h2 style="margin:0 0 10px;">إضافة قناة (m3u8)</h2>
+        <form class="grid" id="ch-form">
           <input id="ch-name" placeholder="اسم القناة" required />
-          <input id="ch-cat" placeholder="التصنيف" value="منوعات" />
-          <input id="ch-stream" placeholder="رابط البث (.m3u8)" />
-          <input id="ch-backup" placeholder="رابط احتياطي" />
-          <button class="btn red" type="submit">+ حفظ القناة</button>
+          <input id="ch-stream" placeholder="رابط البث (.m3u8)" required />
+          <button class="btn red" type="submit">حفظ القناة</button>
         </form>
-        <div class="list" id="channels-list"></div>
+        <div id="ch-list"></div>
       </div>
     </div>
+
     <div class="grid-2">
       <div class="panel">
-        <h2 style="margin:0 0 12px;">🎬 إضافة فيديو أو تحدي</h2>
-        <form id="video-form" class="form-grid">
-          <input id="vid-title" placeholder="العنوان" required />
-          <input id="vid-url" placeholder="رابط YouTube Embed أو mp4" required />
-          <input id="vid-prize" type="number" value="1000000" />
-          <button class="btn red" type="submit">+ نشر</button>
+        <h2 style="margin:0 0 10px;">نشر تحديث</h2>
+        <form class="grid" id="upd-form">
+          <input id="upd-title" placeholder="عنوان التحديث" required />
+          <textarea id="upd-desc" rows="2" placeholder="التفاصيل"></textarea>
+          <button class="btn red" type="submit">نشر</button>
         </form>
-        <div class="list" id="videos-list"></div>
+        <div id="upd-list"></div>
       </div>
+
       <div class="panel">
-        <h2 style="margin:0 0 12px;">🎁 هدايا وأكواد للمشاهدين</h2>
-        <form id="gift-form" class="form-grid">
-          <input id="gift-title" placeholder="اسم الهدية" required />
-          <input id="gift-code" placeholder="كود الهدية" required />
-          <input id="gift-qty" type="number" value="25" />
-          <button class="btn gold" type="submit">+ إضافة هدية</button>
+        <h2 style="margin:0 0 10px;">إضافة هدية / كود</h2>
+        <form class="grid" id="gift-form">
+          <input id="gift-title" placeholder="الهدية" required />
+          <input id="gift-code" placeholder="الكود" required />
+          <input id="gift-qty" type="number" value="10" />
+          <button class="btn gold" type="submit">إضافة</button>
         </form>
-        <div class="list" id="gifts-list"></div>
+        <div id="gift-list"></div>
       </div>
     </div>
   </div>
+
   <script>
-    const AUTH_KEY = 'jc_admin_session_v1', ADMINS_KEY = 'jc_admins_v1', CH_KEY = 'jc_custom_channels', VID_KEY = 'jc_admin_videos_v1', GIFT_KEY = 'jc_viewer_gifts_v1', MASTER_CODE = 'DOMIX-ADMIN';
-    const readJson = (k, f = []) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(v) ? v : f; } catch { return f; } };
-    const writeJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-    function checkSession() {
-      const s = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'), locked = !s?.name;
-      document.getElementById('lock-screen').style.display = locked ? 'block' : 'none';
-      document.getElementById('app').style.display = locked ? 'none' : 'block';
-      if (!locked) { document.getElementById('adm-badge').textContent = `مسجل كـ: ${s.name} (${s.role || 'super'})`; renderAll(); }
+    const SESSION = 'jc_adm_auth_v2';
+    const TEAM_KEY = 'jc_adm_team_v2';
+    const CH_KEY = 'jc_custom_channels';
+    const UPD_KEY = 'jc_admin_updates_v1';
+    const GIFT_KEY = 'jc_viewer_gifts_v1';
+
+    // غيّر هذا الـ hash بكودك السري (SHA-256) ولا تنشر الكود النصي في العلن
+    const OWNER_USER = 'adham';
+    const OWNER_PASS_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-    document.getElementById('login-form').onsubmit = (e) => {
+    const readJ = (k, f = []) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(v) ? v : f; } catch { return f; } };
+    const writeJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    function sync() {
+      const auth = JSON.parse(sessionStorage.getItem(SESSION) || 'null');
+      document.getElementById('lock').style.display = auth?.user ? 'none' : 'block';
+      document.getElementById('dash').style.display = auth?.user ? 'block' : 'none';
+      if (auth?.user) renderLists();
+    }
+
+    document.getElementById('login-form').onsubmit = async (e) => {
       e.preventDefault();
-      const name = document.getElementById('adm-name').value.trim(), code = document.getElementById('adm-code').value.trim();
-      const matched = readJson(ADMINS_KEY, []).find(a => a.name === name);
-      if (code !== MASTER_CODE && !matched) return alert('كود الأدمن غير صحيح.');
-      localStorage.setItem(AUTH_KEY, JSON.stringify({ name, role: matched?.role || 'super', at: Date.now() })); checkSession();
+      const user = document.getElementById('adm-user').value.trim();
+      const passHash = await sha256(document.getElementById('adm-pass').value.trim());
+      const team = readJ(TEAM_KEY, []);
+      const okOwner = user === OWNER_USER && passHash === OWNER_PASS_HASH;
+      const okMember = team.some(m => m.user === user && m.passHash === passHash);
+      if (!okOwner && !okMember) return alert('بيانات الدخول غير صحيحة.');
+      sessionStorage.setItem(SESSION, JSON.stringify({ user, at: Date.now() }));
+      sync();
     };
-    document.getElementById('logout-btn').onclick = () => { localStorage.removeItem(AUTH_KEY); checkSession(); };
-    function renderAll() {
-      const bindList = (id, key, fmt, attr) => {
-        const list = readJson(key, []);
-        document.getElementById(id).innerHTML = list.map((it, i) => `<div class="row"><span>${fmt(it)}</span><button class="btn" ${attr}="${i}">حذف</button></div>`).join('') || '<div class="row">لا يوجد عناصر.</div>';
-        document.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { writeJson(key, list.filter((_, i) => i !== Number(b.getAttribute(attr)))); renderAll(); });
+    document.getElementById('logout').onclick = () => { sessionStorage.removeItem(SESSION); sync(); };
+
+    function renderLists() {
+      const bind = (id, key, fmt, attr) => {
+        const arr = readJ(key, []);
+        document.getElementById(id).innerHTML = arr.map((x, i) => `<div class="row"><span>${fmt(x)}</span><button class="btn" ${attr}="${i}">حذف</button></div>`).join('');
+        document.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { writeJ(key, arr.filter((_, i) => i !== Number(b.getAttribute(attr)))); renderLists(); });
       };
-      bindList('admins-list', ADMINS_KEY, a => `<strong>${a.name}</strong> — ${a.role}`, 'data-da');
-      bindList('channels-list', CH_KEY, c => `<strong>${c.name}</strong> (${c.sub || 'قناة'})`, 'data-dc');
-      bindList('videos-list', VID_KEY, v => `<strong>${v.title}</strong> • ${Number(v.prize || 0).toLocaleString('ar-EG')}`, 'data-dv');
-      bindList('gifts-list', GIFT_KEY, g => `<strong>${g.title}</strong> — <code>${g.code}</code> (${g.qty})`, 'data-dg');
+      bind('adm-list', TEAM_KEY, m => m.user, 'data-a');
+      bind('ch-list', CH_KEY, c => `${c.name} — ${c.stream}`, 'data-c');
+      bind('upd-list', UPD_KEY, u => u.title, 'data-u');
+      bind('gift-list', GIFT_KEY, g => `${g.title} (${g.code})`, 'data-g');
     }
-    document.getElementById('admin-form').onsubmit = e => { e.preventDefault(); writeJson(ADMINS_KEY, [{ name: document.getElementById('new-adm-name').value.trim(), role: document.getElementById('new-adm-role').value }, ...readJson(ADMINS_KEY)]); e.target.reset(); renderAll(); };
-    document.getElementById('channel-form').onsubmit = e => { e.preventDefault(); writeJson(CH_KEY, [{ name: document.getElementById('ch-name').value.trim(), sub: document.getElementById('ch-cat').value.trim() || 'منوعات', stream: document.getElementById('ch-stream').value.trim(), fallback: document.getElementById('ch-backup').value.trim() }, ...readJson(CH_KEY)]); e.target.reset(); renderAll(); };
-    document.getElementById('video-form').onsubmit = e => { e.preventDefault(); writeJson(VID_KEY, [{ title: document.getElementById('vid-title').value.trim(), url: document.getElementById('vid-url').value.trim(), prize: Number(document.getElementById('vid-prize').value || 1000000) }, ...readJson(VID_KEY)]); e.target.reset(); renderAll(); };
-    document.getElementById('gift-form').onsubmit = e => { e.preventDefault(); writeJson(GIFT_KEY, [{ title: document.getElementById('gift-title').value.trim(), code: document.getElementById('gift-code').value.trim(), qty: Number(document.getElementById('gift-qty').value || 1) }, ...readJson(GIFT_KEY)]); e.target.reset(); renderAll(); };
-    checkSession();
+
+    document.getElementById('adm-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const user = document.getElementById('new-adm-user').value.trim();
+      const passHash = await sha256(document.getElementById('new-adm-pass').value.trim());
+      writeJ(TEAM_KEY, [{ user, passHash }, ...readJ(TEAM_KEY)]);
+      e.target.reset(); renderLists();
+    };
+    document.getElementById('ch-form').onsubmit = (e) => { e.preventDefault(); writeJ(CH_KEY, [{ name: document.getElementById('ch-name').value.trim(), stream: document.getElementById('ch-stream').value.trim(), sub: 'مباشر' }, ...readJ(CH_KEY)]); e.target.reset(); renderLists(); };
+    document.getElementById('upd-form').onsubmit = (e) => { e.preventDefault(); writeJ(UPD_KEY, [{ title: document.getElementById('upd-title').value.trim(), desc: document.getElementById('upd-desc').value.trim(), version: 'تحديث' }, ...readJ(UPD_KEY)]); e.target.reset(); renderLists(); };
+    document.getElementById('gift-form').onsubmit = (e) => { e.preventDefault(); writeJ(GIFT_KEY, [{ title: document.getElementById('gift-title').value.trim(), code: document.getElementById('gift-code').value.trim(), qty: Number(document.getElementById('gift-qty').value || 1) }, ...readJ(GIFT_KEY)]); e.target.reset(); renderLists(); };
+
+    sync();
   </script>
 </body>
 </html>
