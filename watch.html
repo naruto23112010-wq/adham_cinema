@@ -5,27 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سينما</title>
   <style>
-    :root { --bg:#06080e; --card:#111726; --card2:#172034; --accent:#e50914; --accent2:#ff3c46; --muted:#9aa7bc; --border:rgba(255,255,255,.11); }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:#f5f7fb; padding:18px; }
-    .wrap { max-width:1180px; margin:0 auto; }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-    .btn { background:var(--card2); color:#fff; border:1px solid var(--border); padding:8px 14px; border-radius:9px; cursor:pointer; text-decoration:none; font-weight:700; font-size:.88rem; }
-    .btn.red { background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; }
-    .btn.ok { background:#15803d; border-color:#22c55e; }
-    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
-    select { background:var(--card2); color:#fff; border:1px solid var(--border); padding:8px 12px; border-radius:8px; }
-    .player-box { width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--border); }
-    .player-box iframe { width:100%; height:100%; border:0; }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-top:18px; }
-    .episodes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); gap:10px; }
-    .ep-card { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:11px; text-align:right; cursor:pointer; color:#fff; }
-    .ep-card.active { border-color:var(--accent); background:rgba(229,9,20,.2); }
-    .seq-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(142px,1fr)); gap:12px; }
-    .seq-card { background:var(--card2); border:1px solid var(--border); border-radius:10px; overflow:hidden; color:#fff; text-decoration:none; }
-    .seq-card img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; }
-    .seq-body { padding:8px; font-size:.85rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .sub-note { color:#fbbf24; font-size:.88rem; margin:8px 0 0; }
+    :root {
+      --bg: #06080e;
+      --card: #111726;
+      --card2: #172034;
+      --accent: #e50914;
+      --accent2: #ff3c46;
+      --muted: #9aa7bc;
+      --border: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: #f5f7fb;
+      padding: 18px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .btn {
+      background: var(--card2);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .88rem;
+    }
+    .btn.red { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
+    .btn.ok { background: #15803d; border-color: #22c55e; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    select {
+      background: var(--card2);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .player-box {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .player-box iframe { width: 100%; height: 100%; border: 0; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    .episodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+    .ep-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      text-align: right;
+      cursor: pointer;
+      color: #fff;
+    }
+    .ep-card.active { border-color: var(--accent); background: rgba(229,9,20,.2); }
+    .seq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 12px; }
+    .seq-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      color: #fff;
+      text-decoration: none;
+    }
+    .seq-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
+    .seq-body {
+      padding: 8px;
+      font-size: .85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sub-note { color: #fbbf24; font-size: .88rem; margin: 8px 0 0; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -42,12 +114,18 @@
 
     <div class="controls" id="servers-bar"></div>
     <div class="player-box"><iframe id="player" allowfullscreen allow="autoplay; encrypted-media"></iframe></div>
+
     <div class="controls">
       <button class="btn" id="next-btn">↻ السيرفر التالي</button>
       <button class="btn" id="next-ep-btn" style="display:none;">⏭ الحلقة التالية</button>
+      <button class="btn" id="dub-yt-btn">🔎 بحث دبلجة عربي</button>
+      <button class="btn" id="sub-yt-btn">💬 بحث مترجم عربي</button>
       <button class="btn" id="fs-btn">⛶ ملء الشاشة</button>
     </div>
-    <p class="sub-note">💡 لو الترجمة العربية مش ظاهرة: اضغط <strong>CC</strong> داخل المشغل واختر <strong>Arabic</strong> أو بدّل السيرفر.</p>
+
+    <p class="sub-note">
+      💡 المشغلات الخارجية لا تضمن توفر دبلجة عربية لكل كرتون؛ لو الصوت أو الترجمة مش عربي بدّل السيرفر أو استخدم أزرار البحث السريع.
+    </p>
 
     <div class="panel" id="episodes-panel" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
@@ -73,6 +151,7 @@
     </div>
   </div>
 
+  <script src="analytics.js"></script>
   <script>
     const API_KEY = '6610f3cb9a6526be075db072322f7f9d';
     const IMG = 'https://image.tmdb.org/t/p/w500';
@@ -83,16 +162,54 @@
     const activeProfile = JSON.parse(localStorage.getItem('ac_active_profile_v1') || 'null');
     const profileName = activeProfile?.name || 'guest';
 
-    let season = Number(params.get('s') || 1), episode = Number(params.get('e') || 1), current = 0, trailerKey = '', movieData = null;
+    let season = Number(params.get('s') || 1);
+    let episode = Number(params.get('e') || 1);
+    let current = 0;
+    let trailerKey = '';
+    let movieData = null;
+
+    document.documentElement.lang = siteLang === 'ar' ? 'ar' : 'en';
+    document.documentElement.dir = siteLang === 'ar' ? 'rtl' : 'ltr';
+    document.title = siteLang === 'ar' ? 'سينما' : 'Just Cima';
 
     function getServers() {
       const list = [
-        { name: 'VidSrc ME (عربي)', url: type === 'tv' ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}&ds_lang=ar` : `https://vidsrc.me/embed/movie?tmdb=${id}&ds_lang=ar` },
-        { name: 'VidSrc XYZ', url: type === 'tv' ? `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}?ds_lang=ar` : `https://vidsrc.xyz/embed/movie/${id}?ds_lang=ar` },
-        { name: 'VidLink (CC)', url: type === 'tv' ? `https://vidlink.pro/tv/${id}/${season}/${episode}?sub_lang=ar` : `https://vidlink.pro/movie/${id}?sub_lang=ar` },
-        { name: 'AutoEmbed', url: type === 'tv' ? `https://player.autoembed.cc/embed/tv/${id}/${season}/${episode}` : `https://player.autoembed.cc/embed/movie/${id}` },
-        { name: 'SuperEmbed', url: type === 'tv' ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}` : `https://multiembed.mov/?video_id=${id}&tmdb=1` },
-        { name: '2Embed', url: type === 'tv' ? `https://www.2embed.cc/embedtv/${id}&s=${season}&e=${episode}` : `https://www.2embed.cc/embed/${id}` }
+        {
+          name: 'VidSrc ME (عربي)',
+          url: type === 'tv'
+            ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}&ds_lang=ar`
+            : `https://vidsrc.me/embed/movie?tmdb=${id}&ds_lang=ar`
+        },
+        {
+          name: 'VidSrc XYZ',
+          url: type === 'tv'
+            ? `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}?ds_lang=ar`
+            : `https://vidsrc.xyz/embed/movie/${id}?ds_lang=ar`
+        },
+        {
+          name: 'VidLink (CC)',
+          url: type === 'tv'
+            ? `https://vidlink.pro/tv/${id}/${season}/${episode}?sub_lang=ar`
+            : `https://vidlink.pro/movie/${id}?sub_lang=ar`
+        },
+        {
+          name: 'AutoEmbed',
+          url: type === 'tv'
+            ? `https://player.autoembed.cc/embed/tv/${id}/${season}/${episode}`
+            : `https://player.autoembed.cc/embed/movie/${id}`
+        },
+        {
+          name: 'SuperEmbed',
+          url: type === 'tv'
+            ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}`
+            : `https://multiembed.mov/?video_id=${id}&tmdb=1`
+        },
+        {
+          name: '2Embed',
+          url: type === 'tv'
+            ? `https://www.2embed.cc/embedtv/${id}&s=${season}&e=${episode}`
+            : `https://www.2embed.cc/embed/${id}`
+        }
       ];
       if (trailerKey) list.push({ name: 'التريلر الرسمي', url: `https://www.youtube.com/embed/${trailerKey}` });
       return list;
@@ -100,7 +217,10 @@
 
     function updateUrl() {
       const u = new URL(location.href);
-      if (type === 'tv') { u.searchParams.set('s', season); u.searchParams.set('e', episode); }
+      if (type === 'tv') {
+        u.searchParams.set('s', season);
+        u.searchParams.set('e', episode);
+      }
       history.replaceState(null, '', u.toString());
     }
 
@@ -108,52 +228,124 @@
       const servers = getServers();
       if (current >= servers.length) current = 0;
       const bar = document.getElementById('servers-bar');
-      bar.innerHTML = servers.map((s, i) => `<button class="btn ${i === current ? 'red' : ''}" data-i="${i}">${s.name}</button>`).join('');
-      bar.querySelectorAll('button').forEach(b => b.onclick = () => { current = Number(b.dataset.i); renderServers(); });
+      bar.innerHTML = servers
+        .map((s, i) => `<button class="btn ${i === current ? 'red' : ''}" data-i="${i}">${s.name}</button>`)
+        .join('');
+      bar.querySelectorAll('button').forEach((b) => {
+        b.onclick = () => {
+          current = Number(b.dataset.i);
+          renderServers();
+        };
+      });
       document.getElementById('player').src = servers[current].url;
     }
 
+    function openExternalSearch(suffix) {
+      const baseTitle = movieData?.title || movieData?.name || document.getElementById('title').textContent || '';
+      const epPart = type === 'tv' ? ` موسم ${season} حلقة ${episode}` : '';
+      const q = encodeURIComponent(`${baseTitle}${epPart} ${suffix}`.trim());
+      window.open(`https://www.youtube.com/results?search_query=${q}`, '_blank', 'noopener');
+    }
+
     async function loadSeasonEpisodes(seasonNum) {
-      const data = await fetch(`https://api.themoviedb.org/3/tv/${id}/season/${seasonNum}?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`).then(r => r.json());
+      const data = await fetch(
+        `https://api.themoviedb.org/3/tv/${id}/season/${seasonNum}?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`
+      ).then((r) => r.json());
       const eps = Array.isArray(data.episodes) ? data.episodes : [];
-      document.getElementById('episodes-grid').innerHTML = eps.map(ep => `<button class="ep-card ${ep.episode_number === episode ? 'active' : ''}" data-ep="${ep.episode_number}"><div style="font-size:.8rem;color:#fca5a5;font-weight:800;">الحلقة ${ep.episode_number}</div><div style="font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ep.name || `الحلقة ${ep.episode_number}`}</div></button>`).join('');
-      document.querySelectorAll('.ep-card').forEach(card => card.onclick = () => { episode = Number(card.dataset.ep); updateUrl(); loadSeasonEpisodes(season); renderServers(); });
+      document.getElementById('episodes-grid').innerHTML = eps
+        .map(
+          (ep) =>
+            `<button class="ep-card ${ep.episode_number === episode ? 'active' : ''}" data-ep="${ep.episode_number}"><div style="font-size:.8rem;color:#fca5a5;font-weight:800;">الحلقة ${ep.episode_number}</div><div style="font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ep.name || `الحلقة ${ep.episode_number}`}</div></button>`
+        )
+        .join('');
+      document.querySelectorAll('.ep-card').forEach((card) => {
+        card.onclick = () => {
+          episode = Number(card.dataset.ep);
+          updateUrl();
+          loadSeasonEpisodes(season);
+          renderServers();
+        };
+      });
     }
 
     async function loadMovieCollection(colId) {
-      const data = await fetch(`https://api.themoviedb.org/3/collection/${colId}?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`).then(r => r.json());
-      const parts = (data.parts || []).filter(p => p.poster_path);
+      const data = await fetch(
+        `https://api.themoviedb.org/3/collection/${colId}?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`
+      ).then((r) => r.json());
+      const parts = (data.parts || []).filter((p) => p.poster_path);
       if (parts.length < 2) return;
       document.getElementById('collection-panel').style.display = 'block';
       document.getElementById('collection-title').textContent = `أجزاء وتكملة: ${data.name || 'السلسلة'}`;
-      document.getElementById('collection-grid').innerHTML = parts.map(p => `<a class="seq-card" href="watch.html?type=movie&id=${p.id}"><img src="${IMG}${p.poster_path}" alt="${p.title}" loading="lazy" /><div class="seq-body">${p.title}</div></a>`).join('');
+      document.getElementById('collection-grid').innerHTML = parts
+        .map(
+          (p) =>
+            `<a class="seq-card" href="watch.html?type=movie&id=${p.id}"><img src="${IMG}${p.poster_path}" alt="${p.title}" loading="lazy" /><div class="seq-body">${p.title}</div></a>`
+        )
+        .join('');
     }
 
     async function loadSimilar() {
-      const data = await fetch(`https://api.themoviedb.org/3/${type}/${id}/similar?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`).then(r => r.json());
-      const items = (data.results || []).filter(x => x.poster_path).slice(0, 8);
+      const data = await fetch(
+        `https://api.themoviedb.org/3/${type}/${id}/similar?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`
+      ).then((r) => r.json());
+      const items = (data.results || []).filter((x) => x.poster_path).slice(0, 8);
       if (!items.length) return;
       document.getElementById('similar-panel').style.display = 'block';
-      document.getElementById('similar-grid').innerHTML = items.map(x => `<a class="seq-card" href="watch.html?type=${type}&id=${x.id}"><img src="${IMG}${x.poster_path}" alt="${x.title || x.name}" loading="lazy" /><div class="seq-body">${x.title || x.name}</div></a>`).join('');
+      document.getElementById('similar-grid').innerHTML = items
+        .map(
+          (x) =>
+            `<a class="seq-card" href="watch.html?type=${type}&id=${x.id}"><img src="${IMG}${x.poster_path}" alt="${x.title || x.name}" loading="lazy" /><div class="seq-body">${x.title || x.name}</div></a>`
+        )
+        .join('');
     }
 
     function setupSave() {
-      const key = `adham_saved_${profileName}`, btn = document.getElementById('save-btn');
+      const key = `adham_saved_${profileName}`;
+      const btn = document.getElementById('save-btn');
       const getList = () => JSON.parse(localStorage.getItem(key) || '[]');
-      const sync = () => { const exists = getList().some(x => x.id == id && x.media_type === type); btn.className = exists ? 'btn ok' : 'btn'; btn.textContent = exists ? '✓ محفوظ في قائمتي' : '+ حفظ في قائمتي'; };
+      const sync = () => {
+        const exists = getList().some((x) => x.id == id && x.media_type === type);
+        btn.className = exists ? 'btn ok' : 'btn';
+        btn.textContent = exists ? '✓ محفوظ في قائمتي' : '+ حفظ في قائمتي';
+      };
       sync();
       btn.onclick = () => {
         if (!movieData) return;
-        const cur = getList(), exists = cur.some(x => x.id == id && x.media_type === type);
-        const next = exists ? cur.filter(x => !(x.id == id && x.media_type === type)) : [{ id: movieData.id, media_type: type, title: movieData.title, name: movieData.name, poster_path: movieData.poster_path, release_date: movieData.release_date, first_air_date: movieData.first_air_date, vote_average: movieData.vote_average }, ...cur];
-        localStorage.setItem(key, JSON.stringify(next.slice(0, 30))); sync();
+        const cur = getList();
+        const exists = cur.some((x) => x.id == id && x.media_type === type);
+        const next = exists
+          ? cur.filter((x) => !(x.id == id && x.media_type === type))
+          : [
+              {
+                id: movieData.id,
+                media_type: type,
+                title: movieData.title,
+                name: movieData.name,
+                poster_path: movieData.poster_path,
+                release_date: movieData.release_date,
+                first_air_date: movieData.first_air_date,
+                vote_average: movieData.vote_average
+              },
+              ...cur
+            ];
+        localStorage.setItem(key, JSON.stringify(next.slice(0, 30)));
+        sync();
       };
     }
 
     document.getElementById('report-btn').onclick = () => {
       const issue = prompt('اكتب نوع المشكلة (سيرفر واقع / ترجمة متأخرة / صوت / حلقة ناقصة):') || 'سيرفر لا يعمل';
       const reports = JSON.parse(localStorage.getItem('jc_reports_v1') || '[]');
-      const record = { type, id, title: movieData?.title || movieData?.name || '', season, episode, server: current + 1, issue, time: new Date().toISOString() };
+      const record = {
+        type,
+        id,
+        title: movieData?.title || movieData?.name || '',
+        season,
+        episode,
+        server: current + 1,
+        issue,
+        time: new Date().toISOString()
+      };
       reports.unshift(record);
       localStorage.setItem('jc_reports_v1', JSON.stringify(reports.slice(0, 100)));
       navigator.clipboard?.writeText(JSON.stringify(record)).catch(() => {});
@@ -163,32 +355,50 @@
     async function init() {
       if (!id) return;
       const [d, vids] = await Promise.all([
-        fetch(`https://api.themoviedb.org/3/${type}/${id}?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`).then(r => r.json()),
-        fetch(`https://api.themoviedb.org/3/${type}/${id}/videos?api_key=${API_KEY}`).then(r => r.json())
+        fetch(`https://api.themoviedb.org/3/${type}/${id}?api_key=${API_KEY}&language=${siteLang === 'ar' ? 'ar-SA' : 'en-US'}`).then((r) => r.json()),
+        fetch(`https://api.themoviedb.org/3/${type}/${id}/videos?api_key=${API_KEY}`).then((r) => r.json())
       ]);
       movieData = d;
-      const yt = (vids.results || []).find(v => v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser'));
+      const yt = (vids.results || []).find((v) => v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser'));
       trailerKey = yt ? yt.key : '';
       const name = d.title || d.name || '';
-      document.title = siteLang === 'ar' ? 'سينما' : 'Just Cima';
       document.getElementById('title').textContent = name;
       document.getElementById('overview').textContent = d.overview || '';
-      document.getElementById('meta').textContent = [(d.release_date || d.first_air_date || '').slice(0, 4), d.vote_average ? `★ ${d.vote_average.toFixed(1)}` : ''].filter(Boolean).join(' • ');
+      document.getElementById('meta').textContent = [
+        (d.release_date || d.first_air_date || '').slice(0, 4),
+        d.vote_average ? `★ ${d.vote_average.toFixed(1)}` : ''
+      ]
+        .filter(Boolean)
+        .join(' • ');
+
       if (type === 'tv' && Array.isArray(d.seasons)) {
-        const seasons = d.seasons.filter(s => s.season_number > 0);
+        const seasons = d.seasons.filter((s) => s.season_number > 0);
         const sSel = document.getElementById('season-select');
-        sSel.innerHTML = seasons.map(s => `<option value="${s.season_number}">الموسم ${s.season_number}</option>`).join('');
+        sSel.innerHTML = seasons.map((s) => `<option value="${s.season_number}">الموسم ${s.season_number}</option>`).join('');
         sSel.value = String(season);
         document.getElementById('episodes-panel').style.display = 'block';
         document.getElementById('next-ep-btn').style.display = 'inline-block';
         await loadSeasonEpisodes(season);
-        sSel.onchange = async () => { season = Number(sSel.value); episode = 1; updateUrl(); await loadSeasonEpisodes(season); renderServers(); };
-      } else if (d.belongs_to_collection?.id) loadMovieCollection(d.belongs_to_collection.id);
-      loadSimilar(); setupSave(); renderServers();
+        sSel.onchange = async () => {
+          season = Number(sSel.value);
+          episode = 1;
+          updateUrl();
+          await loadSeasonEpisodes(season);
+          renderServers();
+        };
+      } else if (d.belongs_to_collection?.id) {
+        loadMovieCollection(d.belongs_to_collection.id);
+      }
+
+      loadSimilar();
+      setupSave();
+      renderServers();
     }
 
     document.getElementById('next-btn').onclick = () => { current += 1; renderServers(); };
     document.getElementById('next-ep-btn').onclick = async () => { episode += 1; updateUrl(); await loadSeasonEpisodes(season); renderServers(); };
+    document.getElementById('dub-yt-btn').onclick = () => openExternalSearch('مدبلج عربي');
+    document.getElementById('sub-yt-btn').onclick = () => openExternalSearch('مترجم عربي');
     document.getElementById('fs-btn').onclick = () => document.querySelector('.player-box')?.requestFullscreen?.();
     init();
   </script>
