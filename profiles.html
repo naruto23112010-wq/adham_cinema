@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مين بيتفرج؟ — Adham Cinema</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1b2232 0%, #090b10 65%);
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .logo { background: #e50914; font-weight: 900; padding: 8px 14px; border-radius: 8px; margin-bottom: 18px; }
+    .tagline { color: #cbd5e1; margin: 0 0 8px; font-size: 1rem; }
+    h1 { margin: 0 0 28px; font-size: 2rem; }
+    .grid { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; max-width: 720px; }
+    .profile {
+      width: 145px; text-align: center; cursor: pointer; transition: transform .15s;
+    }
+    .profile:hover { transform: scale(1.05); }
+    .avatar {
+      width: 145px; height: 145px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; font-weight: 900; border: 2px solid rgba(255,255,255,0.16);
+      background: linear-gradient(135deg, #2b354b, #121620); overflow: hidden;
+    }
+    .kids { background: linear-gradient(90deg, #22c55e, #38bdf8, #ec4899, #facc15); color: #fff; }
+    .add { background: #141821; color: #94a3b8; font-size: 3rem; }
+    .name { margin-top: 10px; font-weight: 700; color: #e2e8f0; }
+    .manage {
+      margin-top: 32px; background: transparent; color: #94a3b8;
+      border: 1px solid rgba(255,255,255,0.2); padding: 10px 22px; border-radius: 8px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">AC</div>
+  <p class="tagline">قناع جديد. والمهمّة ذاتها.</p>
+  <h1>مين بيتفرج؟</h1>
+
+  <div class="grid" id="profiles-grid"></div>
+  <button class="manage" id="add-btn">+ إضافة بروفايل</button>
+
+  <script>
+    const KEY = 'adham_cinema_profiles';
+    const defaults = [
+      { id: 'adham', name: 'adham', type: 'adult' },
+      { id: 'kids', name: 'Kids', type: 'kids' }
+    ];
+
+    function getProfiles() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        return Array.isArray(saved) && saved.length ? saved : defaults;
+      } catch { return defaults; }
+    }
+
+    function render() {
+      const list = getProfiles();
+      const grid = document.getElementById('profiles-grid');
+      grid.innerHTML = list.map(p => `
+        <div class="profile" data-name="${p.name}">
+          <div class="avatar ${p.type === 'kids' ? 'kids' : ''}">
+            ${p.type === 'kids' ? 'AC' : p.name.slice(0, 2).toUpperCase()}
+          </div>
+          <div class="name">${p.name}</div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.profile').forEach(el => {
+        el.addEventListener('click', () => {
+          localStorage.setItem('adham_active_profile', el.dataset.name);
+          location.href = 'index.html';
+        });
+      });
+    }
+
+    document.getElementById('add-btn').addEventListener('click', () => {
+      const name = prompt('اكتب اسم البروفايل الجديد:');
+      if (!name) return;
+      const isKids = confirm('هل هو بروفايل أطفال (Kids)؟');
+      const list = getProfiles();
+      list.push({ id: Date.now().toString(), name: name.trim(), type: isKids ? 'kids' : 'adult' });
+      localStorage.setItem(KEY, JSON.stringify(list));
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
