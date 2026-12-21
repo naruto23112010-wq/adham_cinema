@@ -3,35 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Just Cima — Watch</title>
+  <title>سينما — المشاهدة</title>
   <style>
-    :root { --bg:#07090f; --card:#111623; --card2:#161e2e; --accent:#e50914; --muted:#9aa6ba; --border:rgba(255,255,255,.1); }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:#f5f7fb; padding:18px; }
-    .wrap { max-width:1180px; margin:0 auto; }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-    .btn {
-      background:#1a2232; color:#fff; border:1px solid var(--border);
-      padding:8px 14px; border-radius:9px; cursor:pointer; text-decoration:none; font-weight:700; font-size:.88rem;
+    :root {
+      --bg: #06080e;
+      --card: #111726;
+      --card2: #172034;
+      --accent: #e50914;
+      --accent2: #ff3c46;
+      --muted: #9aa7bc;
+      --border: rgba(255,255,255,0.11);
     }
-    .btn.red { background:linear-gradient(135deg,var(--accent),#ff3b46); border-color:transparent; }
-    .btn.ok { background:#15803d; border-color:#22c55e; }
-    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
-    select { background:#1a2232; color:#fff; border:1px solid var(--border); padding:8px 12px; border-radius:8px; }
-    .player-box { width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--border); }
-    .player-box iframe { width:100%; height:100%; border:0; }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-top:18px; }
-    .panel h2 { margin:0 0 12px; font-size:1.12rem; }
-    .episodes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); gap:10px; }
-    .ep-card { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:11px; text-align:right; cursor:pointer; color:#fff; }
-    .ep-card.active { border-color:var(--accent); background:rgba(229,9,20,.2); }
-    .ep-num { font-size:.8rem; color:#fca5a5; font-weight:800; }
-    .ep-title { font-weight:700; font-size:.9rem; margin:4px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .seq-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(142px,1fr)); gap:12px; }
-    .seq-card { background:var(--card2); border:1px solid var(--border); border-radius:10px; overflow:hidden; color:#fff; text-decoration:none; }
-    .seq-card img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; }
-    .seq-body { padding:8px; font-size:.85rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .sub-note { color:#fbbf24; font-size:.88rem; margin:8px 0 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: #f5f7fb;
+      padding: 18px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .btn {
+      background: var(--card2); color: #fff; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 9px; cursor: pointer;
+      text-decoration: none; font-weight: 700; font-size: .88rem;
+    }
+    .btn.red { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
+    .btn.ok { background: #15803d; border-color: #22c55e; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    select {
+      background: var(--card2); color: #fff; border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px;
+    }
+    .player-box {
+      width: 100%; aspect-ratio: 16/9; background: #000;
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .player-box iframe { width: 100%; height: 100%; border: 0; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-top: 18px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.12rem; }
+    .episodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+    .ep-card {
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px; text-align: right; cursor: pointer; color: #fff;
+    }
+    .ep-card.active { border-color: var(--accent); background: rgba(229,9,20,.2); }
+    .ep-num { font-size: .8rem; color: #fca5a5; font-weight: 800; }
+    .ep-title { font-weight: 700; font-size: .9rem; margin: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 12px; }
+    .seq-card {
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; color: #fff; text-decoration: none;
+    }
+    .seq-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
+    .seq-body { padding: 8px; font-size: .85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub-note { color: #fbbf24; font-size: .88rem; margin: 8px 0 0; }
   </style>
 </head>
 <body>
@@ -40,6 +73,8 @@
       <h1 id="title" style="margin:0; font-size:1.35rem;">جاري التحميل...</h1>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" id="save-btn">+ حفظ في قائمتي</button>
+        <button class="btn" id="report-btn">⚑ إبلاغ عن مشكلة</button>
+        <a class="btn" href="reports.html">سجل البلاغات</a>
         <a class="btn" href="index.html">← الرئيسية</a>
       </div>
     </div>
@@ -56,7 +91,7 @@
       <button class="btn" id="fs-btn">⛶ ملء الشاشة</button>
     </div>
 
-    <p class="sub-note">💡 لتفعيل الترجمة العربية إن لم تظهر تلقائياً: اضغط أيقونة <strong>CC</strong> داخل المشغل واختر <strong>Arabic</strong>.</p>
+    <p class="sub-note">💡 لو الترجمة العربية مش ظاهرة أو محتاجة تظبيط: اضغط <strong>CC</strong> داخل المشغل واختر <strong>Arabic</strong> أو بدّل لسيرفر تاني.</p>
 
     <div class="panel" id="episodes-panel" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
@@ -89,9 +124,8 @@
     const type = params.get('type') === 'tv' ? 'tv' : 'movie';
     const id = params.get('id');
     const siteLang = localStorage.getItem('jc_site_lang') || 'ar';
-    const profile = localStorage.getItem('ac_active_profile_v1')
-      ? JSON.parse(localStorage.getItem('ac_active_profile_v1')).name
-      : 'guest';
+    const activeProfile = JSON.parse(localStorage.getItem('ac_active_profile_v1') || 'null');
+    const profileName = activeProfile?.name || 'guest';
 
     let season = Number(params.get('s') || 1);
     let episode = Number(params.get('e') || 1);
@@ -101,14 +135,14 @@
 
     function getServers() {
       const list = [
-        { name: 'VidSrc ME (ترجمة عربي)', url: type === 'tv' ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}&ds_lang=ar` : `https://vidsrc.me/embed/movie?tmdb=${id}&ds_lang=ar` },
+        { name: 'VidSrc ME (عربي)', url: type === 'tv' ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}&ds_lang=ar` : `https://vidsrc.me/embed/movie?tmdb=${id}&ds_lang=ar` },
         { name: 'VidSrc XYZ', url: type === 'tv' ? `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}?ds_lang=ar` : `https://vidsrc.xyz/embed/movie/${id}?ds_lang=ar` },
-        { name: 'VidLink (CC عربي)', url: type === 'tv' ? `https://vidlink.pro/tv/${id}/${season}/${episode}?sub_lang=ar` : `https://vidlink.pro/movie/${id}?sub_lang=ar` },
+        { name: 'VidLink (CC)', url: type === 'tv' ? `https://vidlink.pro/tv/${id}/${season}/${episode}?sub_lang=ar` : `https://vidlink.pro/movie/${id}?sub_lang=ar` },
         { name: 'AutoEmbed', url: type === 'tv' ? `https://player.autoembed.cc/embed/tv/${id}/${season}/${episode}` : `https://player.autoembed.cc/embed/movie/${id}` },
         { name: 'SuperEmbed', url: type === 'tv' ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}` : `https://multiembed.mov/?video_id=${id}&tmdb=1` },
         { name: '2Embed', url: type === 'tv' ? `https://www.2embed.cc/embedtv/${id}&s=${season}&e=${episode}` : `https://www.2embed.cc/embed/${id}` }
       ];
-      if (trailerKey) list.push({ name: 'التريلر الرسمي (آمن)', url: `https://www.youtube.com/embed/${trailerKey}` });
+      if (trailerKey) list.push({ name: 'التريلر الرسمي', url: `https://www.youtube.com/embed/${trailerKey}` });
       return list;
     }
 
@@ -123,7 +157,9 @@
       if (current >= servers.length) current = 0;
       const bar = document.getElementById('servers-bar');
       bar.innerHTML = servers.map((s, i) => `<button class="btn ${i === current ? 'red' : ''}" data-i="${i}">${s.name}</button>`).join('');
-      bar.querySelectorAll('button').forEach(b => { b.onclick = () => { current = Number(b.dataset.i); renderServers(); }; });
+      bar.querySelectorAll('button').forEach(b => {
+        b.onclick = () => { current = Number(b.dataset.i); renderServers(); };
+      });
       document.getElementById('player').src = servers[current].url;
     }
 
@@ -150,7 +186,10 @@
       document.getElementById('collection-panel').style.display = 'block';
       document.getElementById('collection-title').textContent = `أجزاء وتكملة: ${data.name || 'السلسلة'}`;
       document.getElementById('collection-grid').innerHTML = parts.map(p => `
-        <a class="seq-card" href="watch.html?type=movie&id=${p.id}"><img src="${IMG}${p.poster_path}" alt="${p.title}" loading="lazy" /><div class="seq-body">${p.title}</div></a>
+        <a class="seq-card" href="watch.html?type=movie&id=${p.id}">
+          <img src="${IMG}${p.poster_path}" alt="${p.title}" loading="lazy" />
+          <div class="seq-body">${p.title}</div>
+        </a>
       `).join('');
     }
 
@@ -161,12 +200,15 @@
       if (!items.length) return;
       document.getElementById('similar-panel').style.display = 'block';
       document.getElementById('similar-grid').innerHTML = items.map(x => `
-        <a class="seq-card" href="watch.html?type=${type}&id=${x.id}"><img src="${IMG}${x.poster_path}" alt="${x.title || x.name}" loading="lazy" /><div class="seq-body">${x.title || x.name}</div></a>
+        <a class="seq-card" href="watch.html?type=${type}&id=${x.id}">
+          <img src="${IMG}${x.poster_path}" alt="${x.title || x.name}" loading="lazy" />
+          <div class="seq-body">${x.title || x.name}</div>
+        </a>
       `).join('');
     }
 
     function setupSave() {
-      const key = `adham_saved_${profile}`;
+      const key = `adham_saved_${profileName}`;
       const btn = document.getElementById('save-btn');
       const getList = () => JSON.parse(localStorage.getItem(key) || '[]');
       const sync = () => {
@@ -187,6 +229,27 @@
       };
     }
 
+    document.getElementById('report-btn').onclick = () => {
+      const issue = prompt('اكتب نوع المشكلة (سيرفر واقع / ترجمة متأخرة / صوت / حلقة ناقصة):') || 'سيرفر لا يعمل';
+      const reports = JSON.parse(localStorage.getItem('jc_reports_v1') || '[]');
+      const record = {
+        type,
+        id,
+        title: movieData?.title || movieData?.name || '',
+        season,
+        episode,
+        server: current + 1,
+        issue,
+        time: new Date().toISOString()
+      };
+      reports.unshift(record);
+      localStorage.setItem('jc_reports_v1', JSON.stringify(reports.slice(0, 100)));
+      navigator.clipboard?.writeText(JSON.stringify(record)).catch(() => {});
+      if (confirm('تم تسجيل البلاغ ونسخه. تحب تفتح صفحة سجل البلاغات دلوقتي؟')) {
+        location.href = 'reports.html';
+      }
+    };
+
     async function init() {
       if (!id) return;
       const [d, vids] = await Promise.all([
@@ -197,7 +260,7 @@
       const yt = (vids.results || []).find(v => v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser'));
       trailerKey = yt ? yt.key : '';
 
-      document.title = `${d.title || d.name} — Just Cima`;
+      document.title = `${d.title || d.name} — سينما`;
       document.getElementById('title').textContent = d.title || d.name || '';
       document.getElementById('overview').textContent = d.overview || '';
       const date = (d.release_date || d.first_air_date || '').slice(0, 4);
@@ -224,7 +287,10 @@
 
     document.getElementById('next-btn').onclick = () => { current += 1; renderServers(); };
     document.getElementById('next-ep-btn').onclick = async () => { episode += 1; updateUrl(); await loadSeasonEpisodes(season); renderServers(); };
-    document.getElementById('fs-btn').onclick = () => { const box = document.querySelector('.player-box'); if (box.requestFullscreen) box.requestFullscreen(); };
+    document.getElementById('fs-btn').onclick = () => {
+      const box = document.querySelector('.player-box');
+      if (box.requestFullscreen) box.requestFullscreen();
+    };
 
     init();
   </script>
