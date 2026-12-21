@@ -243,5 +243,73 @@ function home(){window.scrollTo({top:0,behavior:"smooth"});start()}
 
 start();
 </script>
+
+<style>
+#jcPlayerPage{
+ display:none;position:fixed;inset:0;z-index:50;
+ background:#050914;overflow:auto;padding:20px 5%;
+}
+.jc-player-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.jc-player-top h2{color:#d9b45b}
+.jc-back{background:#192941;color:white;border:1px solid #344765;padding:10px 18px;border-radius:8px}
+.jc-screen{width:100%;max-width:1000px;margin:auto}
+.jc-screen video{width:100%;background:#000;border-radius:12px;max-height:65vh}
+.jc-player-info{max-width:1000px;margin:20px auto;color:#fff}
+.jc-player-info p{color:#aab5c7;line-height:1.8}
+.jc-player-input{width:100%;padding:13px;background:#101b2e;color:white;border:1px solid #344765;border-radius:8px;margin:8px 0}
+</style>
+
+<div id="jcPlayerPage">
+ <div class="jc-player-top">
+  <h2>JUST CINEMA</h2>
+  <button class="jc-back" onclick="jcClosePlayer()">رجوع ←</button>
+ </div>
+ <div class="jc-screen">
+  <video id="jcVideo" controls playsinline preload="metadata"></video>
+  <div class="jc-player-info">
+   <h2 id="jcVideoTitle">مشغل JUST CINEMA</h2>
+   <p>أدخل رابط فيديو تملكه أو لديك إذن بتشغيله.</p>
+   <input id="jcVideoURL" class="jc-player-input" placeholder="رابط ملف MP4 أو بث HLS">
+   <button class="btn primary" onclick="jcLoadVideo()">تشغيل الفيديو</button>
+   <input id="jcSubtitleURL" class="jc-player-input" placeholder="رابط ملف ترجمة VTT (اختياري)">
+   <button class="btn secondary" onclick="jcLoadSubtitle()">إضافة الترجمة</button>
+   <p id="jcPlayerMessage"></p>
+  </div>
+ </div>
+</div>
+
+<script>
+function jcOpenPlayer(title){
+ document.getElementById("jcPlayerPage").style.display="block";
+ document.getElementById("jcVideoTitle").textContent=title||"مشغل JUST CINEMA";
+ document.getElementById("jcPlayerMessage").textContent="";
+}
+function jcClosePlayer(){
+ const v=document.getElementById("jcVideo");
+ v.pause();v.removeAttribute("src");v.load();
+ document.getElementById("jcPlayerPage").style.display="none";
+}
+function jcLoadVideo(){
+ const url=document.getElementById("jcVideoURL").value.trim();
+ const msg=document.getElementById("jcPlayerMessage");
+ if(!url){msg.textContent="اكتب رابط الفيديو الأول.";return}
+ if(!/^https:\/\//i.test(url)){msg.textContent="استخدم رابط HTTPS آمن.";return}
+ const v=document.getElementById("jcVideo");
+ v.src=url;v.load();
+ v.play().catch(()=>{msg.textContent="اضغط زر التشغيل داخل الفيديو.";});
+}
+function jcLoadSubtitle(){
+ const url=document.getElementById("jcSubtitleURL").value.trim();
+ const v=document.getElementById("jcVideo");
+ if(!url){alert("اكتب رابط الترجمة الأول.");return}
+ if(!/^https:\/\//i.test(url)){alert("استخدم رابط HTTPS آمن.");return}
+ v.querySelectorAll("track").forEach(x=>x.remove());
+ const track=document.createElement("track");
+ track.kind="subtitles";track.srclang="ar";track.label="العربية";
+ track.src=url;track.default=true;
+ v.appendChild(track);
+ alert("تمت إضافة الترجمة. فعّلها من إعدادات الفيديو.");
+}
+</script>
 </body>
 </html>
