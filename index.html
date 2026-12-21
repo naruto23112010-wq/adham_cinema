@@ -1,49 +1,247 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JUST CINEMA</title>
 <style>
-:root{--bg:#050914;--panel:#0b1425;--blue:#1677ff;--gold:#d9b45b;--muted:#9aa9bf;--white:#f4f7ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#10264c 0,transparent 45%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#050914ed;backdrop-filter:blur(12px);border-bottom:1px solid #1c2c48;padding:14px 4%;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:white}.logo span{color:var(--gold)}
-nav{display:flex;gap:15px;flex:1;flex-wrap:wrap}nav button,.settings{background:none;border:0;color:#cbd5e5;font-weight:700;cursor:pointer;font-size:14px}
-.search{display:flex;gap:8px;min-width:min(100%,260px)}input{background:#111e33;border:1px solid #2b4264;border-radius:10px;padding:11px 13px;color:white;outline:none;min-width:0;flex:1}
-button.primary{background:linear-gradient(110deg,#1266db,#258cff);border:0;color:white;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer}
-.hero{margin:22px 4% 28px;min-height:280px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(90deg,#07101f 10%,#07101f99 55%,transparent),url('https://image.tmdb.org/t/p/original/8b8R8l4ji3z8aV4f8f8f8f8f8f8.jpg') center/cover,#10264c;display:flex;align-items:end;padding:32px;border:1px solid #223959}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050914 0,transparent 65%);pointer-events:none}
-.hero-content{position:relative;z-index:1;max-width:620px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,52px);margin:8px 0}.hero p{color:#c3cfe0;line-height:1.8;margin:0 0 18px}
-main{padding:0 4% 50px}.section{margin:28px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section h2{font-size:21px;margin:0}.section h2:before{content:"";display:inline-block;width:4px;height:21px;background:var(--gold);border-radius:4px;margin-left:10px;vertical-align:middle}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:17px}.card{min-width:0;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-5px)}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#15243b;border:1px solid #243653}.card-title{font-weight:750;font-size:14px;margin:8px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted);margin:0 2px}.empty,.status{color:var(--muted);padding:18px;background:#0a1425;border:1px solid #1e304d;border-radius:12px}
-footer{text-align:center;padding:25px;color:#788aa5;border-top:1px solid #1c2c48;font-size:12px}
-dialog{background:#0b1629;color:white;border:1px solid #2c4569;border-radius:16px;width:min(92vw,650px);padding:22px}dialog::backdrop{background:#000b}.detail{display:grid;grid-template-columns:160px 1fr;gap:20px}.detail img{width:100%;border-radius:12px}.detail p{color:#c1ccdc;line-height:1.8}.close{float:left;background:#1a2a43;color:white;border:0;border-radius:8px;padding:7px 12px}
-@media(max-width:650px){header{gap:12px}.search{order:3;width:100%}.hero{min-height:250px;padding:22px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:12px}.detail{grid-template-columns:105px 1fr}}
-</style></head>
+:root{--bg:#050914;--panel:#0b1425;--blue:#1677ff;--gold:#d9b45b;--text:#fff;--muted:#aab5c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:68px;display:flex;align-items:center;gap:25px;padding:0 5%;background:#050914ed;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:900;color:var(--gold);white-space:nowrap}
+nav{display:flex;gap:18px;flex:1}
+nav a{color:#ddd;text-decoration:none;font-size:14px;cursor:pointer}
+nav a:hover{color:var(--gold)}
+.search{width:210px;background:#111e32;border:1px solid #263b5d;border-radius:22px;padding:10px 15px;color:white;outline:none}
+.hero{height:440px;position:relative;display:flex;align-items:end;padding:45px 6%;background-size:cover;background-position:center;transition:background-image .5s}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050914 0%,transparent 75%),linear-gradient(90deg,#050914cc,transparent)}
+.hero-content{position:relative;max-width:520px}
+.tag{color:var(--gold);font-size:13px;font-weight:bold}
+.hero h1{font-size:38px;margin:12px 0}
+.hero p{color:#ddd;line-height:1.8;font-size:14px}
+.btn{border:0;border-radius:7px;padding:12px 22px;font-weight:bold;cursor:pointer;margin:7px 4px 0 0}
+.primary{background:var(--gold);color:#111}
+.secondary{background:#ffffff20;color:white;border:1px solid #ffffff50}
+main{padding:15px 5% 50px}
+.section{margin:30px 0}
+.section h2{font-size:19px;margin-bottom:15px}
+.section h2 span{color:var(--gold)}
+.rail{display:flex;gap:13px;overflow-x:auto;padding:5px 2px 16px;scrollbar-width:thin;scrollbar-color:#344765 transparent}
+.card{flex:0 0 145px;cursor:pointer;transition:.2s}
+.card:hover{transform:scale(1.06)}
+.card img{width:145px;height:215px;object-fit:cover;border-radius:9px;background:#17243a}
+.card h3{font-size:13px;margin:8px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{color:var(--muted)}
+.empty{color:var(--muted);font-size:14px}
+#searchResults{display:none}
+#modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#101b2e;border:1px solid #293c5a;border-radius:13px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+.modal-box img{width:125px;border-radius:9px;float:right;margin:0 0 15px 18px}
+.modal-box p{color:#c2cede;line-height:1.9;font-size:14px}
+.close{float:left;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+footer{text-align:center;padding:30px;color:#718096;font-size:12px}
+@media(max-width:650px){
+header{gap:12px;padding:0 4%;height:60px;flex-wrap:wrap}
+.logo{font-size:19px}
+nav{gap:12px;overflow:auto}
+nav a{font-size:12px;white-space:nowrap}
+.search{width:105px;padding:8px;font-size:11px}
+.hero{height:390px;padding:25px 5%}
+.hero h1{font-size:29px}
+.hero p{font-size:13px}
+.card{flex-basis:115px}
+.card img{width:115px;height:172px}
+}
+</style>
+</head>
 <body>
-<header><div class="logo">JUST <span>CINEMA</span></div>
-<nav><button onclick="loadHome()">الرئيسية</button><button onclick="loadCategory('movie')">أفلام</button><button onclick="loadCategory('tv')">مسلسلات</button><button onclick="loadAnime()">أنمي</button></nav>
-<div class="search"><input id="searchInput" placeholder="ابحث عن فيلم أو مسلسل..." onkeydown="if(event.key==='Enter')searchNow()"><button class="primary" onclick="searchNow()">بحث</button></div>
-<button class="settings" onclick="setKey()">إعدادات API</button></header>
-<section class="hero"><div class="hero-content"><div class="eyebrow">YOUR NEXT FAVORITE</div><h1>عالم السينما بين إيديك</h1><p>اكتشف أحدث الأفلام والمسلسلات والأنمي، وابحث عن أعمالك المفضلة وشاهد تفاصيلها.</p><button class="primary" onclick="loadHome()">اكتشف الآن</button></div></section>
-<main><div id="status" class="status">للبدء، اضغط «إعدادات API» وأدخل API Key (v3) من TMDB. لا تدخل Read Access Token هنا.</div><div id="sections"></div></main>
-<footer>JUST CINEMA · بيانات الأفلام والمسلسلات مقدمة بواسطة TMDB. هذا الموقع غير تابع لـ TMDB.</footer>
-<dialog id="details"><button class="close" onclick="document.getElementById('details').close()">إغلاق</button><div id="detailBody"></div></dialog>
+
+<header>
+<div class="logo">JUST CINEMA</div>
+<nav>
+<a onclick="home()">الرئيسية</a>
+<a onclick="loadMovies()">أفلام</a>
+<a onclick="loadTV()">مسلسلات</a>
+<a onclick="loadAnime()">أنمي</a>
+</nav>
+<input class="search" id="search" placeholder="ابحث عن فيلم..." oninput="searchMovies()">
+</header>
+
+<section class="hero" id="hero">
+<div class="hero-content">
+<div class="tag">✦ عالم السينما بين إيديك</div>
+<h1 id="heroTitle">JUST CINEMA</h1>
+<p id="heroDesc">اكتشف أحدث الأفلام والمسلسلات في مكان واحد.</p>
+<button class="btn primary" onclick="openHero()">التفاصيل</button>
+<button class="btn secondary" onclick="nextHero()">عمل آخر ←</button>
+</div>
+</section>
+
+<main>
+<div id="searchResults" class="section">
+<h2>نتائج البحث</h2>
+<div class="rail" id="searchRail"></div>
+</div>
+
+<section class="section">
+<h2>أكمل المشاهدة <span>▶</span></h2>
+<div class="rail" id="continueRail">
+<p class="empty">الأعمال التي تختار إضافتها ستظهر هنا.</p>
+</div>
+</section>
+
+<section class="section">
+<h2>أحدث الأفلام <span>✦</span></h2>
+<div class="rail" id="latestMovies"></div>
+</section>
+
+<section class="section">
+<h2>الأكثر مشاهدة <span>★</span></h2>
+<div class="rail" id="popularMovies"></div>
+</section>
+
+<section class="section">
+<h2>أحدث المسلسلات <span>✦</span></h2>
+<div class="rail" id="latestTV"></div>
+</section>
+
+<section class="section">
+<h2>عالم الأنمي <span>卍</span></h2>
+<div class="rail" id="anime"></div>
+</section>
+
+<section class="section">
+<h2>الكرتون والأنيميشن <span>✧</span></h2>
+<div class="rail" id="cartoon"></div>
+</section>
+</main>
+
+<div id="modal" onclick="if(event.target.id==='modal')closeModal()">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">×</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<footer>JUST CINEMA © 2026 — تجربة سينمائية مختلفة</footer>
+
 <script>
-const BASE='https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/w500';
-let apiKey=localStorage.getItem('jc_tmdb_key')||'';
-function setKey(){let k=prompt('أدخل TMDB API Key (v3) فقط. لا تدخل Read Access Token:',apiKey);if(k===null)return;k=k.trim();if(!k){alert('لم يتم إدخال مفتاح.');return;}apiKey=k;localStorage.setItem('jc_tmdb_key',k);loadHome();}
-async function api(path){if(!apiKey){throw Error('أدخل API Key من زر إعدادات API أولاً.');}let u=new URL(BASE+path);u.searchParams.set('api_key',apiKey);u.searchParams.set('language','ar-EG');let r=await fetch(u);if(!r.ok)throw Error('تعذر جلب البيانات. راجع API Key أو اتصال الإنترنت.');return r.json();}
-function say(t){document.getElementById('status').textContent=t;document.getElementById('status').style.display='block'}
-function hideStatus(){document.getElementById('status').style.display='none'}
-function titleOf(x,type){return x.title||x.name||'بدون عنوان'}
-function poster(x){return x.poster_path?IMG+x.poster_path:'https://placehold.co/500x750/101c30/d9b45b?text=JUST+CINEMA'}
-function card(x,type){let d=document.createElement('div');d.className='card';d.innerHTML=`<img class="poster" loading="lazy" src="${poster(x)}" alt=""><div class="card-title"></div><div class="meta"></div>`;d.querySelector('.card-title').textContent=titleOf(x,type);d.querySelector('.meta').textContent=(x.release_date||x.first_air_date||'').slice(0,4)+(x.vote_average?' · ★ '+x.vote_average.toFixed(1):'');d.onclick=()=>details(x.id,type);return d}
-function section(name,items,type){let s=document.createElement('section');s.className='section';s.innerHTML='<div class="section-head"><h2></h2></div><div class="grid"></div>';s.querySelector('h2').textContent=name;let g=s.querySelector('.grid');items.forEach(x=>g.appendChild(card(x,type)));if(!items.length)g.innerHTML='<div class="empty">لا توجد نتائج.</div>';document.getElementById('sections').appendChild(s)}
-async function loadHome(){document.getElementById('sections').innerHTML='';try{say('جاري تحميل الأفلام والمسلسلات...');let [m,t]=await Promise.all([api('/trending/movie/week'),api('/trending/tv/week')]);hideStatus();section('أفلام رائجة',m.results,'movie');section('مسلسلات رائجة',t.results,'tv');}catch(e){say(e.message)}}
-async function loadCategory(type){document.getElementById('sections').innerHTML='';try{say('جاري التحميل...');let d=await api(type==='movie'?'/movie/popular':'/tv/popular');hideStatus();section(type==='movie'?'أفلام شائعة':'مسلسلات شائعة',d.results,type)}catch(e){say(e.message)}}
-async function loadAnime(){document.getElementById('sections').innerHTML='';try{say('جاري تحميل الأنمي...');let d=await api('/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc');hideStatus();section('أنمي',d.results,'tv')}catch(e){say(e.message)}}
-async function searchNow(){let q=document.getElementById('searchInput').value.trim();if(!q)return;document.getElementById('sections').innerHTML='';try{say('جاري البحث...');let d=await api('/search/multi?query='+encodeURIComponent(q));hideStatus();let items=(d.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv');section('نتائج البحث',items,'multi')}catch(e){say(e.message)}}
-async function details(id,type){try{let d=await api('/'+type+'/'+id);document.getElementById('detailBody').innerHTML='';let wrap=document.createElement('div');wrap.className='detail';let img=document.createElement('img');img.src=poster(d);let info=document.createElement('div');let h=document.createElement('h2');h.textContent=titleOf(d,type);let meta=document.createElement('div');meta.className='meta';meta.textContent=(d.release_date||d.first_air_date||'')+' · '+(d.vote_average?'★ '+d.vote_average.toFixed(1):'');let p=document.createElement('p');p.textContent=d.overview||'لا يوجد وصف متاح باللغة العربية.';info.append(h,meta,p);wrap.append(img,info);document.getElementById('detailBody').append(wrap);document.getElementById('details').showModal()}catch(e){alert(e.message)}}
-if(apiKey)loadHome();else say('اضغط «إعدادات API» وأدخل API Key (v3) للبدء. المفتاح يُحفظ في هذا المتصفح فقط.');
-</script></body></html>
+const API="https://api.themoviedb.org/3";
+const IMG="https://image.tmdb.org/t/p/w500";
+const BACK="https://image.tmdb.org/t/p/original";
+let key=localStorage.getItem("jc_tmdb_key")||"";
+let heroItems=[],heroIndex=0,currentHero=null;
+let continueItems=JSON.parse(localStorage.getItem("jc_continue")||"[]");
+
+async function api(path){
+ if(!key) throw new Error("NO_KEY");
+ const r=await fetch(API+path+(path.includes("?")?"&":"?")+"api_key="+encodeURIComponent(key)+"&language=ar");
+ if(!r.ok)throw new Error("API ERROR");
+ return r.json();
+}
+
+function card(item,type="movie"){
+ const name=item.title||item.name||"بدون عنوان";
+ const poster=item.poster_path?IMG+item.poster_path:"";
+ const year=(item.release_date||item.first_air_date||"").slice(0,4);
+ return `<div class="card" onclick='details(${JSON.stringify(item).replace(/'/g,"&#39;")},"${type}")'>
+ <img src="${poster}" loading="lazy" onerror="this.style.opacity='.2'">
+ <h3>${escapeHTML(name)}</h3><small>${year||"JUST CINEMA"}</small></div>`;
+}
+
+function escapeHTML(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function section(path,id,type="movie"){
+ const el=document.getElementById(id);
+ try{
+  const data=await api(path);
+  el.innerHTML=data.results.map(x=>card(x,type)).join("");
+ }catch(e){
+  el.innerHTML='<p class="empty">تعذر تحميل المحتوى. تأكد من إعدادات TMDB.</p>';
+ }
+}
+
+async function start(){
+ if(!key){
+  document.getElementById("heroTitle").textContent="أهلاً بك في JUST CINEMA";
+  document.getElementById("heroDesc").textContent="أضف مفتاح TMDB الموجود عندك في إعدادات المتصفح لعرض الأفلام.";
+  return;
+ }
+ await Promise.all([
+ section("/movie/now_playing","latestMovies"),
+ section("/movie/popular","popularMovies"),
+ section("/tv/on_the_air","latestTV","tv"),
+ section("/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc","anime","tv"),
+ section("/discover/movie?with_genres=16&sort_by=popularity.desc","cartoon")
+ ]);
+ try{
+  const data=await api("/trending/movie/week");
+  heroItems=data.results.filter(x=>x.backdrop_path);
+  showHero();
+ }catch(e){}
+ showContinue();
+}
+
+function showHero(){
+ if(!heroItems.length)return;
+ currentHero=heroItems[heroIndex];
+ document.getElementById("hero").style.backgroundImage=`url(${BACK+currentHero.backdrop_path})`;
+ document.getElementById("heroTitle").textContent=currentHero.title||currentHero.name;
+ document.getElementById("heroDesc").textContent=(currentHero.overview||"اكتشف هذا العمل على JUST CINEMA").slice(0,230);
+}
+function nextHero(){
+ if(!heroItems.length)return;
+ heroIndex=(heroIndex+1)%heroItems.length;showHero();
+}
+function openHero(){if(currentHero)details(currentHero,"movie")}
+setInterval(nextHero,7000);
+
+function details(item,type){
+ const name=item.title||item.name||"";
+ const poster=item.poster_path?IMG+item.poster_path:"";
+ document.getElementById("modalContent").innerHTML=`
+ <img src="${poster}">
+ <h2>${escapeHTML(name)}</h2>
+ <p>⭐ ${item.vote_average?item.vote_average.toFixed(1):"غير متوفر"} | ${escapeHTML((item.release_date||item.first_air_date||"").slice(0,4))}</p>
+ <p>${escapeHTML(item.overview||"لا يوجد وصف متاح باللغة العربية.")}</p>
+ <button class="btn primary" onclick='addContinue(${JSON.stringify(item).replace(/'/g,"&#39;")},"${type}")'>أضف إلى أكمل المشاهدة</button>
+ <p style="clear:both;color:#d9b45b">JUST CINEMA</p>`;
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none"}
+
+function addContinue(item,type){
+ continueItems=continueItems.filter(x=>x.id!==item.id);
+ continueItems.unshift({...item,_type:type});
+ continueItems=continueItems.slice(0,15);
+ localStorage.setItem("jc_continue",JSON.stringify(continueItems));
+ showContinue();closeModal();
+}
+function showContinue(){
+ const el=document.getElementById("continueRail");
+ el.innerHTML=continueItems.length?continueItems.map(x=>card(x,x._type)).join(""):'<p class="empty">لسه مفيش أعمال مضافة.</p>';
+}
+
+async function searchMovies(){
+ const q=document.getElementById("search").value.trim();
+ const area=document.getElementById("searchResults");
+ if(q.length<2){area.style.display="none";return}
+ area.style.display="block";
+ try{
+  const data=await api("/search/multi?query="+encodeURIComponent(q));
+  document.getElementById("searchRail").innerHTML=data.results.filter(x=>x.media_type!=="person").map(x=>card(x,x.media_type)).join("")||'<p class="empty">لا توجد نتائج.</p>';
+ }catch(e){}
+}
+function loadMovies(){section("/movie/popular","latestMovies")}
+function loadTV(){section("/tv/popular","latestTV","tv")}
+function loadAnime(){section("/discover/tv?with_genres=16&with_original_language=ja","anime","tv")}
+function home(){window.scrollTo({top:0,behavior:"smooth"});start()}
+
+start();
+</script>
+</body>
+</html>
