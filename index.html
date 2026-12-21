@@ -1,43 +1,277 @@
-<!DOCTYPE<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adham Cinema</title>
-    <style>
-        body { font-family: sans-serif; background-color: #121212; color: white; padding: 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
-        .card { background: #1e1e1e; border-radius: 8px; overflow: hidden; text-align: center; }
-        .card img { width: 100%; height: 270px; object-fit: cover; }
-        .card h3 { font-size: 14px; padding: 5px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adham Cinema</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --card: #191f2b;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #e50914;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(11,13,18,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav button {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.9rem;
+    }
+    nav button.active, nav button:hover {
+      color: var(--text); background: var(--surface); border-color: var(--border);
+    }
+    .search-box { display: flex; gap: 8px; }
+    .search-box input {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; min-width: 210px;
+    }
+    .search-box button {
+      background: var(--accent); color: #fff; border: 0; padding: 8px 14px;
+      border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .hero {
+      position: relative; min-height: 360px; display: flex; align-items: flex-end;
+      padding: 28px 20px; background-size: cover; background-position: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::after {
+      content: ""; position: inset 0; inset: 0;
+      background: linear-gradient(to top, var(--bg) 12%, rgba(11,13,18,0.55) 60%, transparent);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .badge {
+      display: inline-block; background: var(--accent); color: #fff;
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
+    .hero p { margin: 0 0 14px; color: #d6dce5; line-height: 1.5; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 700;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.14); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600;
+    }
+    main { padding: 20px; max-width: 1380px; margin: 0 auto; }
+    section { margin-bottom: 32px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .section-head h2 { margin: 0; font-size: 1.2rem; }
+    .row {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; transition: transform 0.18s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .poster-wrap { position: relative; aspect-ratio: 2 / 3; background: var(--surface); }
+    .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rank {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(0,0,0,0.8); color: #fff; font-weight: 800; font-size: 0.85rem;
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .card-body { padding: 10px; }
+    .title { font-size: 0.92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.9rem; cursor: pointer;
+    }
+    .chip.active { border-color: var(--accent); background: rgba(229,9,20,0.18); }
+  </style>
 </head>
 <body>
+  <header>
+    <a class="brand" href="index.html">Adham <span>Cinema</span></a>
+    <nav id="nav">
+      <button class="active" data-tab="home">الرئيسية</button>
+      <button data-tab="movie">أفلام</button>
+      <button data-tab="tv">مسلسلات</button>
+      <button data-tab="arabic">عربي</button>
+      <button data-tab="top">الأعلى تقييماً</button>
+    </nav>
+    <form class="search-box" id="search-form">
+      <input id="search-input" type="search" placeholder="ابحث عن فيلم أو مسلسل..." />
+      <button type="submit">بحث</button>
+    </form>
+  </header>
 
-    <h1>تريند الأسبوع</h1>
-    <div class="grid" id="movies-grid"></div>
+  <div class="hero" id="hero"></div>
 
-    <script>
-        const apiKey = '6610f3cb9a6526be075db072322f7f9d';
-        const url = `https://api.themoviedb.org/3/trending/all/week?api_key=${apiKey}&language=ar-SA`;
+  <main>
+    <section id="search-section" style="display:none;">
+      <div class="section-head"><h2 id="search-title">نتائج البحث</h2></div>
+      <div class="row" id="search-grid"></div>
+    </section>
 
-        fetch(url)
-            .then(response => response.json())
-            .then(data => {
-                const grid = document.getElementById('movies-grid');
-                data.results.forEach(item => {
-                    if (item.poster_path) {
-                        const title = item.title || item.name;
-                        const card = document.createElement('div');
-                        card.className = 'card';
-                        card.innerHTML = `
-                            <img src="https://image.tmdb.org/t/p/w500${item.poster_path}" alt="${title}">
-                            <h3>${title}</h3>
-                        `;
-                        grid.appendChild(card);
-                    }
-                });
-            })
-            .catch(error => console.error('Error fetching data:', error));
-    </script>
+    <section>
+      <div class="section-head"><h2>TOP 10 هذا الأسبوع</h2></div>
+      <div class="row" id="top10-grid"></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>تصفح حسب المنصة</h2></div>
+      <div class="chips" id="providers-bar"></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2 id="feed-title">الأكثر مشاهدة</h2></div>
+      <div class="row" id="feed-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_KEY = '6610f3cb9a6526be075db072322f7f9d';
+    const IMG = 'https://image.tmdb.org/t/p/w500';
+    const BACKDROP = 'https://image.tmdb.org/t/p/w1280';
+
+    const PROVIDERS = [
+      { id: 8, name: 'Netflix' },
+      { id: 337, name: 'Disney+' },
+      { id: 119, name: 'Prime Video' },
+      { id: 1899, name: 'Max' },
+      { id: 350, name: 'Apple TV+' },
+      { id: 564, name: 'Shahid VIP' }
+    ];
+
+    async function tmdb(path) {
+      const sep = path.includes('?') ? '&' : '?';
+      const res = await fetch(`https://api.themoviedb.org/3${path}${sep}api_key=${API_KEY}&language=ar-SA`);
+      return res.json();
+    }
+
+    function cardHTML(item, rank = null) {
+      const type = item.media_type || (item.title ? 'movie' : 'tv');
+      const title = item.title || item.name || 'بدون عنوان';
+      const year = (item.release_date || item.first_air_date || '').slice(0, 4);
+      const rating = item.vote_average ? item.vote_average.toFixed(1) : '—';
+      const poster = item.poster_path ? `${IMG}${item.poster_path}` : '';
+      return `
+        <a class="card" href="watch.html?type=${type}&id=${item.id}">
+          <div class="poster-wrap">
+            ${poster ? `<img src="${poster}" alt="${title}" loading="lazy" />` : ''}
+            ${rank ? `<span class="rank">#${rank}</span>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="title">${title}</div>
+            <div class="meta"><span>${year}</span><span>★ ${rating}</span></div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderHero(item) {
+      const type = item.media_type || (item.title ? 'movie' : 'tv');
+      const title = item.title || item.name;
+      const hero = document.getElementById('hero');
+      hero.style.backgroundImage = item.backdrop_path ? `url(${BACKDROP}${item.backdrop_path})` : '';
+      hero.innerHTML = `
+        <div class="hero-content">
+          <span class="badge">TOP 1 #1</span>
+          <h1>${title}</h1>
+          <p>${(item.overview || '').slice(0, 190)}${(item.overview || '').length > 190 ? '...' : ''}</p>
+          <div class="actions">
+            <a class="btn-primary" href="watch.html?type=${type}&id=${item.id}">مشاهدة الآن</a>
+            <a class="btn-secondary" href="watch.html?type=${type}&id=${item.id}#details">التفاصيل</a>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadHome() {
+      const trending = await tmdb('/trending/all/week');
+      const items = (trending.results || []).filter(i => i.poster_path);
+      if (items[0]) renderHero(items[0]);
+      document.getElementById('top10-grid').innerHTML =
+        items.slice(0, 10).map((it, idx) => cardHTML(it, idx + 1)).join('');
+      document.getElementById('feed-grid').innerHTML =
+        items.slice(10).map(it => cardHTML(it)).join('');
+
+      const bar = document.getElementById('providers-bar');
+      bar.innerHTML = PROVIDERS.map(p =>
+        `<button class="chip" data-provider="${p.id}">${p.name}</button>`
+      ).join('');
+      bar.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          bar.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const id = btn.dataset.provider;
+          const data = await tmdb(`/discover/movie?with_watch_providers=${id}&watch_region=EG`);
+          document.getElementById('feed-title').textContent = `أعمال ${btn.textContent}`;
+          document.getElementById('feed-grid').innerHTML =
+            (data.results || []).filter(i => i.poster_path).map(i => cardHTML({ ...i, media_type: 'movie' })).join('');
+        });
+      });
+    }
+
+    async function switchTab(tab) {
+      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('search-section').style.display = 'none';
+      const grid = document.getElementById('feed-grid');
+      const heading = document.getElementById('feed-title');
+
+      if (tab === 'home') {
+        heading.textContent = 'الأكثر مشاهدة';
+        return loadHome();
+      }
+      if (tab === 'movie') {
+        heading.textContent = 'أفلام شائعة';
+        const d = await tmdb('/movie/popular');
+        grid.innerHTML = (d.results || []).map(i => cardHTML({ ...i, media_type: 'movie' })).join('');
+      } else if (tab === 'tv') {
+        heading.textContent = 'مسلسلات شائعة';
+        const d = await tmdb('/tv/popular');
+        grid.innerHTML = (d.results || []).map(i => cardHTML({ ...i, media_type: 'tv' })).join('');
+      } else if (tab === 'arabic') {
+        heading.textContent = 'أفلام ومسلسلات عربية';
+        const d = await tmdb('/discover/movie?with_original_language=ar&sort_by=popularity.desc');
+        grid.innerHTML = (d.results || []).map(i => cardHTML({ ...i, media_type: 'movie' })).join('');
+      } else if (tab === 'top') {
+        heading.textContent = 'الأعلى تقييماً';
+        const d = await tmdb('/movie/top_rated');
+        grid.innerHTML = (d.results || []).map(i => cardHTML({ ...i, media_type: 'movie' })).join('');
+      }
+    }
+
+    document.querySelectorAll('#nav button').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('search-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = document.getElementById('search-input').value.trim();
+      if (!q) return;
+      const d = await tmdb(`/search/multi?query=${encodeURIComponent(q)}`);
+      const sec = document.getElementById('search-section');
+      sec.style.display = 'block';
+      document.getElementById('search-title').textContent = `نتائج البحث عن "${q}"`;
+      document.getElementById('search-grid').innerHTML =
+        (d.results || []).filter(i => i.poster_path && i.media_type !== 'person').map(i => cardHTML(i)).join('');
+      sec.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    loadHome();
+  </script>
 </body>
 </html>
