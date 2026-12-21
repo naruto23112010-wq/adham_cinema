@@ -5,55 +5,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>المشاهدة — Adham Cinema</title>
   <style>
-    body {
-      margin: 0; font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0d12; color: #f3f5f8; padding: 20px;
+    :root { --bg:#0b0d12; --card:#141821; --accent:#e50914; --muted:#9aa4b2; --border:rgba(255,255,255,.1); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:#f3f5f8; }
+    .hero {
+      padding:24px 20px; background-size:cover; background-position:center;
+      border-bottom:1px solid var(--border); position:relative;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .back { color: #fff; background: #1c2230; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
-    .player-box {
-      position: relative; width: 100%; aspect-ratio: 16 / 9;
-      background: #000; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+    .hero::before {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(11,13,18,.72), var(--bg) 96%);
     }
-    .player-box iframe { width: 100%; height: 100%; border: 0; }
-    .controls {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0;
+    .wrap { position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:0 20px 36px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:18px; }
+    .pill-btn {
+      background:#1b2130; color:#fff; border:1px solid var(--border);
+      padding:8px 14px; border-radius:10px; cursor:pointer; text-decoration:none; font-weight:600;
     }
-    .server-btn {
-      background: #181e2a; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    .top-badges { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; }
+    .top10-tag { background:#e50914; padding:4px 10px; border-radius:6px; font-weight:800; font-size:.82rem; }
+    .orig-title { color:var(--muted); margin:4px 0 12px; font-size:1.05rem; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:12px; color:#cbd5e1; font-size:.92rem; margin-bottom:14px; }
+    .ratings {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px;
+      background:rgba(20,24,33,.9); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:14px;
     }
-    .server-btn.active { background: #e50914; border-color: #e50914; color: #fff; }
-    select {
-      background: #181e2a; color: #fff; border: 1px solid rgba(255,255,255,0.15);
-      padding: 8px 12px; border-radius: 8px;
+    .rate-box { text-align:center; padding:6px; border-radius:8px; background:#0f131b; }
+    .rate-box strong { display:block; font-size:1rem; }
+    .rate-box span { color:var(--muted); font-size:.78rem; }
+    .genres { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .genre { background:#1b2130; padding:6px 12px; border-radius:999px; font-size:.85rem; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .btn-red { background:var(--accent); color:#fff; border:0; padding:12px 22px; border-radius:12px; font-weight:800; cursor:pointer; }
+    .btn-green { background:#14532d; color:#dcfce7; border:1px solid #22c55e55; padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer; }
+    .btn-green.active { background:#16a34a; color:#fff; }
+    .panel {
+      background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; margin-top:22px;
     }
-    .info { background: #141821; padding: 18px; border-radius: 12px; margin-top: 16px; }
-    .info p { color: #cbd5e1; line-height: 1.65; }
+    .servers-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+    .servers-grid { display:flex; flex-wrap:wrap; gap:10px; }
+    .srv-btn {
+      background:#1b2130; color:#e2e8f0; border:1px solid var(--border);
+      padding:9px 14px; border-radius:10px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:8px;
+    }
+    .srv-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .ad-tag { background:#f59e0b; color:#111; font-size:.7rem; font-weight:900; padding:2px 5px; border-radius:4px; }
+    .player-wrap { margin-top:14px; border-radius:14px; overflow:hidden; aspect-ratio:16/9; background:#000; border:1px solid var(--border); }
+    .player-wrap iframe { width:100%; height:100%; border:0; }
+    .bar-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; justify-content:space-between; }
+    select { background:#1b2130; color:#fff; border:1px solid var(--border); padding:8px 12px; border-radius:8px; }
   </style>
 </head>
 <body>
+  <div class="hero" id="hero">
+    <div class="wrap" style="padding-bottom:0;">
+      <div class="topbar">
+        <a class="pill-btn" href="index.html">← الرئيسية</a>
+        <a class="pill-btn" href="profiles.html" id="profile-pill">البروفايل</a>
+      </div>
+      <div class="top-badges">
+        <span class="top10-tag">TOP 10</span>
+        <span id="type-label">فيلم</span>
+      </div>
+      <h1 id="title" style="margin:0;font-size:2rem;">جاري التحميل...</h1>
+      <div class="orig-title" id="orig-title"></div>
+      <div class="meta-row" id="meta-row"></div>
+      <div class="ratings" id="ratings"></div>
+      <div class="genres" id="genres"></div>
+      <p id="overview" style="color:#d6dce5;line-height:1.7;max-width:780px;"></p>
+      <div class="cta-row">
+        <button class="btn-red" id="jump-player">▶ مشاهدة الآن</button>
+        <button class="btn-green" id="watched-btn">✓ شاهدته</button>
+      </div>
+    </div>
+  </div>
+
   <div class="wrap">
-    <div class="top">
-      <h1 id="title" style="margin:0; font-size:1.4rem;">جاري التحميل...</h1>
-      <a class="back" href="index.html">← الرئيسية</a>
-    </div>
+    <div class="panel" id="player-panel">
+      <div class="servers-head">
+        <strong>السيرفر:</strong>
+        <div id="tv-controls" style="display:none;gap:8px;">
+          <select id="season-select"></select>
+          <select id="episode-select"></select>
+        </div>
+      </div>
 
-    <div class="controls" id="tv-controls" style="display:none;">
-      <label>الموسم: <select id="season-select"></select></label>
-      <label>الحلقة: <select id="episode-select"></select></label>
-    </div>
+      <div class="servers-grid" id="servers-grid"></div>
 
-    <div class="controls" id="servers-bar"></div>
+      <div class="player-wrap">
+        <iframe id="player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
 
-    <div class="player-box">
-      <iframe id="player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-    </div>
-
-    <div class="info" id="details">
-      <p id="overview"></p>
-      <div id="meta" style="color:#94a3b8; font-size:0.9rem;"></div>
+      <div class="bar-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn" id="next-btn">↻ التالي</button>
+          <button class="pill-btn" id="toggle-frame">⏸ إخفاء/إظهار المشغل</button>
+        </div>
+        <button class="pill-btn" id="fs-btn">⛶ تكبير شاشة كاملة</button>
+      </div>
     </div>
   </div>
 
@@ -64,90 +113,109 @@
     const id = params.get('id');
     let season = Number(params.get('s') || 1);
     let episode = Number(params.get('e') || 1);
-
-    const SERVERS = [
-      {
-        name: 'مصدر 1 (VidSrc)',
-        url: () => type === 'tv'
-          ? `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}`
-          : `https://vidsrc.xyz/embed/movie/${id}`
-      },
-      {
-        name: 'مصدر 2 (VidSrc ME)',
-        url: () => type === 'tv'
-          ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}`
-          : `https://vidsrc.me/embed/movie?tmdb=${id}`
-      },
-      {
-        name: 'مصدر 3 (SuperEmbed)',
-        url: () => type === 'tv'
-          ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}`
-          : `https://multiembed.mov/?video_id=${id}&tmdb=1`
-      }
-    ];
-
     let currentServer = 0;
 
-    function renderPlayer() {
-      const bar = document.getElementById('servers-bar');
-      bar.innerHTML = SERVERS.map((s, idx) =>
-        `<button class="server-btn ${idx === currentServer ? 'active' : ''}" data-i="${idx}">${s.name}</button>`
-      ).join('');
-      bar.querySelectorAll('.server-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentServer = Number(btn.dataset.i);
-          renderPlayer();
-        });
-      });
+    const profileName = localStorage.getItem('adham_active_profile') || 'adham';
+    document.getElementById('profile-pill').textContent = `👤 ${profileName}`;
+
+    const SERVERS = [
+      { name: 'VidSrc SUB', ad: false, url: () => type === 'tv' ? `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}` : `https://vidsrc.xyz/embed/movie/${id}` },
+      { name: 'VidLink', ad: true, url: () => type === 'tv' ? `https://vidsrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}` : `https://vidsrc.me/embed/movie?tmdb=${id}` },
+      { name: 'SuperEmbed', ad: true, url: () => type === 'tv' ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}` : `https://multiembed.mov/?video_id=${id}&tmdb=1` },
+      { name: 'AutoEmbed', ad: true, url: () => type === 'tv' ? `https://player.autoembed.cc/embed/tv/${id}/${season}/${episode}` : `https://player.autoembed.cc/embed/movie/${id}` }
+    ];
+
+    function renderServers() {
+      const grid = document.getElementById('servers-grid');
+      grid.innerHTML = SERVERS.map((s, i) => `
+        <button class="srv-btn ${i === currentServer ? 'active' : ''}" data-i="${i}">
+          ${s.name} ${s.ad ? '<span class="ad-tag">AD</span>' : ''}
+        </button>
+      `).join('');
+      grid.querySelectorAll('.srv-btn').forEach(b => b.addEventListener('click', () => {
+        currentServer = Number(b.dataset.i);
+        renderServers();
+        document.getElementById('player').src = SERVERS[currentServer].url();
+      }));
       document.getElementById('player').src = SERVERS[currentServer].url();
     }
 
-    async function loadDetails() {
+    function setupWatched() {
+      const key = `watched_${profileName}`;
+      const set = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+      const btn = document.getElementById('watched-btn');
+      const itemKey = `${type}_${id}`;
+      const sync = () => btn.classList.toggle('active', set.has(itemKey));
+      sync();
+      btn.addEventListener('click', () => {
+        if (set.has(itemKey)) set.delete(itemKey); else set.add(itemKey);
+        localStorage.setItem(key, JSON.stringify([...set]));
+        sync();
+      });
+    }
+
+    async function init() {
       if (!id) return;
       const res = await fetch(`https://api.themoviedb.org/3/${type}/${id}?api_key=${API_KEY}&language=ar-SA`);
-      const data = await res.json();
-      document.title = `${data.title || data.name} — Adham Cinema`;
-      document.getElementById('title').textContent = data.title || data.name || '';
-      document.getElementById('overview').textContent = data.overview || 'لا يوجد وصف متاح.';
-      const date = data.release_date || data.first_air_date || '';
-      const rating = data.vote_average ? data.vote_average.toFixed(1) : '—';
-      document.getElementById('meta').textContent = `التقييم: ★ ${rating} | التاريخ: ${date}`;
+      const d = await res.json();
 
-      if (type === 'tv' && Array.isArray(data.seasons)) {
+      document.title = `${d.title || d.name} — Adham Cinema`;
+      document.getElementById('type-label').textContent = type === 'tv' ? 'مسلسل' : 'فيلم';
+      document.getElementById('title').textContent = d.title || d.name || '';
+      document.getElementById('orig-title').textContent = d.original_title || d.original_name || '';
+      document.getElementById('overview').textContent = d.overview || 'لا يوجد وصف متاح.';
+      if (d.backdrop_path) {
+        document.getElementById('hero').style.backgroundImage = `url(https://image.tmdb.org/t/p/w1280${d.backdrop_path})`;
+      }
+
+      const year = (d.release_date || d.first_air_date || '').slice(0, 4);
+      const runtime = d.runtime ? `${d.runtime} دقيقة` : (d.number_of_seasons ? `${d.number_of_seasons} مواسم` : '');
+      const lang = (d.original_language || '').toUpperCase();
+      document.getElementById('meta-row').innerHTML = `<span>${year}</span><span>${runtime}</span><span>${lang}</span><span>+13</span>`;
+
+      const tmdbScore = d.vote_average ? `${Math.round(d.vote_average * 10)}%` : '—';
+      document.getElementById('ratings').innerHTML = `
+        <div class="rate-box"><strong>${d.vote_average ? d.vote_average.toFixed(1) : '—'}</strong><span>TMDB</span></div>
+        <div class="rate-box"><strong>${tmdbScore}</strong><span>الجمهور</span></div>
+        <div class="rate-box"><strong>${d.vote_count || 0}</strong><span>تصويت</span></div>
+      `;
+
+      document.getElementById('genres').innerHTML = (d.genres || []).map(g => `<span class="genre">${g.name}</span>`).join('');
+
+      if (type === 'tv' && Array.isArray(d.seasons)) {
         const tvCtrl = document.getElementById('tv-controls');
         const sSel = document.getElementById('season-select');
         const eSel = document.getElementById('episode-select');
-        const validSeasons = data.seasons.filter(s => s.season_number > 0);
-        sSel.innerHTML = validSeasons.map(s =>
-          `<option value="${s.season_number}" data-eps="${s.episode_count}">الموسم ${s.season_number}</option>`
-        ).join('');
+        const seasons = d.seasons.filter(s => s.season_number > 0);
+        sSel.innerHTML = seasons.map(s => `<option value="${s.season_number}" data-eps="${s.episode_count}">موسم ${s.season_number}</option>`).join('');
         sSel.value = String(season);
-
-        function fillEpisodes() {
-          const count = Number(sSel.selectedOptions[0]?.dataset.eps || 10);
-          eSel.innerHTML = Array.from({ length: count }, (_, i) =>
-            `<option value="${i + 1}">الحلقة ${i + 1}</option>`
-          ).join('');
-          eSel.value = String(Math.min(episode, count));
-        }
-        fillEpisodes();
+        const fillEps = () => {
+          const c = Number(sSel.selectedOptions[0]?.dataset.eps || 10);
+          eSel.innerHTML = Array.from({ length: c }, (_, i) => `<option value="${i+1}">حلقة ${i+1}</option>`).join('');
+          eSel.value = String(Math.min(episode, c));
+        };
+        fillEps();
         tvCtrl.style.display = 'flex';
-
-        sSel.addEventListener('change', () => {
-          season = Number(sSel.value);
-          episode = 1;
-          fillEpisodes();
-          renderPlayer();
-        });
-        eSel.addEventListener('change', () => {
-          episode = Number(eSel.value);
-          renderPlayer();
-        });
+        sSel.onchange = () => { season = Number(sSel.value); episode = 1; fillEps(); renderServers(); };
+        eSel.onchange = () => { episode = Number(eSel.value); renderServers(); };
       }
-      renderPlayer();
+
+      setupWatched();
+      renderServers();
     }
 
-    loadDetails();
+    document.getElementById('jump-player').onclick = () => document.getElementById('player-panel').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('next-btn').onclick = () => { currentServer = (currentServer + 1) % SERVERS.length; renderServers(); };
+    document.getElementById('toggle-frame').onclick = () => {
+      const f = document.getElementById('player');
+      f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    };
+    document.getElementById('fs-btn').onclick = () => {
+      const box = document.querySelector('.player-wrap');
+      if (box.requestFullscreen) box.requestFullscreen();
+    };
+
+    init();
   </script>
 </body>
 </html>
