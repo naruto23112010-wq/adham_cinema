@@ -13,7 +13,7 @@
     .grid { display:grid; gap:10px; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
     .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; }
-    input, select, textarea { width:100%; background:#090e1a; color:#fff; border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-family:inherit; }
+    input, select { width:100%; background:#090e1a; color:#fff; border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-family:inherit; }
     .btn { background:var(--card2); color:#fff; border:1px solid var(--border); padding:8px 13px; border-radius:9px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.85rem; }
     .btn.red { background:var(--accent); border-color:transparent; }
     .btn.gold { background:var(--gold); color:#090d16; border-color:transparent; }
@@ -37,7 +37,6 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="analytics.html">الإحصائيات</a>
         <a class="btn" href="reports.html">البلاغات</a>
-        <a class="btn" href="updates.html">التحديثات</a>
         <a class="btn" href="index.html">الرئيسية</a>
         <button class="btn red" id="logout">خروج</button>
       </div>
@@ -65,27 +64,15 @@
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="panel">
-        <h2 style="margin:0 0 10px;">نشر تحديث</h2>
-        <form class="grid" id="upd-form">
-          <input id="upd-title" placeholder="عنوان التحديث" required />
-          <textarea id="upd-desc" rows="2" placeholder="التفاصيل"></textarea>
-          <button class="btn red" type="submit">نشر</button>
-        </form>
-        <div id="upd-list"></div>
-      </div>
-
-      <div class="panel">
-        <h2 style="margin:0 0 10px;">إضافة هدية / كود</h2>
-        <form class="grid" id="gift-form">
-          <input id="gift-title" placeholder="الهدية" required />
-          <input id="gift-code" placeholder="الكود" required />
-          <input id="gift-qty" type="number" value="10" />
-          <button class="btn gold" type="submit">إضافة</button>
-        </form>
-        <div id="gift-list"></div>
-      </div>
+    <div class="panel">
+      <h2 style="margin:0 0 10px;">إضافة هدية / كود</h2>
+      <form class="grid" id="gift-form">
+        <input id="gift-title" placeholder="الهدية" required />
+        <input id="gift-code" placeholder="الكود" required />
+        <input id="gift-qty" type="number" value="10" />
+        <button class="btn gold" type="submit">إضافة</button>
+      </form>
+      <div id="gift-list"></div>
     </div>
   </div>
 
@@ -93,10 +80,8 @@
     const SESSION = 'jc_adm_auth_v2';
     const TEAM_KEY = 'jc_adm_team_v2';
     const CH_KEY = 'jc_custom_channels';
-    const UPD_KEY = 'jc_admin_updates_v1';
     const GIFT_KEY = 'jc_viewer_gifts_v1';
 
-    // غيّر هذا الـ hash بكودك السري (SHA-256) ولا تنشر الكود النصي في العلن
     const OWNER_USER = 'adham';
     const OWNER_PASS_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
 
@@ -135,7 +120,6 @@
       };
       bind('adm-list', TEAM_KEY, m => m.user, 'data-a');
       bind('ch-list', CH_KEY, c => `${c.name} — ${c.stream}`, 'data-c');
-      bind('upd-list', UPD_KEY, u => u.title, 'data-u');
       bind('gift-list', GIFT_KEY, g => `${g.title} (${g.code})`, 'data-g');
     }
 
@@ -147,7 +131,6 @@
       e.target.reset(); renderLists();
     };
     document.getElementById('ch-form').onsubmit = (e) => { e.preventDefault(); writeJ(CH_KEY, [{ name: document.getElementById('ch-name').value.trim(), stream: document.getElementById('ch-stream').value.trim(), sub: 'مباشر' }, ...readJ(CH_KEY)]); e.target.reset(); renderLists(); };
-    document.getElementById('upd-form').onsubmit = (e) => { e.preventDefault(); writeJ(UPD_KEY, [{ title: document.getElementById('upd-title').value.trim(), desc: document.getElementById('upd-desc').value.trim(), version: 'تحديث' }, ...readJ(UPD_KEY)]); e.target.reset(); renderLists(); };
     document.getElementById('gift-form').onsubmit = (e) => { e.preventDefault(); writeJ(GIFT_KEY, [{ title: document.getElementById('gift-title').value.trim(), code: document.getElementById('gift-code').value.trim(), qty: Number(document.getElementById('gift-qty').value || 1) }, ...readJ(GIFT_KEY)]); e.target.reset(); renderLists(); };
 
     sync();
